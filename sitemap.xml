@@ -344,10 +344,6 @@
         <lastmod>2021-08-19T15:05:51-05:00</lastmod>
     </url>
     <url>
-        <loc>https://www.thomasantony.com/posts/2023/gaussian-splatting-renderer/</loc>
-        <lastmod>2023-11-13T19:10:35-08:00</lastmod>
-    </url>
-    <url>
         <loc>https://www.thomasantony.com/posts/chatgpt-music/</loc>
         <lastmod>2022-12-04T13:00:42-08:00</lastmod>
     </url>
@@ -602,10 +598,25 @@
         <loc>https://www.thomasantony.com/tags/compsec/</loc>
     </url>
     <url>
+        <loc>https://www.thomasantony.com/tags/cpp/</loc>
+    </url>
+    <url>
         <loc>https://www.thomasantony.com/tags/ctf/</loc>
     </url>
     <url>
+        <loc>https://www.thomasantony.com/tags/docker/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/embedded/</loc>
+    </url>
+    <url>
         <loc>https://www.thomasantony.com/tags/fdleak/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/gpu/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/graphics/</loc>
     </url>
     <url>
         <loc>https://www.thomasantony.com/tags/ifr/</loc>
@@ -614,7 +625,31 @@
         <loc>https://www.thomasantony.com/tags/information-theory/</loc>
     </url>
     <url>
+        <loc>https://www.thomasantony.com/tags/machine-learning/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/math/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/meta/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/orbiter/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/python/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/rust/</loc>
+    </url>
+    <url>
         <loc>https://www.thomasantony.com/tags/scientific-breakthroughs/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/simulation/</loc>
+    </url>
+    <url>
+        <loc>https://www.thomasantony.com/tags/space/</loc>
     </url>
     <url>
         <loc>https://www.thomasantony.com/tags/vim/</loc>

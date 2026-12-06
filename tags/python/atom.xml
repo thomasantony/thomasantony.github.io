@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Thomas Antony - python</title>
+    <subtitle>My personal website and notes</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.thomasantony.com/tags/python/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.thomasantony.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2023-11-13T19:10:35-08:00</updated>
+    <id>https://www.thomasantony.com/tags/python/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Understanding 3D Gaussian Splats by writing a software renderer</title>
+        <published>2023-11-13T19:10:35-08:00</published>
+        <updated>2023-11-13T19:10:35-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/gaussian-splatting-renderer/"/>
+        <id>https://www.thomasantony.com/posts/gaussian-splatting-renderer/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/gaussian-splatting-renderer/">&lt;p&gt;If you want to skip to the code, you can find it &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;splat&#x2F;&quot;&gt;here&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;repo-sam.inria.fr&#x2F;fungraph&#x2F;3d-gaussian-splatting&#x2F;&quot;&gt;3D gaussian splats&lt;&#x2F;a&gt; have been all the rage since they were published. They may end up revolutionizing how we model realistic 3D worlds and seems to be the successor to &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.nerf.studio&#x2F;&quot;&gt;NeRFs&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;Most of the articles that I have seen about them addresses the training-side of it (which is arguably more important). Hardly any addresses the nitty-gritty details on how to parse a pre-trained model and view it. While differentiable rendering is a key part of what makes this technology possible, the differentiable part is not really necessary if all you are interested in is viewing a pre-trained model.&lt;&#x2F;p&gt;
+&lt;p&gt;There are a few indepndantly written renderers on github - most of them using OpenGL, and some using WebGPU or WebGL. Some of the Python versions require CUDA (and are hence tied to NVIDIA systems). There is also a &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;Lichtso&#x2F;splatter&quot;&gt;Rust version&lt;&#x2F;a&gt; that is pretty platform-agnostic.&lt;&#x2F;p&gt;
+&lt;p&gt;However, even the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;limacv&#x2F;GaussianSplattingViewer&quot;&gt;simplest&lt;&#x2F;a&gt; of these use shaders - pieces of code written a special languages that run on the GPU. The particular example I linked also depends on OpenGL 4.3 and hence does not run on macOS.&lt;&#x2F;p&gt;
+&lt;p&gt;My goal with this project was to write a renderer in plain Rust, doing all the rendering math on the CPU. And after spinning my wheels for a bit, I realized that I need to start even simpler - with a version written in pure Python in a [Jupyter notebook].&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;what-are-3d-gaussian-splats&quot;&gt;What are 3D gaussian splats?&lt;&#x2F;h2&gt;
+&lt;p&gt;3D Gaussian Splats are a method of encoding information from a scene such that we can synthesize “novel views”, that were not in the original set of photos used to generate it. There are some very neat examples on the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;repo-sam.inria.fr&#x2F;fungraph&#x2F;3d-gaussian-splatting&#x2F;&quot;&gt;official site&lt;&#x2F;a&gt; for the paper. There have been also been a few web-based viwers (&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;gsplat.tech&#x2F;&quot;&gt;https:&#x2F;&#x2F;gsplat.tech&#x2F;&lt;&#x2F;a&gt;, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;poly.cam&#x2F;gaussian-splatting&quot;&gt;https:&#x2F;&#x2F;poly.cam&#x2F;gaussian-splatting&lt;&#x2F;a&gt; ) that show off some really good examples.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;results&quot;&gt;Results&lt;&#x2F;h2&gt;
+&lt;p&gt;As of the time of writing, I have a working CPU-based Gaussian splat renderer prototype written in Python and a faster one written in Rust. On my M1 Max Macbook Pro, the Python version takes about 2-3 minutes to render a 2560x1440 image for the “&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;gsplat.tech&#x2F;&quot;&gt;push sledge&lt;&#x2F;a&gt;” model (&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;media.reshot.ai&#x2F;models&#x2F;plush_sledge&#x2F;output.zip&quot;&gt;download here&lt;&#x2F;a&gt;) with about ~284000 gaussians in it. The Rust version renders the same model pretty much instantly.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;how-it-works&quot;&gt;How it works&lt;&#x2F;h2&gt;
+&lt;h3 id=&quot;python-version&quot;&gt;Python version&lt;&#x2F;h3&gt;
+&lt;p&gt;While the CPU-based renderer does not use any OpenGL or WebGPU shaders, it still follows mostly the same logic. For the Python version, I had to add in some (not-so-efficient) versions of things that are typically handled by the graphics rendering pipeline on a GPU. Here is the overall workflow for the renderer in the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;splat&#x2F;blob&#x2F;master&#x2F;notes&#x2F;00_Gaussian_Projection.ipynb&quot;&gt;Jupyter notebook&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Load the gaussians from the .ply file. I used the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.rs&#x2F;ply-rs&#x2F;latest&#x2F;ply_rs&#x2F;&quot;&gt;ply-rs&lt;&#x2F;a&gt; crate in the Rust version and the &lt;code&gt;load_plyfile&lt;&#x2F;code&gt; functions from &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;limacv&#x2F;GaussianSplattingViewer&#x2F;blob&#x2F;main&#x2F;util_gau.py&quot;&gt;util_gau.py&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;from &lt;&#x2F;span&gt;&lt;span&gt;tqdm &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;import &lt;&#x2F;span&gt;&lt;span&gt;tqdm
+&lt;&#x2F;span&gt;&lt;span&gt; model = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;load_ply&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;point_cloud.ply&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;)
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;print&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;Loading gaussians ...&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;)
+&lt;&#x2F;span&gt;&lt;span&gt; gaussian_objects = []
+&lt;&#x2F;span&gt;&lt;span&gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;(pos, scale, rot, opacity, sh) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;in &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tqdm&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;zip&lt;&#x2F;span&gt;&lt;span&gt;(model.xyz, model.scale, model.rot, model.opacity, model.sh)):
+&lt;&#x2F;span&gt;&lt;span&gt;     gaussian_objects.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;append&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;Gaussian&lt;&#x2F;span&gt;&lt;span&gt;(pos, scale, rot, opacity, sh))
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;Initialize a Camera model with a certain dimensions and position. I used one based off of the version at https:&#x2F;&#x2F;github.com&#x2F;limacv&#x2F;GaussianSplattingViewer&#x2F; .&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt; (h, w) = (&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;720&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1280&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt; camera = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;Camera&lt;&#x2F;span&gt;&lt;span&gt;(h, w, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;position&lt;&#x2F;span&gt;&lt;span&gt;=(-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.57651054&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2.99040512&lt;&#x2F;span&gt;&lt;span&gt;, -&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.03924271&lt;&#x2F;span&gt;&lt;span&gt;), &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;target&lt;&#x2F;span&gt;&lt;span&gt;=(-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.0&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.0&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.0&lt;&#x2F;span&gt;&lt;span&gt;))
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;Sort the gaussians by depth from the camera model (this may need to be repeated if the camera can be moved).&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;print&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;Sorting the gaussians by depth&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;)
+&lt;&#x2F;span&gt;&lt;span&gt; indices = np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;argsort&lt;&#x2F;span&gt;&lt;span&gt;([gau.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;get_depth&lt;&#x2F;span&gt;&lt;span&gt;(camera) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;gau &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;in &lt;&#x2F;span&gt;&lt;span&gt;gaussian_objects])
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;xoft.tistory.com&#x2F;49&quot;&gt;Project the 3D gaussians&lt;&#x2F;a&gt; on to the camera plane to form ellipses. Compute the parameters of this ellipse (which represents a 2D gaussian and is represted by a variable called &lt;code&gt;conic&lt;&#x2F;code&gt;). See the &lt;code&gt;get_cov2d()&lt;&#x2F;code&gt; and the &lt;code&gt;get_conic_and_bb()&lt;&#x2F;code&gt; methods in the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;splat&#x2F;blob&#x2F;master&#x2F;notes&#x2F;00_Gaussian_Projection.ipynb&quot;&gt;Jupyter notebook&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;This step is a quirk of how graphics rendering pipelines work. We start with a list of four 3D vertices (called a “quad”). In a typical 3D rendering pipeline, these may be actual vertices from a 3D model. In our case, we make the quad cover the entire screen. This is represented by the vertices [-1, 1], [1, 1], [1, -1] and [-1, -1]. This is essentially a square centered at the origin. These are in something called “Normalized Device Coordinates” which is agnostic to the actual resolution of the camera model or the screen.&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt;    vertices = np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;array&lt;&#x2F;span&gt;&lt;span&gt;([[-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;], [&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;], [&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;, -&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;], [-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;, -&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;]])
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Four values (bounds of the values used to evaluate gaussian)
+&lt;&#x2F;span&gt;&lt;span&gt;    bboxsize_cam = np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;multiply&lt;&#x2F;span&gt;&lt;span&gt;(vertices, bboxsize_cam)
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    view_matrix = camera.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;get_view_matrix&lt;&#x2F;span&gt;&lt;span&gt;()
+&lt;&#x2F;span&gt;&lt;span&gt;    projection_matrix = camera.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;get_projection_matrix&lt;&#x2F;span&gt;&lt;span&gt;()
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    position4 = np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;append&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.pos, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1.0&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;    g_pos_view = view_matrix @ position4
+&lt;&#x2F;span&gt;&lt;span&gt;    g_pos_screen = projection_matrix @ g_pos_view
+&lt;&#x2F;span&gt;&lt;span&gt;    g_pos_screen = g_pos_screen &#x2F; g_pos_screen[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;3&lt;&#x2F;span&gt;&lt;span&gt;]
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Bounds of gaussian in Normalized Device Coordinates (-1 to 1)
+&lt;&#x2F;span&gt;&lt;span&gt;    bbox_ndc = np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;multiply&lt;&#x2F;span&gt;&lt;span&gt;(vertices, bboxsize_ndc) + g_pos_screen[:&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;]
+&lt;&#x2F;span&gt;&lt;span&gt;    bbox_ndc = np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;hstack&lt;&#x2F;span&gt;&lt;span&gt;((bbox_ndc, np.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;zeros&lt;&#x2F;span&gt;&lt;span&gt;((vertices.shape[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;],&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;))))
+&lt;&#x2F;span&gt;&lt;span&gt;    bbox_ndc[:,&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;4&lt;&#x2F;span&gt;&lt;span&gt;] = g_pos_screen[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;:&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;4&lt;&#x2F;span&gt;&lt;span&gt;]
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;Since the final rendered view consists of a combination of all the gaussians, we add identical full-screen quads for each gaussian and procees them one by one. For each one, we generate the 2D gaussian parameters, as well as the bounding box of the gaussian in screen-coordinates.&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;In an actual graphics pipeline, this bounding box is then used to determine what pixels to draw on the screen. Since we are doing everything manually in the Python version, I scale the 2D gaussian bounding box by the screen size and iterate over each pixel within it, one by one. See the &lt;code&gt;plot_opacity()&lt;&#x2F;code&gt; function in the notebook for details.&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;For each pixel, sample the gaussian to obtain the opacity (alpha) value. Use the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;xoft.tistory.com&#x2F;50&quot;&gt;spherical harmonics coefficients&lt;&#x2F;a&gt; to determine the RGB color of the pixel for the particular viewing direction from the camera to the gaussian. This pixel value is then added to the output image.&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;h3 id=&quot;rust-version&quot;&gt;Rust version&lt;&#x2F;h3&gt;
+&lt;p&gt;The Rust version uses the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;zesterer&#x2F;euc&quot;&gt;euc&lt;&#x2F;a&gt; software rendering crate. I define a rendering pipeline with a “vertex” and “fragment” shader. It works very similar to how OpenGL or other graphics library does things. So I did not have to iterate over individual pixels like I did in the Python version.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;repository-layout&quot;&gt;Repository layout&lt;&#x2F;h3&gt;
+&lt;p&gt;Github: &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;splat&#x2F;&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;splat&#x2F;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;.
+&lt;&#x2F;span&gt;&lt;span&gt;├── Cargo.lock
+&lt;&#x2F;span&gt;&lt;span&gt;├── Cargo.toml
+&lt;&#x2F;span&gt;&lt;span&gt;├── LICENSE
+&lt;&#x2F;span&gt;&lt;span&gt;├── README.md
+&lt;&#x2F;span&gt;&lt;span&gt;├── notes
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── 00_Gaussian_Projection.ipynb  &amp;lt;--- Python prototype
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── requirements.txt              &amp;lt;--- install before running notebook
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── util.py
+&lt;&#x2F;span&gt;&lt;span&gt;│   └── util_gau.py
+&lt;&#x2F;span&gt;&lt;span&gt;├── notes.md
+&lt;&#x2F;span&gt;&lt;span&gt;├── src
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── bin
+&lt;&#x2F;span&gt;&lt;span&gt;│   │   ├── 00_ply_load.rs        &amp;lt;-- PLY file loading in Rust
+&lt;&#x2F;span&gt;&lt;span&gt;│   │   ├── 01_naive_gaussian.rs  &amp;lt;-- Rendering some hard-coded gaussians
+&lt;&#x2F;span&gt;&lt;span&gt;│   │   ├── 02_ply_demo.rs        &amp;lt;-- First version the worked
+&lt;&#x2F;span&gt;&lt;span&gt;│   │   └── attempt03.rs          &amp;lt;-- incomplete attempt at a different approach
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── camera.rs
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── gaussians.rs
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── lib.rs
+&lt;&#x2F;span&gt;&lt;span&gt;│   ├── main.rs                   &amp;lt;-- Current version
+&lt;&#x2F;span&gt;&lt;span&gt;│   └── pipelines.rs
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h2 id=&quot;lessons-learned&quot;&gt;Lessons Learned&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;When working on a new project, it is always better if you have a working example, or at least some kind of data or reference that you can use to figure out if you are going in the right direction. In this case, the “naive gaussians” example from &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;limacv&#x2F;GaussianSplattingViewer&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;limacv&#x2F;GaussianSplattingViewer&lt;&#x2F;a&gt;, as well as viewing the GPU buffers for that code using &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;renderdoc.org&#x2F;&quot;&gt;RenderDoc&lt;&#x2F;a&gt; was extremely helpful&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;Unless you are familiar with the field, it is really easy to mess up simple things like loading data from a data file. For example, the PLY model files used for storing the gaussian splats all contain fields called &lt;code&gt;opacity&lt;&#x2F;code&gt; and &lt;code&gt;scale&lt;&#x2F;code&gt;, the former being the visual opacity of the gaussian and the latter being a 3-vector describing the spread of the gaussian. It is easy to assume that &lt;code&gt;opacity&lt;&#x2F;code&gt; is a value between &lt;code&gt;[0,1]&lt;&#x2F;code&gt; and &lt;code&gt;scale&lt;&#x2F;code&gt; can be used directly to scale the gaussians. It turned out that the opacity was actually &lt;code&gt;log(opacity)&lt;&#x2F;code&gt; and had to be exponentiated before use.  Similarly, the &lt;code&gt;scale&lt;&#x2F;code&gt; parameter had to be passed through a sigmoid function before use. For someone not too familar with this field, it seems entirely arbitrary (though it makes sense later once you read about it). I would have been stuck with this for a lot longer if I had not seen the existing examples.&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;rust&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-rust &quot;&gt;&lt;code class=&quot;language-rust&quot; data-lang=&quot;rust&quot;&gt;&lt;span&gt;      ...
+&lt;&#x2F;span&gt;&lt;span&gt;      (&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;scale_0&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, Property::Float(v)) =&amp;gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.scale[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;] = v.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;exp&lt;&#x2F;span&gt;&lt;span&gt;(),
+&lt;&#x2F;span&gt;&lt;span&gt;      (&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;scale_1&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, Property::Float(v)) =&amp;gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.scale[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;] = v.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;exp&lt;&#x2F;span&gt;&lt;span&gt;(),
+&lt;&#x2F;span&gt;&lt;span&gt;      (&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;scale_2&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, Property::Float(v)) =&amp;gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.scale[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;] = v.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;exp&lt;&#x2F;span&gt;&lt;span&gt;(),
+&lt;&#x2F;span&gt;&lt;span&gt;      (&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;opacity&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, Property::Float(v)) =&amp;gt; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.opacity = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1.0 &lt;&#x2F;span&gt;&lt;span&gt;&#x2F; (&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1.0 &lt;&#x2F;span&gt;&lt;span&gt;+ (-v).&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;exp&lt;&#x2F;span&gt;&lt;span&gt;()),
+&lt;&#x2F;span&gt;&lt;span&gt;      ...
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;The &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;nalgebra.org&#x2F;&quot;&gt;nalgebra&lt;&#x2F;a&gt; crate, while being a great library for numerical manipulation, has some quirks that can trip you up. For example, if you print a matrix using the debug formatter (&lt;code&gt;{:?}&lt;&#x2F;code&gt;), it will print the transpose of the matrix for some reason. This led to me wasting a couple of hours trying to figure out why matrix multiplication no longer worked how I thought it did.&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;-a.max(b)&lt;&#x2F;code&gt; is not the same as &lt;code&gt;(-a).max(b)&lt;&#x2F;code&gt; in Rust&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;renderdoc.org&#x2F;&quot;&gt;RenderDoc&lt;&#x2F;a&gt; does not seem to be able to capture frames from OpenGL programs run in WSL2&lt;&#x2F;p&gt;
+&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h2 id=&quot;what-s-next&quot;&gt;What’s Next&lt;&#x2F;h2&gt;
+&lt;p&gt;While the Python version is far from being real-time, it seems like the rust version is performant enough to run in real-time. Some possible improvements:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Use “structure-of-arrays” layout to hold the data. This may make a few operations such as sorting the gaussians significantly faster. I opted for array-of-structures in the current version due to how the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.rs&#x2F;ply-rs&#x2F;latest&#x2F;ply_rs&#x2F;&quot;&gt;ply-rs&lt;&#x2F;a&gt; file parses data from the point cloud (PLY) files.&lt;&#x2F;li&gt;
+&lt;li&gt;Use a “&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;zesterer&#x2F;euc&#x2F;blob&#x2F;290e14c0cbe7505867c44ca33a994a9fcfa00fb1&#x2F;src&#x2F;pipeline.rs#L221&quot;&gt;geometry shader&lt;&#x2F;a&gt;” to generate the vertices for each gaussian.&lt;&#x2F;li&gt;
+&lt;li&gt;Add camera controls using &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;emilk&#x2F;egui&quot;&gt;egui&lt;&#x2F;a&gt; or &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;imgui-rs&#x2F;imgui-rs&quot;&gt;imgui&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h2 id=&quot;acknowledgements&quot;&gt;Acknowledgements&lt;&#x2F;h2&gt;
+&lt;p&gt;The following articles&#x2F;code bases were extremely helpful in teaching me about how 3D Gaussian Splats work&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;medium.com&#x2F;@AriaLeeNotAriel&#x2F;numbynum-3d-gaussian-splatting-for-real-time-radiance-field-rendering-kerbl-et-al-60c0b25e5544&quot;&gt;numbyNum :: 3D Gaussian Splatting for Real-Time Radiance Field Rendering (Reviewed) | Medium&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.reshot.ai&#x2F;3d-gaussian-splatting&quot;&gt;3D Gaussian Splatting -
+A beginner friendly introduction to 3D Gaussian Splats and tutorial on how to train them.&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;limacv&#x2F;GaussianSplattingViewer&quot;&gt;limacv&#x2F;GaussianSplattingViewer&lt;&#x2F;a&gt; - most of my code is based on the vertex and fragment shader code in this repository. Also &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;renderdoc.org&#x2F;&quot;&gt;RenderDoc&lt;&#x2F;a&gt; for digging into this program further.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;xoft.tistory.com&#x2F;49&quot;&gt;[Concept summary] 3D Gaussian and 2D projection&lt;&#x2F;a&gt;&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Training a neural network in real-time to control a self-driving car</title>
+        <published>2016-12-11T05:02:01.849+00:00</published>
+        <updated>2016-12-11T05:02:01.849+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/2016/tantony-training-a-neural-network-in-real-time-to-control-a-self-driving-car-9ee5654978b7/"/>
+        <id>https://www.thomasantony.com/posts/2016/tantony-training-a-neural-network-in-real-time-to-control-a-self-driving-car-9ee5654978b7/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/2016/tantony-training-a-neural-network-in-real-time-to-control-a-self-driving-car-9ee5654978b7/">&lt;p&gt;I was lucky enough to be accepted into the first cohort of Udacity’s &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;www.udacity.com&#x2F;drive&quot;&gt;Self Driving Car NanoDegree&lt;&#x2F;a&gt; program back in October. Though I have been thinking of blogging about my experience since the start, it didn’t really happen till now. I am currently wrapping up Project #3 — “Behavioral Cloning”. This one was considerably tougher than the first two. However, it has been very fulfilling to finally complete it and here I will describe the approach I used for training a neural network to drive a car (in a simulator).&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;medium&#x2F;1__0ahKkWS__pXY6ktIJMLptgg.png&quot; alt=&quot;&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The project description makes it looks easy (relatively). In the first project, we detected lanes using some basic Computer Vision methods and in the second, we classified traffic signs from the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;benchmark.ini.rub.de&#x2F;?section=gtsdb&amp;amp;subsection=news&quot;&gt;German Traffic Signs dataset&lt;&#x2F;a&gt;. The third one seemed like an extension of the second, where instead of classifying traffic signs, we had to predict steering angles based on a camera feed, using a neural network.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;collecting-training-data&quot;&gt;Collecting Training Data&lt;&#x2F;h3&gt;
+&lt;p&gt;Unlike Project#2, this time we had to collect our own training data. This was more challenging than expected. As it turned out, controlling Udacity’s SDC simulator with a keyboard is not a simple task. Feedback from other students on Slack seemed to indicate that it also gave bad, jittery steering angle data. Fortunately, I have a friend who is crazy about car racing games and owns a Logitech G27 Racing wheel.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;medium&#x2F;1__HPYURL9VsoLEBJ68iYK__xg.png&quot; alt=&quot;Udacity’s SDC Simulator&quot; &#x2F;&gt;
+Udacity’s SDC Simulator&lt;&#x2F;p&gt;
+&lt;p&gt;For training data, I recorded data (“camera” images + steering angle and other telemetry) where I drove through the two tracks a couple of times. I also recorded data while recovering from deliberate perturbations to the sides of the lane to make sure the neural net also learned how to recover from such situations.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;picking-the-architecture-and-training-the-nn&quot;&gt;Picking the Architecture and Training the NN&lt;&#x2F;h3&gt;
+&lt;p&gt;I spent a lot of time experimenting with different convolutional neural network architectures, with varying levels of success. I also tried taking existing trained models like VGG16 and Google’s Inception v3 and adapting them to this purpose. Eventually, I settled upon NVIDIA’s End-to-End Deep Learning architecture described in this &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;images.nvidia.com&#x2F;content&#x2F;tegra&#x2F;automotive&#x2F;images&#x2F;2016&#x2F;solutions&#x2F;pdf&#x2F;end-to-end-dl-using-px.pdf&quot;&gt;paper&lt;&#x2F;a&gt;. It was relatively small in size and hence added very little latency when running it. I proceeded to use my gaming desktop with GTX 1070 GPU to train the model on ~32000 images.&lt;&#x2F;p&gt;
+&lt;p&gt;What I learned is that “mean square error” was not at all a predictor of the performance of the network in the actual simulator. Another big issue was the turnaround time between collecting data, training the network and then testing it. Also, the ‘remote driving’ script provided by Udacity set the car’s throttle to a constant value with no way to control the speed.&lt;&#x2F;p&gt;
+&lt;p&gt;That is when I came across &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;medium.com&#x2F;u&#x2F;8a1f0a75e0b5&quot;&gt;John Chen&lt;&#x2F;a&gt;’s post on our Slack channel about how he developed an “&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;diyjac&#x2F;AgileTrainer&quot;&gt;Agile Trainer&lt;&#x2F;a&gt;” to reduce the turnaround time between data-collection and testing. His program uses PyGame and Joystick input to manually takeover control from the neural network whenever it deviated too much and also allowed to train the network at the same time.&lt;&#x2F;p&gt;
+&lt;p&gt;I wrote my own live trainer based on this idea, which instead used keyboard input. It turned out that my keyboard based “remote driver” was able to control the simulator more reliably than the simulator’s “Training mode”.&lt;&#x2F;p&gt;
+&lt;p&gt;Best of all, it allowed me to fine-tune the model from my bed with my Macbook Pro by “&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.nomachine.com&#x2F;&quot;&gt;NoMachine&lt;&#x2F;a&gt;”-ing into my desktop (which would be difficult with a joystick&#x2F;racing wheel).&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;how-it-works&quot;&gt;&lt;strong&gt;How it works&lt;&#x2F;strong&gt;&lt;&#x2F;h3&gt;
+&lt;p&gt;The live trainer has a &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.python.org&#x2F;3&#x2F;library&#x2F;tk.html&quot;&gt;Tkinter&lt;&#x2F;a&gt;-based UI and a few simple keyboard controls.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;medium&#x2F;1__kW5kXDzFkn4DCDoIn4hZsg.png&quot; alt=&quot;SDC Live Trainer interface&quot; &#x2F;&gt;
+SDC Live Trainer interface&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Up&#x2F;Down&lt;&#x2F;strong&gt;: Control cruise speed&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Left&#x2F;Right&lt;&#x2F;strong&gt;: Steering&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;x&lt;&#x2F;strong&gt;: Toggle between autonomous and manual override modes&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;c&lt;&#x2F;strong&gt;: Center steering (only in manual override mode)&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;z&lt;&#x2F;strong&gt;: Toggle real-time training (only in manual override mode)&lt;&#x2F;p&gt;
+&lt;p&gt;The speed of the car is controlled by a proportional-gain controller. It modulates the throttle based on speed feedback. This rudimentary “cruise control” gets the speed within +&#x2F;- 1 mph of the target speed, which is good enough in this case.&lt;&#x2F;p&gt;
+&lt;p&gt;The arrow keys increase&#x2F;decrease the steering angle. The steering also has some slow auto re-centering dynamics added by the trainer. So the steering angle will keep “decaying” towards zero if you don’t press any key. The “autonomous rating” measures what percentage of the current session was spent in fully autonomous mode.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;real-time-training&quot;&gt;Real-time training&lt;&#x2F;h3&gt;
+&lt;p&gt;The process of training itself is pretty simple. You can do one of two things:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;Deliberately perturb the car’s motion while in manual override and engage training mode once you have started the recovery process&lt;&#x2F;li&gt;
+&lt;li&gt;At any spots that the model has trouble with, engage training mode while driving through the spot manually to fine-tune the model.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;The GIF below shows an example of the first case. I purposely drive the car towards the right edge using manual override and then start training the model once I have it recovering and returning to the center of the lane.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;evaluating-model-performance&quot;&gt;Evaluating model performance&lt;&#x2F;h3&gt;
+&lt;p&gt;My initial model had some trouble navigating a couple of turns on track#1 in the simulator. I was able to successfully tune these spots using live training and finally get this result:&lt;&#x2F;p&gt;
+&lt;p&gt;Track 2 was a little more difficult, with more sharp gradients and curves. However, I found that decreasing the speed down to 20 mph helped it navigate that track as well!&lt;&#x2F;p&gt;
+&lt;p&gt;The live trainer code is on Github at: &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;sdc-live-trainer&quot;&gt;&lt;strong&gt;thomasantony&#x2F;sdc-live-trainer&lt;&#x2F;strong&gt;&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;possibilities&quot;&gt;Possibilities&lt;&#x2F;h3&gt;
+&lt;p&gt;A live trainer can also probably be used to perform the initial training of the network, though that would involve a lot more baby-sitting during the training process. The good thing is that you can immediately start seeing results as the model converges toward the right weights.&lt;&#x2F;p&gt;
+&lt;p&gt;Is such an architecture extendable to real-world SDCs? It can definitely be done with scale models on scale tracks. On real cars it is probably a little more difficult (though there are probably ways to do it). NVIDIA’s &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;images.nvidia.com&#x2F;content&#x2F;tegra&#x2F;automotive&#x2F;images&#x2F;2016&#x2F;solutions&#x2F;pdf&#x2F;end-to-end-dl-using-px.pdf&quot;&gt;paper&lt;&#x2F;a&gt; mentions using real-world data to make a simulator. A live training methodology like the one described here can possibly be incorporated into such a simulator as well!&lt;&#x2F;p&gt;
+&lt;p&gt;Let me know if you have any comments&#x2F;suggestions!&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>flybywire — Declarative GUIs for Python inspired by React</title>
+        <published>2016-09-04T05:26:46.557+00:00</published>
+        <updated>2016-09-04T05:26:46.557+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/2016/tantony-flybywire-declarative-guis-for-python-inspired-by-react-ad2131d4cbc1/"/>
+        <id>https://www.thomasantony.com/posts/2016/tantony-flybywire-declarative-guis-for-python-inspired-by-react-ad2131d4cbc1/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/2016/tantony-flybywire-declarative-guis-for-python-inspired-by-react-ad2131d4cbc1/">&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;medium&#x2F;1__Ql7p4__Wua5eSiZB41oAAlg.png&quot; alt=&quot;Source: xkcd#970&quot; &#x2F;&gt; by Randall Monroe
+Source: &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;xkcd.com&#x2F;970&#x2F;&quot;&gt;xkcd#970&lt;&#x2F;a&gt; by Randall Monroe&lt;&#x2F;p&gt;
+&lt;p&gt;Python is amazing. I love the flexibility, the clean and readable syntax and its huge ecosystem of libraries. However, when it comes to making modern GUIs, it comes up sort in many ways.&lt;&#x2F;p&gt;
+&lt;p&gt;There are libraries like &lt;em&gt;PyQT&lt;&#x2F;em&gt; and &lt;em&gt;Kivy&lt;&#x2F;em&gt; to create GUIs for your Python application. However, each of them come with their &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;medium.com&#x2F;@tryexceptpass&#x2F;a-python-ate-my-gui-971f2326ce59#.lpb3pnf2d&quot;&gt;own problems&lt;&#x2F;a&gt;. Many modern UI solutions like Electron and React-Native looks to the web to avoid the problems of dealing with multiple platforms. After all, the web is one platform that DOES have it’s share of great (and at times awful) UIs.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;flybywire&quot;&gt;&lt;em&gt;flybywire&lt;&#x2F;em&gt;&lt;&#x2F;a&gt; is my ongoing experiment to develop a declarative UI library, based off some great work by &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;medium.com&#x2F;u&#x2F;138c0eb26be5&quot;&gt;Cristian Medina&lt;&#x2F;a&gt;. So, what is &lt;em&gt;flybywire&lt;&#x2F;em&gt; all about? Well, you need a bit of background before I can go into that.&lt;&#x2F;p&gt;
+&lt;h4 id=&quot;react-es6-and-the-endless-abyss&quot;&gt;React, ES6 and the Endless Abyss&lt;&#x2F;h4&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;facebook.github.io&#x2F;react&quot;&gt;React&lt;&#x2F;a&gt; caught my interest sometime late last year when I was trying to build a desktop frontend for a Python project using &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;electron.atom.io&quot;&gt;Electron&lt;&#x2F;a&gt;. I was coming back to web development after a gap of nearly six years and my last experience in the field was with jQuery and PHP.&lt;&#x2F;p&gt;
+&lt;p&gt;After finishing a basic &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;reactfordesigners.com&#x2F;labs&#x2F;reactjs-introduction-for-people-who-know-just-enough-jquery-to-get-by&#x2F;&quot;&gt;tutorial&lt;&#x2F;a&gt;, I was really excited about the possibilities of React. However, that excitement was a little dulled once I discovered the wonderful world of node-based tools that seemed almost mandatory if you wanted to create anything serious. I found that javascript is no longer the innocent, interpreted language I knew it as. ES6, CoffeeScript, TypeScript, transpilers, &lt;em&gt;webpack&lt;&#x2F;em&gt;, the endless abyss that is &lt;strong&gt;node-packages&lt;&#x2F;strong&gt; … it is easy to get lost just trying to get a hang of all these tools and frameworks.&lt;&#x2F;p&gt;
+&lt;p&gt;So where am I going with all this? Well, my (mis?)adventures with React, Redux etc. can be summarized as:&lt;&#x2F;p&gt;
+&lt;ol&gt;
+&lt;li&gt;React seems to have zeroed in on a really good way of defining UIs without much clutter. I especially loved the concept of one-way binding and views defined as pure functions of state which redraws the whole page when updated.&lt;&#x2F;li&gt;
+&lt;li&gt;I found redux to be a great addition to the React ecosystem that provides clean and predictable state management along with some very fancy debugging features.&lt;&#x2F;li&gt;
+&lt;li&gt;A Python programmer who wants to use React or Electron still has to navigate through the very confusing tooling (&lt;em&gt;npm&lt;&#x2F;em&gt;, &lt;em&gt;webpack&lt;&#x2F;em&gt;, &lt;em&gt;babel&lt;&#x2F;em&gt; etc.) before they can even start to create anything useful.&lt;&#x2F;li&gt;
+&lt;li&gt;I don’t want to deal with Javascript to design my UI.&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;There has to be a way to do all this in Python!&lt;&#x2F;p&gt;
+&lt;h4 id=&quot;the-magic-of-websockets&quot;&gt;The Magic of Websockets&lt;&#x2F;h4&gt;
+&lt;p&gt;Last week, I came across this &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;medium.com&#x2F;@tryexceptpass&#x2F;a-python-ate-my-gui-971f2326ce59#.lpb3pnf2d&quot;&gt;article&lt;&#x2F;a&gt; which seemed to reflect many of the problems that I had faced when it came to Python GUIs. The article is part of a 3-part (so far) series that ends with the creation of &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;github.com&#x2F;tryexceptpass&#x2F;sofi&quot;&gt;Sofi&lt;&#x2F;a&gt; (Cheers &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;medium.com&#x2F;u&#x2F;138c0eb26be5&quot;&gt;Cristian&lt;&#x2F;a&gt;!). As described in the article, Sofi is:&lt;&#x2F;p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;a system that will generate the necessary HTML and JavaScript code typically needed to produce a single-page application and serve it up through WebSockets&lt;&#x2F;p&gt;
+&lt;&#x2F;blockquote&gt;
+&lt;p&gt;Though it is at a very early stage in its design, Sofi seems to do what it is supposed to. It allows you to design UIs in Python while leveraging web technologies like Bootstrap to render them. One thing I did not like about Sofi was the imperative nature of the UI design which reminded me of jQuery (and maybe a bit of Java AWT). After my experience with React, I wanted something declarative and functional.&lt;&#x2F;p&gt;
+&lt;p&gt;So, is it possible to leverage websockets to implement something that keeps the general idea behind Sofi, but is declarative and functional like React?&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;flybywire&quot;&gt;flybywire&lt;&#x2F;h3&gt;
+&lt;p&gt;&lt;em&gt;flybywire&lt;&#x2F;em&gt; is my ongoing experiment based on Sofi to create a more declarative UI library. It re-renders the page every time the state changes. It uses a virtual-dom system similar to that used by React, to only update those parts of the page that have actually changed. The coding style in &lt;em&gt;flybywire&lt;&#x2F;em&gt; applications was modeled after that of React. The library includes a helper function that allows components to be defined in a syntax inspired by JSX.&lt;&#x2F;p&gt;
+&lt;h4 id=&quot;usage&quot;&gt;Usage&lt;&#x2F;h4&gt;
+&lt;p&gt;Below is a really simple demo app that is included with the library:&lt;&#x2F;p&gt;
+&lt;p&gt;A simple counter app made using &lt;strong&gt;flybywire&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;And this is &lt;strong&gt;counter.py.&lt;&#x2F;strong&gt;&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;from &lt;&#x2F;span&gt;&lt;span&gt;flybywire.core &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;import &lt;&#x2F;span&gt;&lt;span&gt;App  
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;from &lt;&#x2F;span&gt;&lt;span&gt;flybywire.dom &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;import &lt;&#x2F;span&gt;&lt;span&gt;h
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;CounterView&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;count&lt;&#x2F;span&gt;&lt;span&gt;):  
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&amp;quot;&amp;quot;&amp;quot;A simple functional stateless component.&amp;quot;&amp;quot;&amp;quot;  
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;h&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;h1&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;str&lt;&#x2F;span&gt;&lt;span&gt;(count))
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;class &lt;&#x2F;span&gt;&lt;span style=&quot;color:#ebcb8b;&quot;&gt;CounterApp&lt;&#x2F;span&gt;&lt;span style=&quot;color:#eff1f5;&quot;&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;App&lt;&#x2F;span&gt;&lt;span style=&quot;color:#eff1f5;&quot;&gt;):  
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span&gt;\&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;_\_init\_\_(self):  &lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;        &amp;quot;&amp;quot;&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;Initialize the application.&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;&amp;quot;&amp;quot;  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;super&lt;&#x2F;span&gt;&lt;span&gt;().\&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;_\_init\_\_()  &lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.set\&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;_initial\_state(0)&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;render&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;):  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&amp;quot;&amp;quot;&amp;quot;Renders view given application state.&amp;quot;&amp;quot;&amp;quot;  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;h&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;div&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;,  
+&lt;&#x2F;span&gt;&lt;span&gt;                    \&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;[CounterView(count=self.state),  &lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;                     &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;h&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;button&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;, &amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;+&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;onclick &lt;&#x2F;span&gt;&lt;span&gt;= &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.increment),  
+&lt;&#x2F;span&gt;&lt;span&gt;                     &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;h&lt;&#x2F;span&gt;&lt;span&gt;(&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;button&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;, &amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;-&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;onclick &lt;&#x2F;span&gt;&lt;span&gt;= &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.decrement)\&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;]  &lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;                )
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;increment&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;e&lt;&#x2F;span&gt;&lt;span&gt;):  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&amp;quot;&amp;quot;&amp;quot;Increments counter.&amp;quot;&amp;quot;&amp;quot;  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.set\&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;_state(self.state + 1)&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;decrement&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;e&lt;&#x2F;span&gt;&lt;span&gt;):  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&amp;quot;&amp;quot;&amp;quot;Decrements counter.&amp;quot;&amp;quot;&amp;quot;  
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;.set\&lt;&#x2F;span&gt;&lt;span style=&quot;background-color:#bf616a;color:#2b303b;&quot;&gt;_state(self.state - 1)&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;app = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;CounterApp&lt;&#x2F;span&gt;&lt;span&gt;()  
+&lt;&#x2F;span&gt;&lt;span&gt;app.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;start&lt;&#x2F;span&gt;&lt;span&gt;()
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h4 id=&quot;how-it-works&quot;&gt;How it Works&lt;&#x2F;h4&gt;
+&lt;p&gt;The structure of the code above should be very familiar to anyone who has worked with React before. &lt;em&gt;flybywire&lt;&#x2F;em&gt; provides a helper function for building DOM structures. It is also possible to compose the UI out of stateless, functional components (like &lt;strong&gt;CounterView&lt;&#x2F;strong&gt; in the above example). This DOM structure is then converted into JSON format and sent to the browser over websockets using the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;www.autobahn.ws&#x2F;python&#x2F;&quot;&gt;autobahn&lt;&#x2F;a&gt; library. The javascript part of the library parses the virtual-DOM structure out of the JSON data and patches the existing DOM wherever it has changed. Any DOM event callbacks are also setup to be passed back to the Python app over websockets.&lt;&#x2F;p&gt;
+&lt;p&gt;Some of the core parts of this library such as the event server and event processor were directly taken from Sofi with a few modifications. Instead of Bootstrap-based widgets, &lt;em&gt;flybywire&lt;&#x2F;em&gt; allows you to define your own components that can be composed to form whatever widget you need.&lt;&#x2F;p&gt;
+&lt;p&gt;It is now possible to make some really simple apps using &lt;em&gt;flybywire&lt;&#x2F;em&gt;. However, the library is at a very early stage, given that the First Commit in the repository was only three days ago!&lt;&#x2F;p&gt;
+&lt;h4 id=&quot;what-doesn-t-work&quot;&gt;What doesn’t work&lt;&#x2F;h4&gt;
+&lt;p&gt;Here’s some things that are missing and&#x2F;or acts weird:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;Some basic manipulations of the DOM elements such as focusing a particular input box or clearing the input box after a certain action is completed are currently not possible. This will probably require putting back some of the command system from Sofi that I had removed when making &lt;em&gt;flybywire&lt;&#x2F;em&gt;. This can also possibly be fixed by moving to a platform like Electron which may give greater control over the rendering process.&lt;&#x2F;li&gt;
+&lt;li&gt;The server shuts down as soon as you close the browser window. This is done on purpose as there is currently no way to reset the application state without restarting the server. The shared state also results in weird behavior if you open multiple windows. Once we move to a platform like Electron, &lt;em&gt;flybywire&lt;&#x2F;em&gt; will have hopefully have more fine control over the life cycle of the application.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h4 id=&quot;coming-soon&quot;&gt;&lt;strong&gt;Coming Soon&lt;&#x2F;strong&gt;&lt;&#x2F;h4&gt;
+&lt;p&gt;I will probably add a few more features over the weekend, particularly a better Component class for creating stateful components. Any suggestions&#x2F;comments&#x2F;ideas and constructive criticism are welcome!&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Thomas Antony - orbiter</title>
+    <subtitle>My personal website and notes</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.thomasantony.com/tags/orbiter/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.thomasantony.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2022-01-10T23:49:12-06:00</updated>
+    <id>https://www.thomasantony.com/tags/orbiter/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Orbiter Addon Development in Rust</title>
+        <published>2022-01-10T23:49:12-06:00</published>
+        <updated>2022-01-10T23:49:12-06:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/orbiter-addon-rust/"/>
+        <id>https://www.thomasantony.com/posts/orbiter-addon-rust/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/orbiter-addon-rust/">&lt;p&gt;This short article will explore how to create a spacecraft addon for the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;orbit.medphys.ucl.ac.uk&#x2F;&quot;&gt;Orbiter&lt;&#x2F;a&gt; spaceflight simulator in the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;rust-lang.org&#x2F;&quot;&gt;Rust&lt;&#x2F;a&gt; programming language. I previously took a stab at this back in 2020 with &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;RustMFD&quot;&gt;limited success&lt;&#x2F;a&gt;. I was much less knowledgeable about Rust at the time and the tooling around C++ bindings were not as mature then. This post is a companion to &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;orbiter-rs&quot;&gt;this new repository&lt;&#x2F;a&gt; that contains a proof-of-concept for building a spacecraft addon for Orbiter in Rust.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;why-rust&quot;&gt;Why Rust?&lt;&#x2F;h2&gt;
+&lt;p&gt;Rust is a relatively new high level systems programming language with a focus on safety. Orbiter is written in C++ and therefore its addons are also typically written in C++. Rust development for Orbiter is facilitated using the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;cxx.rs&quot;&gt;cxx&lt;&#x2F;a&gt; crate.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;design&quot;&gt;Design&lt;&#x2F;h2&gt;
+&lt;p&gt;The repository in its current form produces a DLL file as its build artifact that can be loaded into Orbiter as an addon module. &lt;del&gt;Anyone wanting to create a Rust addon will clone&#x2F;fork the repository and build it along with the the Rust code for their addon.&lt;&#x2F;del&gt;(See update below).&lt;&#x2F;p&gt;
+&lt;p&gt;There are a limited number of Orbiter SDK functions currently available as Rust bindings in this prototype.
+This will expand in the future to hopefully encompass the majority of the API. The repository includes a demo addon that models NASA’s &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Surveyor_program&quot;&gt;Surveyor&lt;&#x2F;a&gt; probe. This follows from the C++ tutorial at &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.orbiterwiki.org&#x2F;wiki&#x2F;Vessel_Tutorial_1&quot;&gt;OrbiterWiki&lt;&#x2F;a&gt; and implements retro-thruster staging and differential thrust attitude control.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;developing-custom-spacecraft-addons&quot;&gt;Developing custom spacecraft addons&lt;&#x2F;h2&gt;
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Update 01&#x2F;11&#x2F;2022: This section has been changed to reflect changes to the crate&lt;&#x2F;strong&gt;&lt;&#x2F;em&gt;
+&lt;del&gt;All the spacecraft-specific code in the repository lives in its own file (&lt;code&gt;src&#x2F;shuttle_pb.rs&lt;&#x2F;code&gt; for example).&lt;&#x2F;del&gt;
+An addon crate implementing a spacecraft should import the &lt;code&gt;orbiter_rs&lt;&#x2F;code&gt; crate. It should then set its crate-type to &lt;code&gt;cdylib&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;toml&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-toml &quot;&gt;&lt;code class=&quot;language-toml&quot; data-lang=&quot;toml&quot;&gt;&lt;span&gt;[package]
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;name &lt;&#x2F;span&gt;&lt;span&gt;= &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;shuttlepb&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;version &lt;&#x2F;span&gt;&lt;span&gt;= &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;0.1.0&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;authors &lt;&#x2F;span&gt;&lt;span&gt;= [&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;Thomas Antony&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;]
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;edition &lt;&#x2F;span&gt;&lt;span&gt;= &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;2018&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;[lib]
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;crate-type &lt;&#x2F;span&gt;&lt;span&gt;= [&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;cdylib&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;]
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;[dependencies]
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;orbiter_rs &lt;&#x2F;span&gt;&lt;span&gt;= { &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;version &lt;&#x2F;span&gt;&lt;span&gt;= &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;0.1&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;path &lt;&#x2F;span&gt;&lt;span&gt;= &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;&#x2F;path&#x2F;to&#x2F;orbiter-rs&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot; }
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The crate should then have a &lt;code&gt;lib.rs&lt;&#x2F;code&gt; containing a struct that implements the &lt;code&gt;OrbiterVessel&lt;&#x2F;code&gt; trait. It should then use the &lt;code&gt;init_vessel&lt;&#x2F;code&gt; macro as shown below. This macro generates a stub that is links the Rust code to the OrbiterSDK. For example, in &lt;code&gt;lib.rs&lt;&#x2F;code&gt;:&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;rust&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-rust &quot;&gt;&lt;code class=&quot;language-rust&quot; data-lang=&quot;rust&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;use &lt;&#x2F;span&gt;&lt;span&gt;orbiter_rs::{
+&lt;&#x2F;span&gt;&lt;span&gt;    ODebug, OrbiterVessel, VesselContext, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;_V&lt;&#x2F;span&gt;&lt;span&gt;, init_vessel, FileHandle
+&lt;&#x2F;span&gt;&lt;span&gt;};
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;#[&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;derive&lt;&#x2F;span&gt;&lt;span&gt;(Default, Debug)]
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;pub struct &lt;&#x2F;span&gt;&lt;span&gt;ShuttlePB {
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;_some_param&lt;&#x2F;span&gt;&lt;span&gt;: &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;i32
+&lt;&#x2F;span&gt;&lt;span&gt;}
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;impl &lt;&#x2F;span&gt;&lt;span&gt;OrbiterVessel &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;ShuttlePB {
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;fn &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;set_class_caps&lt;&#x2F;span&gt;&lt;span&gt;(&amp;amp;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;mut &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;self&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;context&lt;&#x2F;span&gt;&lt;span&gt;: &amp;amp;VesselContext, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;_cfg&lt;&#x2F;span&gt;&lt;span&gt;: FileHandle) {
+&lt;&#x2F;span&gt;&lt;span&gt;        context.SetSize(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1.0&lt;&#x2F;span&gt;&lt;span&gt;);
+&lt;&#x2F;span&gt;&lt;span&gt;        context.SetPMI(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;_V&lt;&#x2F;span&gt;&lt;span&gt;!(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.50&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.50&lt;&#x2F;span&gt;&lt;span&gt;, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0.50&lt;&#x2F;span&gt;&lt;span&gt;));
+&lt;&#x2F;span&gt;&lt;span&gt;        context.AddMesh(&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;ShuttlePB&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;to_string&lt;&#x2F;span&gt;&lt;span&gt;());
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;}
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;init_vessel!(
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;fn &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;init&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;_h_vessel&lt;&#x2F;span&gt;&lt;span&gt;: OBJHANDLE, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;_flight_model&lt;&#x2F;span&gt;&lt;span&gt;: &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;i32&lt;&#x2F;span&gt;&lt;span&gt;) -&amp;gt; ShuttlePB
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        ShuttlePB::default()
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;fn &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;exit&lt;&#x2F;span&gt;&lt;span&gt;() {}
+&lt;&#x2F;span&gt;&lt;span&gt;);
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The addon may use any of the wrapped functions currently available. Any other Orbiter SDK functions will require wrappers to be generated for them. An automated tool like &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;google&#x2F;autocxx&quot;&gt;autocxx&lt;&#x2F;a&gt; may be worth investigating for this purpose.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;building-and-installing&quot;&gt;Building and Installing&lt;&#x2F;h2&gt;
+&lt;p&gt;The addon can be built using &lt;code&gt;cargo build&lt;&#x2F;code&gt; assuming that Visual Studio 2019 is available. Other C++ compilers may or may not work. Deploying the addon also requires a config file and any meshes and other dependencies. An example can be seen in &lt;code&gt;Config&#x2F;Surveyor.cfg&lt;&#x2F;code&gt;. Once you build the addon, the DLL will be available in the &lt;code&gt;target&#x2F;i686-pc-windows-msvc&#x2F;debug&lt;&#x2F;code&gt; folder. This will need to be renamed to match whatever module name you haev in the configuration file.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;summary&quot;&gt;Summary&lt;&#x2F;h2&gt;
+&lt;p&gt;This proof-of-concept gives a basic framework for building Orbiter addons in Rust. It is not a complete system by any metric and will require significant amounts of work before it can be considered that.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Setting up the Orbiter 2016 SDK in Visual Studio 2019</title>
+        <published>2020-08-08T12:39:52-05:00</published>
+        <updated>2020-08-08T12:39:52-05:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/2020/orbiter-sdk-vs-2019/"/>
+        <id>https://www.thomasantony.com/posts/2020/orbiter-sdk-vs-2019/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/2020/orbiter-sdk-vs-2019/">&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;orbit.medphys.ucl.ac.uk&#x2F;&quot;&gt;Orbiter&lt;&#x2F;a&gt; is to space flight, what X-Plane is to aviation. Orbiter has been around since the early 2000s and it seems like some of the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.orbiterwiki.org&#x2F;wiki&#x2F;Category:OrbiterSDK&quot;&gt;documentation&lt;&#x2F;a&gt; for add-on development is a bit out-dated. This post documents how to get an Orbiter 2016 addon development environment set-up on Windows 10, using tools available today (in 2020).&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;download-orbiter-2016&quot;&gt;Download Orbiter 2016&lt;&#x2F;h2&gt;
+&lt;p&gt;Download and install Orbiter following instructions at &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;orbit.medphys.ucl.ac.uk&#x2F;download.html&quot;&gt;http:&#x2F;&#x2F;orbit.medphys.ucl.ac.uk&#x2F;download.html&lt;&#x2F;a&gt;. “TexFilms” on Youtube has a very &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;youtube.com&#x2F;watch?v=BzcPO8rtLDQ&quot;&gt;good video&lt;&#x2F;a&gt; detailing how to install Orbiter 2016 along with some essential add-ons. &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.orbiter-forum.com&quot;&gt;Orbiter-Forum&lt;&#x2F;a&gt; is also a great resource. The rest of the post assumes that Orbiter 2016 is installed in &lt;strong&gt;C:\Orbiter&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;download-visual-studio-2019&quot;&gt;Download Visual Studio 2019&lt;&#x2F;h2&gt;
+&lt;p&gt;Download the Visual Studio 2019 Community Edition web installer from &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;visualstudio.microsoft.com&#x2F;downloads&#x2F;&quot;&gt;Visual Studio Download Center&lt;&#x2F;a&gt;. Run the installer and you will eventually see a window with something similar to this:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-installer-01.png&quot; alt=&quot;Visual Studio Installer&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Check the option that says “Desktop Development with C++”. You may also modify the install location for the compiler. Continue with the installation and wait for it to complete.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;build-a-sample-project&quot;&gt;Build a sample project&lt;&#x2F;h2&gt;
+&lt;p&gt;The Orbiter SDK is installed in &lt;strong&gt;C:\Orbiter\OrbiterSdk&lt;&#x2F;strong&gt;. The SDK includes some sample projects including custom vehicles and Multi-Functional Displays (MFDs). Open &lt;strong&gt;OrbiterSdk\CustomMFD\CustomMFD.vcproj&lt;&#x2F;strong&gt; in Visual Studio 2019. You will get a prompt asking you if you want to convert the project to make it compatible.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-01.png&quot; alt=&quot;Visual Studio Project Conversion&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Click “OK” to continue. Switch to the “Property Manager” tab at the bottom of “Solution Explorer”.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-property-manager.png&quot; alt=&quot;Visual Studio Property Manager Tab&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Within Property Manager, expand “CustomMFD” to show two options “Debug | WIn32” and “Release | Win32”. Expand both of these until you get an opton called “Orbiterroot”. Right click this and select Properties.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-orbiterroot.png&quot; alt=&quot;Visual Studio Orbiter Root Property Sheet&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Select “User Macros”. Ensure that the “OrbiterDir” variable is set to the correct Orbiter installation path.
+&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-orbiterroot-window.png&quot; alt=&quot;Visual Studio OrbiterDir&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Select “VC++ Directories”. Change the “Include Directories” and “Library Directories” settings as shown in the screenshow below. This will ensure that the compiler can find the Orbiter SDK header files and libraries.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-directories.png&quot; alt=&quot;Visual Studio VC++ Directories&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Click “OK” to close the property pages window. Right click on “CustomMFD” in Property Manager and select “Properties”. This should give you a window with an additional setting called “Debugging”. Change the settings as shown in the screenshot below. Please note that I use &lt;strong&gt;C:\Orbiter\Orbiter_ng.exe&lt;&#x2F;strong&gt; as the “Command” setting because I have the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;users.kymp.net&#x2F;~p501474a&#x2F;D3D9Client&#x2F;&quot;&gt;Orbiter D3D9Client&lt;&#x2F;a&gt; installed. If you are running a vanilla Orbiter installation, set this to &lt;strong&gt;C:\Orbiter\Orbiter.exe&lt;&#x2F;strong&gt; instead.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-debugging.png&quot; alt=&quot;Visual Studio Debugging Property Sheet&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;I got this handy tip from Andrew Stokes’ &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=knftMag1qc8&quot;&gt;video&lt;&#x2F;a&gt;. Go to &lt;strong&gt;C++ &amp;gt; Code Generation&lt;&#x2F;strong&gt; in the Property Sheet. Change Runtime Library to “&lt;strong&gt;Multithreaded (&#x2F;MT)&lt;&#x2F;strong&gt;” for your “Release” configuration and “&lt;strong&gt;Multithreaded Debug (&#x2F;MTd)&lt;&#x2F;strong&gt;” for your “Debug” configuration. This removes an external dependency on Visual Studio Runtime DLL.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-runtime-debug.png&quot; alt=&quot;Visual Studio Runtime Debug Configuration&quot; &#x2F;&gt;
+&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;vs-runtime-release.png&quot; alt=&quot;Visual Studio Runtime Release Configuration&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;At this point, if you hit Build (F7), you may get an error saying:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;RC : fatal error RC1110: could not open CustomMFD.rc
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;If this happens, switch back to “Solution Explorer” and delete the &lt;strong&gt;CustomMFD.rc&lt;&#x2F;strong&gt; file. Now the project should build successfully. It should be noted that the compiler places the output in the &lt;strong&gt;C:\Orbiter\Modules\Plugin&lt;&#x2F;strong&gt; directory by default. This can be verified by deleting &lt;strong&gt;C:\Orbiter\Modules\Plugin\CustomMFD.dll&lt;&#x2F;strong&gt; and rebuilding the project. Ensure that &lt;strong&gt;CustomMFD.dll&lt;&#x2F;strong&gt; appears in the folder after you build the project. You can now run Orbiter as usual or have Visual Studio start it for you by hitting “Debug”. Activate the Module within Orbiter Launcher as shown below to test it in the simulator.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;orbiter-sdk-vs-2019&#x2F;orbiter-modules.png&quot; alt=&quot;Enable CustomMFD in Orbiter Launcher’s Modules page&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Your development environment is now ready.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Thomas Antony - space</title>
+    <subtitle>My personal website and notes</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.thomasantony.com/tags/space/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.thomasantony.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2021-08-19T15:05:51-05:00</updated>
+    <id>https://www.thomasantony.com/tags/space/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Deriving the MSL&#x2F;Apollo Entry Guidance Algorithm</title>
+        <published>2021-08-19T15:05:51-05:00</published>
+        <updated>2021-08-19T15:05:51-05:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/2021/msl-apollo-guidance/"/>
+        <id>https://www.thomasantony.com/posts/2021/msl-apollo-guidance/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/2021/msl-apollo-guidance/">&lt;p&gt;&lt;div class=&quot;video-wrapper&quot; data-streaming=&quot;youtube&quot; data-videoid=3hf2--gw4Xk&quot; style=&quot;display: flex; justify-content: center;&quot;&gt;
+	&lt;a href=&quot;https:&#x2F;&#x2F;youtu.be&#x2F;3hf2--gw4Xk&quot;&gt;
+		&lt;img alt=&quot;YouTube Thumbnail&quot; src=&quot;https:&#x2F;&#x2F;img.youtube.com&#x2F;vi&#x2F;3hf2--gw4Xk&#x2F;0.jpg&quot; &#x2F;&gt;
+	&lt;&#x2F;a&gt;
+&lt;&#x2F;div&gt;
+
+This post is a companion to the &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;youtu.be&#x2F;3hf2--gw4Xk&quot;&gt;video&lt;&#x2F;a&gt; linked above and includes a full derivation of the Apollo entry guidance longitudinal control algorithm. Please watch the video for more context. Full source code of Jupyter notebooks implementing the algorithm can be found at &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;msl-apollo-entry-guidance&quot;&gt;&lt;strong&gt;thomasantony&#x2F;msl-apollo-entry-guidance&lt;&#x2F;strong&gt;&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;NASA’s &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;mars.nasa.gov&#x2F;mars-exploration&#x2F;missions&#x2F;mars-science-laboratory&#x2F;&quot;&gt;Mars Science Laboratory&lt;&#x2F;a&gt; mission showcased an advancement in entry technology that allowed it to land much closer to its designated landing site than previous missions. It used with great success, the same guidance algorithm originally used by the Apollo Command Module when returning from the moon. By modulating its lift vector, MSL was able to counteract errors in its trajectory during hypersonic flight and combined with the famous &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.nasa.gov&#x2F;mission_pages&#x2F;msl&#x2F;multimedia&#x2F;gallery&#x2F;pia14839.html&quot;&gt;“sky-crane” maneuver&lt;&#x2F;a&gt;, deliver the Curiosity rover to within 2.5 km of its targeted landing site next to Gale Crater. Last year’s &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;mars.nasa.gov&#x2F;mars-exploration&#x2F;missions&#x2F;mars2020&#x2F;&quot;&gt;Mars 2020&lt;&#x2F;a&gt; mission used the same guidance system to successfully land the Perseverance rover within Jezero crater.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;apollo-guidance-algorithm-overview&quot;&gt;Apollo Guidance Algorithm Overview&lt;&#x2F;h2&gt;
+&lt;p&gt;The goal of the Apollo guidance algorithm is to minimize the error in “range” along the ground when compared to that of a pre-computed reference trajectory. It does not try to exactly match the reference trajectory, but instead computes a constant bank angle that is supposed to minimize the downrange distance error at the point where the vehicle reaches terminal altitude. This computation is repeated several times a second in the same manner as a closed-loop control system to correct for deviations in the trajectory due to external or internal factors.&lt;&#x2F;p&gt;
+&lt;p&gt;The guidance algorithm uses bank angle to control the amount of vertical lift. This has the side-effect of causing lateral motion that takes the spacecraft away from the desired path. In order to account for this, the bank angle commanded is reversed when the predicted cross-range error exceeds a certain amount, effectively creating a series of S-turns. This is similar to the S-turns performed by the Space Shuttle during its re-entry.&lt;&#x2F;p&gt;
+&lt;p&gt;This article focuses on the downrange error control.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;2dof-dynamic-model&quot;&gt;2DOF Dynamic Model&lt;&#x2F;h2&gt;
+&lt;p&gt;The MSL entry vehicle is modeled in two-dimensions using a vehicle-centric polar coordinate system. The state variables in the model are altidude ($h$), downrange distance ($s$), speed ($v$) and flight path angle($\gamma$). Their equations of motion are as follows:&lt;&#x2F;p&gt;
+&lt;!-- Figure 1 source : https:&#x2F;&#x2F;ntrs.nasa.gov&#x2F;api&#x2F;citations&#x2F;20170001619&#x2F;downloads&#x2F;20170001619.pdf --&gt;
+&lt;div&gt;
+    $$
+\begin{align*}
+    \frac{d h}{dt} &amp;amp;= v \sin{\gamma} \nonumber \\
+    \frac{d s}{dt} &amp;amp;= v \cos{\gamma}  \\
+    \frac{d v}{dt} &amp;amp;= -{{D&amp;#x2F;m}} - {{g}} \sin(\gamma)  \\
+    \frac{d \gamma}{dt} &amp;amp;= \frac{1}{v} \left(\frac{v^2 \cos(\gamma)}{{{R_M}} + h} + \frac{L \cos{u}}{m} - {{g}}\cos(\gamma)\right) \\
+\end{align*}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;where&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align*}
+\frac{D}{m} &amp;amp;= \frac{\rho v^2}{2 \beta} &amp;amp;;&amp;amp; \text{ Drag Acceleration}\\
+\frac{L}{m} &amp;amp;= \frac{D}{m}\enspace (L&amp;#x2F;D) &amp;amp;;&amp;amp;\text{ Lift Acceleration}\\
+\nonumber\\
+\rho &amp;amp;= \rho_0 e^{-h&amp;#x2F;H} &amp;amp;;&amp;amp; \text{ Atmosphere Model}\\
+\nonumber\\
+\beta &amp;amp;= 120 \text{kg&amp;#x2F;m$^2$} &amp;amp;;&amp;amp; \text{ Ballistic Coefficient} \\
+(L&amp;#x2F;D) &amp;amp;= 0.24 &amp;amp;;&amp;amp;\text{ Lift-to-Drag Ratio}
+\end{align*}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Surface atmospheric density, $\rho_0$ and scale height, $H$ define the exponential atmospheric model. $g$ is a constant value for acceleration due to gravity. $u$ is the bank angle of the vehicle. The states are collectively referred to as $\mathbf{x}$. The equations of motions may be collectively referred to as $\mathbf{f}(\mathbf{x}, u, t)$.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;deriving-the-apollo-entry-guidance-algorithm&quot;&gt;Deriving the Apollo Entry Guidance Algorithm&lt;&#x2F;h2&gt;
+&lt;h3 id=&quot;note-on-the-variation-operator&quot;&gt;Note on the Variation Operator&lt;&#x2F;h3&gt;
+&lt;p&gt;This derivation requires the use of the “variation operator”, denoted by $\delta$, sometimes called a &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Functional_derivative&quot;&gt;functional derivative&lt;&#x2F;a&gt; or variational derivative. A functional is a function that acts on functions. For example, $J(y(t))$ is a functional because $y$ is itself a function of time. Here $J$ is a scalar quantity derived from a function $y(t)$, that essentially consists of an infinite number of points.&lt;&#x2F;p&gt;
+&lt;p&gt;The variational operator is to functionals, what derivatives are to functions. Similar to how a stationary point of a function can be found by setting its derivative to zero, the stationary point of a functional can be found by setting its variation to zero.&lt;&#x2F;p&gt;
+&lt;p&gt;Please check the following links if you want to learn more:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=vqDHO2eKXcs&quot;&gt;https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=vqDHO2eKXcs&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;canvas.vt.edu&#x2F;files&#x2F;1315932&#x2F;download?download_frd=1&quot;&gt;https:&#x2F;&#x2F;canvas.vt.edu&#x2F;files&#x2F;1315932&#x2F;download?download_frd=1&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;deriving-bank-angle-policy&quot;&gt;Deriving bank angle policy&lt;&#x2F;h3&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;msl-apollo-guidance&#x2F;Rf_derivation_plot.png&quot; alt=&quot;Reference Trajectory and Perturbed Trajectory&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;The goal is to find the constant bank angle $u$ that will guide the spacecraft from the perturbed starting state $\mathbf{x_0}$ to the same range as the reference trajectory. Let’s call this function $J$. Any variable with an “f” in the suffix denotes that it is evaluated at the terminal point of the trajectory and the ‘*’ denotes that it is part of the reference trajectory.&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+J = R_f &amp;amp;= s_f + \dot{s_f} dt_f = s_f + v_f \cos(\gamma_f)  dt_f \label{eqn:J_1}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;From the equations of motion,&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\dot{h_f} &amp;amp;= \frac{dh_f}{dt_f} \implies dt_f = \frac{dh_f}{\dot{h_f}} \label{eqn:h_f_expr}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Substituting $\eqref{eqn:h_f_expr}$ in $\eqref{eqn:J_1}$,&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;div&gt;
+    $$
+\begin{align}
+J &amp;amp;= s_f + \frac{v_f \cos(\gamma_f) }{\dot{h_f}} dh_f \\ 
+ &amp;amp;= s_f + \frac{v_f \cos(\gamma_f)}{v_f \sin(\gamma_f)} dh_f
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+
+Assuming that the reference trajectory terminates at the ground, we get $dh_f = 0 - h_f = -h_f$&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\implies J = s_f - cot(\gamma_f) h_f = \Phi(\mathbf{x}_f)
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;We want to now find a constant value of $u$ that will keep J constant at $J = R_f = R_f^*$ even with perturbations. We are able to control the trajectory by influencing $u$ and are constrained by physics i.e. equations of motion, $\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x},u,t)$. These constraints can be adjoined to $J$ using &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Costate_equation&quot;&gt;co-states&lt;&#x2F;a&gt; $\mathbf{\lambda}^\intercal = \left[\lambda_h\enspace\lambda_s\enspace\lambda_v\enspace\lambda_\gamma\right]$, one for each state. This is very similar to Lagrange multipliers used in function optimization. In this case, each costate is a function that has its own equation of motion which will be derived here.&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+J&amp;#x27; =  \Phi(\mathbf{x}_f) + \int_{t_0}^{t_f} \mathbf{\lambda}^\intercal(t) \left\{ \mathbf{f}(\mathbf{x},u, t) - \dot{\mathbf{x}}\right\} dt
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;To find the stationary point of $J$ we apply the variation operator. We also shorten $\mathbf{f}(\mathbf{x},u, t)$ to just $\mathbf{f}$.&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\delta J&amp;#x27; &amp;amp;= \frac{\partial \Phi}{\partial \mathbf{x}}\delta \mathbf{x}\bigg|_{t=t_f}  + \delta \left[ \int_{t_0}^{t_f} \mathbf{\lambda}^\intercal(t) \left\{ \mathbf{f} - \dot{\mathbf{x}}) \right\} dt \right] \nonumber\\
+&amp;amp;= \frac{\partial \Phi}{\partial \mathbf{x}}\delta \mathbf{x}\bigg|_{t=t_f}  + \delta \int_{t_0}^{t_f} \bigg[ \mathbf{\lambda}^\intercal(t) \mathbf{f} - \mathbf{\lambda}^\intercal(t)\dot{\mathbf{x}}\bigg] dt \nonumber\\
+&amp;amp;= \frac{\partial \Phi}{\partial \mathbf{x}}\delta \mathbf{x}\bigg|_{t=t_f}  + \int_{t_0}^{t_f} \delta \big[ \mathbf{\lambda}^\intercal(t) \mathbf{f} \big] - \delta\big[\mathbf{\lambda}^\intercal(t)\dot{\mathbf{x}}\big] dt  \nonumber\\
+&amp;amp;= \frac{\partial \Phi}{\partial \mathbf{x}}\delta \mathbf{x}\bigg|_{t=t_f}  + \int_{t_0}^{t_f} \delta \big[ \mathbf{\lambda}^\intercal(t) \mathbf{f} \big] - \delta\big[\mathbf{\lambda}^\intercal\dot{\mathbf{x}}\big] dt 
+
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Applying the chain rule to the variation operator&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\delta J&amp;#x27; &amp;amp;= \frac{\partial \Phi}{\partial \mathbf{x}}\delta \mathbf{x}\bigg|_{t=t_f}  + \int_{t_0}^{t_f} \mathbf{\lambda}^\intercal \delta \mathbf{f} + \delta\mathbf{\lambda}^\intercal \mathbf{f} - \delta\mathbf{\lambda}^\intercal(t)\dot{\mathbf{x}} - \mathbf{\lambda}^\intercal\delta\dot{\mathbf{x}} \enspace\enspace dt  \label{eqn:Jprime_1}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Applying &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Leibniz_integral_rule&quot;&gt;Leibniz Rule&lt;&#x2F;a&gt; to the first term of the integral in ${\eqref{eqn:Jprime_1}}$,&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\int_{t_0}^{t_f} \mathbf{\lambda}^\intercal \delta \mathbf{f}(\mathbf{x}, u, t)\enspace dt = \int_{t_0}^{t_f} \mathbf{\lambda^\intercal} \frac{\partial \mathbf{f}}{\partial \mathbf{x}} \delta\mathbf{x} + \mathbf{\lambda^\intercal} \frac{\partial \mathbf{f}}{\partial \mathbf{u}} \delta\mathbf{u}\enspace dt \label{eqn:Jprime_int_term1}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Integration_by_parts&quot;&gt;Integrating by parts&lt;&#x2F;a&gt;, the fourth term of the integral in ${\eqref{eqn:Jprime_1}}$,&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\int_{t_0}^{t_f} \mathbf{\lambda}^\intercal(t)\enspace\delta\dot{\mathbf{x}}\enspace dt &amp;amp;= \int_{t_0}^{t_f} \frac{d}{dt}\big( \mathbf{\lambda}^\intercal \delta \mathbf{x} \big) dt - \int_{t_0}^{t_f} \dot{\mathbf{\lambda}}(t)\enspace\delta x \enspace dt \\
+&amp;amp;= \bigg[ {\lambda}^\intercal \delta \mathbf{x} \bigg]_{t_0}^{t_f} - \int_{t_0}^{t_f} \dot{\mathbf{\lambda}}(t)\enspace\delta x \enspace dt \label{eqn:Jprime_int_term4}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Substituting $\eqref{eqn:Jprime_int_term1}$ and $\eqref{eqn:Jprime_int_term4}$ in ${\eqref{eqn:Jprime_1}}$,&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\delta J&amp;#x27; &amp;amp;= \frac{\partial \Phi}{\partial \mathbf{x}}\delta \mathbf{x}\bigg|_{t=t_f}  + \int_{t_0}^{t_f} \mathbf{\lambda^\intercal} \frac{\partial \mathbf{f}}{\partial \mathbf{x}} \delta\mathbf{x} + \mathbf{\lambda^\intercal} \frac{\partial \mathbf{f}}{\partial \mathbf{u}} \delta\mathbf{u}  + \delta\mathbf{\lambda}^\intercal \overbrace{\left(\mathbf{f} - \dot{\mathbf{x}}\right)}^{= 0} \enspace dt - \bigg[ {\lambda}^\intercal \delta \mathbf{x} \bigg]_{t_0}^{t_f} + \int_{t_0}^{t_f} \dot{\mathbf{\lambda}}(t)\enspace\delta x \enspace dt \\
+
+\delta J&amp;#x27; &amp;amp;= \bigg[\bigg(\frac{\partial \Phi}{\partial \mathbf{x}} - \mathbf{\lambda}^\intercal\bigg)\delta \mathbf{x}\bigg]_{t=t_f}  + \left( \mathbf{\lambda}^\intercal \delta \mathbf{x} \right)\bigg|_{t=t_0}+ \int_{t_0}^{t_f} \delta\mathbf{x}(\mathbf{\lambda}^\intercal\frac{\partial \mathbf{f}}{\partial \mathbf{x}}  + \dot{\mathbf{\lambda}}) \enspace dt + \int_{t_0}^{t_f} \mathbf{\lambda}^\intercal \frac{\partial \mathbf{f}}{\partial \mathbf{u}} \delta\mathbf{u} \enspace dt\label{eqn:Jprime_2}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Set $\delta J’ = 0$ to find the stationary point of $J’$. We choose co-states to have the following equations of motion so that they cancel out the third term in $\eqref{eqn:Jprime_2}$:&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\mathbf{\dot{\lambda}} = -\mathbf{\lambda}^\intercal\frac{\partial \mathbf{f}}{\partial \mathbf{x}} \label{eqn:costate_eom}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Now focusing on the first term of $\eqref{eqn:Jprime_2}$,&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\text{Let }\bigg[\bigg(\frac{\partial \Phi}{\partial \mathbf{x}} - \mathbf{\lambda}^\intercal\bigg)\delta \mathbf{x}\bigg]_{t=t_f} &amp;amp;= 0 \nonumber \\
+\implies \mathbf{\lambda}^\intercal(t_f) &amp;amp;= \frac{\partial \Phi(t_f)}{\partial \mathbf{x}(t_f)} \label{eqn:costate_bc_vec}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;This gives us the boundary conditions on the costates as follows:&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\lambda_h(t_f) &amp;amp;= \frac{\partial \Phi}{\partial h_f} =  - \cot{\gamma_f} \\
+\lambda_s(t_f) &amp;amp;= \frac{\partial \Phi}{\partial s_f} =  1 \\
+\lambda_v(v_f) &amp;amp;= \frac{\partial \Phi}{\partial v_f} =  0 \\
+\lambda_\gamma(t_f) &amp;amp;= \frac{\partial \Phi}{\partial \gamma_f} =  0 \\
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Therefore, assuming the conditions in $\eqref{eqn:costate_eom}$ and $\eqref{eqn:costate_bc_vec}$ hold for the costates, the condition for the stationary point of $J’$ is given by:&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\delta J&amp;#x27; = \mathbf{\lambda}^\intercal(t_0) \delta \mathbf{x}(t_0) + \int_{t_0}^{t_f} \mathbf{\lambda^\intercal}\frac{\partial \mathbf{f}}{\partial \mathbf{u}} \delta u\enspace dt = 0\\
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Apollo guidance assumes that the bank angle correction, $\delta u$ is constant for the whole trajectory.&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\mathbf{\lambda}^\intercal(t_0) \delta \mathbf{x}(t_0) &amp;amp;= - \delta u \int_{t_0}^{t_f} \mathbf{\lambda^\intercal}\frac{\partial \mathbf{f}}{\partial \mathbf{u}}\enspace dt \\
+\delta u &amp;amp;= -\frac{\mathbf{\lambda}^\intercal(t_0) \delta \mathbf{x}(t_0)}{\int_{t_0}^{t_f} \mathbf{\lambda^\intercal}\frac{\partial \mathbf{f}}{\partial \mathbf{u}}\enspace dt} \label{eqn:delu_1}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Eq. $\eqref{eqn:delu_1}$ is giving us a “correction factor” for the bank angle $u$ that should minimize the range error at the terminal point if applied over the entire trajectory. This needs to be simplified into something that can be computed on-board the flight computers.&lt;&#x2F;p&gt;
+&lt;p&gt;Looking at just the numerator of $\eqref{eqn:delu_1}$.&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\mathbf{\lambda}^\intercal(t_0) \delta\mathbf{x}(t_0) = \lambda_h(t_0) \delta h(t_0) + \lambda_s(t_0) \delta s(t_0) + \lambda_v(t_0) \delta v(t_0) + \lambda_\gamma(t_0) \delta \gamma(t_0)
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Since we are trying to keep $J$ stationary about the reference trajectory, all of the terms here must be evaluated w.r.t the reference trajectory (denoted by the $^*$). We also change the independent variable to the velocity, $v$ as that is a better value for matching up the current state of the vehicle to the reference state (for computing the $\delta$’s).&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\mathbf{\lambda^*}^\intercal(v_0) \delta\mathbf{x}(v_0) = \lambda_h^*(v_0) \delta h(v_0) + \lambda_s^*(v_0) \delta s(v_0) + \lambda_v^*(v_0) \underbrace{\delta v(v_0)}_{ = 0} + \lambda_\gamma^*(v_0) \delta \gamma(v_0) \label{eqn:delu_numerator}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Also, the altitude rate $\dot{h}$ and drag acceleration $D&#x2F;m$ are more accurately estimated by sensors on board the spacecraft than the altitude or flight-path angle.&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\dot{h} &amp;amp;= v \sin{\gamma} \nonumber\\
+\implies \delta \dot{h} &amp;amp;= \sin{\gamma} \overbrace{\delta v}^{=0} + v \cos{\gamma} \delta \gamma \nonumber\\
+\implies \delta \dot{\gamma} &amp;amp;= \frac{\delta\dot{h}}{v \cos{\gamma}} \label{eqn:delgam_to_delhdot}\\
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Assuming exponential atmospheric model with scale height $H$,
+&lt;div&gt;
+    $$
+\begin{align}
+\frac{D}{m} &amp;amp;= \frac{\rho_0 e^{-h&amp;#x2F;H} v^2 C_d A_{ref}}{2m}\nonumber\\
+\delta(\frac{D}{m}) &amp;amp;= \frac{\rho_0 e^{-h&amp;#x2F;H} C_d A_{ref}}{2m} (v^2 \frac{\delta h}{H} + 2v\overbrace{\delta v}^{=0})\nonumber\\
+\implies \delta(\frac{D}{m}) &amp;amp;= -\frac{(D&amp;#x2F;m)}{H} \delta h \label{eqn:delh_to_deldm}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;&#x2F;p&gt;
+&lt;p&gt;Substituting $\eqref{eqn:delgam_to_delhdot}$ and $\eqref{eqn:delh_to_deldm}$ into $\eqref{eqn:delu_numerator}$&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\mathbf{\lambda^*}^\intercal(v_0) \delta\mathbf{x}^*(v_0) &amp;amp;= \frac{-H\lambda_h^*(v_0) }{\frac{D}{m}^*(v_0)} \delta(\frac{D}{m} (v_0))  + \lambda_s^*(v_0) \delta s(v_0) + \frac{\lambda_\gamma^*(v_0)}{v_0^* \cos{(\gamma^*(v_0))}}\delta\dot{h}^*(v_0)
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;For denominator of $\eqref{eqn:delu_1}$, introduce new state $\lambda_u(t)$ such that&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\lambda_u &amp;amp;= \int_{t_0}^{t_f}-\frac{\partial \mathbf{f}}{\partial \mathbf{u}}^\intercal \mathbf{\lambda}\enspace dt 
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;One option we have is to compute this integral on board the vehicle in every guidance cycle. However this can be very expensive (especially considering the hardware this was originally designed for). So we differentiate (34) w.r.t $t_0$ and apply Leibniz Rule to get&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\frac{\partial \lambda_u}{\partial t_0} &amp;amp;= -\frac{\partial \mathbf{f}}{\partial \mathbf{u}}^\intercal \mathbf{\lambda}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;The boundary condition for $\lambda_u$ can be obtained as :&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\lambda_u(t_0=t_f) = \int_{t_f}^{t_f}-\frac{\partial \mathbf{f}}{\partial \mathbf{u}}^\intercal \mathbf{\lambda}\enspace dt = 0
+$$
+&lt;&#x2F;div&gt;
+&lt;h2 id=&quot;apollo-guidance-bank-angle-policy&quot;&gt;Apollo Guidance Bank Angle Policy&lt;&#x2F;h2&gt;
+&lt;p&gt;When we actually implement this guidance algorithm, $t_0$ and $\mathbf{\mathbf{x}_0}$ corresponds to the “current” time and state of the spacecraft. All the $\delta{\mathbf{x}}$ values are therefore computed by comparing the current trajectory to the reference trajectory. For example,&lt;&#x2F;p&gt;
+&lt;p&gt;$\delta h(v_0) = h(v_0) - h^{*}(v_0)$&lt;&#x2F;p&gt;
+&lt;p&gt;where $h(v_0)$ is the current altitude and $h^*(v_0)$ is the altitude on the reference trajectory corresponding to the current speed.&lt;&#x2F;p&gt;
+&lt;p&gt;Putting it all together, $\eqref{eqn:delu_1}$ becomes&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\delta u =  -\frac{\frac{-H\lambda_h^*(v_0)}{(D&amp;#x2F;m)^*(v_0)}\delta((D&amp;#x2F;m) (v_0)) + \lambda_s^*(v_0) \delta s(v_0) +  \frac{\lambda_\gamma^*(v_0)}{v_0^* \cos{(\gamma(v_0))}}\delta\dot{h}(v_0)}{\lambda_u^*(v_0)}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;The terms containing $*$ can be pre-computed on the ground along with teh reference trajectory. These terms can therefore be substituted by:&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+F_1(v_0) &amp;amp;= \frac{H \lambda_h^*(v_0)}{\frac{D}{m}^*(v_0)}\\
+F_2(v_0) &amp;amp;= \frac{\lambda_\gamma^*(v_0)}{v_0^* \cos{\gamma^*(v_0)}} \\
+F_3(v_0) &amp;amp;= \lambda_u^*(v_0)
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;Also, it can be found that $\lambda_s$ has a constant value of 1 since $\frac{\partial \mathbf{s}}{\partial s} = 0$ and $\lambda_s(t_f) = 1$.&lt;&#x2F;p&gt;
+&lt;p&gt;So the final expression for $\delta u$ becomes:&lt;&#x2F;p&gt;
+&lt;div&gt;
+    $$
+\begin{align}
+\delta u =  \frac{- \delta s(v_0) -F_1(v_0) \delta(\frac{D}{m} (v_0))  - F_2 (v_0) \delta\dot{h}(v_0)}{F_3(v_0)}
+\end{align}
+$$
+&lt;&#x2F;div&gt;
+&lt;p&gt;$\delta u$ is added to the reference bank angle $u$ to obtain the bank angle to be commanded in each guidance cycle.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;some-notes-on-implementation&quot;&gt;Some Notes on Implementation&lt;&#x2F;h2&gt;
+&lt;p&gt;One key bottleneck that I found during implementation was the data-lookup within the reference trajectory data. Right now, the reference trajectory data is stored in a 2D numpy array. In every guidance cycle, we do a lookup within this array to find the data row with the closest value of velocity to the vehicle’s current velocity. This &lt;em&gt;could&lt;&#x2F;em&gt; be made much more efficient with a better data structure.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;&#x2F;h2&gt;
+&lt;p&gt;The &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;thomasantony&#x2F;msl-apollo-entry-guidance&#x2F;tree&#x2F;master&#x2F;notebooks&quot;&gt;Jupyter notebooks&lt;&#x2F;a&gt; implement the algorithm as well as a Monte Carlo simulation system for testing it. I will be updating them to add more notes and details on the implementation to clarify things further.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+&lt;p&gt;[1] R.D.Braun and R.M. Manning, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;smartech.gatech.edu&#x2F;bitstream&#x2F;handle&#x2F;1853&#x2F;8390&#x2F;IEEEPaper06ID0076FINAL.pdf&quot;&gt;Mars Exploration Entry, Descent and Landing Challenges&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;[2] M. Pajola, et. al., &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.researchgate.net&#x2F;publication&#x2F;331289183_Planetary_Mapping_for_Landing_Sites_Selection_The_Mars_Case_Study&quot;&gt;Planetary Mapping for Landing Sites Selection: The Mars Case Study&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;[3] L. Blackmore, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;larsblackmore.com&#x2F;nae_bridge_2016.pdf&quot;&gt;Autonomous Precision Landing of Space Rockets&lt;&#x2F;a&gt;, Page 15&lt;&#x2F;p&gt;
+&lt;p&gt;[4] C.R. Heidrich, E. Roelke, S.W. Albert and R.D. Braun, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.researchgate.net&#x2F;publication&#x2F;344238595_Comparative_Study_Of_Lift-And_Drag-Modulation_Control_Strategies_For_Aerocapture&quot;&gt;Comparative Study Of Lift And Drag Modulation Control Strategies For Aerocapture&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;[5] &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;ntrs.nasa.gov&#x2F;api&#x2F;citations&#x2F;20010038142&#x2F;downloads&#x2F;20010038142.pdf&quot;&gt;Entry System Design Considerations for Mars Landers&lt;&#x2F;a&gt;“ - includes more details about the Apollo Guidance Algorithm on Page 12&lt;&#x2F;p&gt;
+&lt;p&gt;[6] P.D. Burkhart et. al., &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.researchgate.net&#x2F;publication&#x2F;4333698_Mars_Science_Laboratory_Entry_Descent_and_Landing_System_Overview&quot;&gt;Mars Science Laboratory Entry, Descent, and Landing System Overview&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;[7] G.F. Mendeck, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;ntrs.nasa.gov&#x2F;api&#x2F;citations&#x2F;20110003649&#x2F;downloads&#x2F;20110003649.pdf&quot;&gt;Mars Science Laboratory Entry Guidance&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;[8] D.G. Ives, D.K. Geller and G.L. Carman, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arc.aiaa.org&#x2F;doi&#x2F;10.2514&#x2F;6.1998-4570&quot;&gt;Apollo-derived Mars precision lander guidance&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;[9] G.F. Mendeck and G.L. Carman, &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;arc.aiaa.org&#x2F;doi&#x2F;10.2514&#x2F;6.2002-4502&quot;&gt;Guidance Design for Mars Smart Landers Using the Entry Terminal Point Controller&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Thomas Antony - docker</title>
+    <subtitle>My personal website and notes</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.thomasantony.com/tags/docker/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.thomasantony.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-02-09T03:42:31.359+00:00</updated>
+    <id>https://www.thomasantony.com/tags/docker/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Using VirtualCAN inside docker on macOS</title>
+        <published>2018-02-09T03:42:31.359+00:00</published>
+        <updated>2018-02-09T03:42:31.359+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/2018/tantony-using-virtualcan-inside-docker-on-macos-cfa10f7e75d6/"/>
+        <id>https://www.thomasantony.com/posts/2018/tantony-using-virtualcan-inside-docker-on-macos-cfa10f7e75d6/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/2018/tantony-using-virtualcan-inside-docker-on-macos-cfa10f7e75d6/">&lt;p&gt;At &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;http:&#x2F;&#x2F;www.smart-ag.com&#x2F;&quot;&gt;SmartAg&lt;&#x2F;a&gt;, we use Docker to manage the development and runtime environments for our embedded software. For performing full-system integrated tests, we have built comprehensive simulators that mimic the behavior of the hardware that we automate. Since most of the hardware communication happens over CAN, VirtualCAN is a great way of faking the hardware signals.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;medium&#x2F;1__xk974__nijAtuCTMhs7B0__w.png&quot; alt=&quot;&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;Until now, any code that required a CAN interface could not run on my Macbook Pro. This was primarily because the linux kernel used by &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.docker.com&#x2F;docker-mac&quot;&gt;Docker for Mac&lt;&#x2F;a&gt; lacks support for &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;SocketCAN&quot;&gt;SocketCAN&lt;&#x2F;a&gt; or VirtualCAN. After much &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;docker&#x2F;for-mac&#x2F;issues&#x2F;2580&quot;&gt;head-bashing&lt;&#x2F;a&gt;, I realized that a better option would be &lt;code&gt;[docker-machine](https:&#x2F;&#x2F;docs.docker.com&#x2F;machine&#x2F;overview&#x2F;)&lt;&#x2F;code&gt; , which is how docker was originally run on macOS before the official “Docker for Mac” release.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;setting-up-a-can-enabled-docker-machine-vm&quot;&gt;Setting up a CAN-enabled docker-machine VM&lt;&#x2F;h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Install &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;brew.sh&#x2F;&quot;&gt;Homebrew&lt;&#x2F;a&gt; if you don’t already have it.&lt;&#x2F;li&gt;
+&lt;li&gt;Install &lt;code&gt;docker&lt;&#x2F;code&gt;, &lt;code&gt;docker-machine&lt;&#x2F;code&gt; and some associated software&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;p&gt;brew install docker docker-compose docker-machine docker-credential-helper docker-machine-driver-xhyve&lt;&#x2F;p&gt;
+&lt;p&gt;3. Clone the repo from &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;boot2docker&#x2F;boot2docker&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;boot2docker&#x2F;boot2docker&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;4. Edit &lt;code&gt;kernel_config&lt;&#x2F;code&gt; in the &lt;code&gt;boot2docker&lt;&#x2F;code&gt; repo and add the following at the bottom:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;CONFIG\_CAN=y  
+&lt;&#x2F;span&gt;&lt;span&gt;CONFIG\_CAN\_RAW=y  
+&lt;&#x2F;span&gt;&lt;span&gt;CONFIG\_CAN\_VCAN=y  
+&lt;&#x2F;span&gt;&lt;span&gt;CONFIG\_CAN\_DEV=y  
+&lt;&#x2F;span&gt;&lt;span&gt;CAN\_SLCAN=y  
+&lt;&#x2F;span&gt;&lt;span&gt;CAN\_BCM=y
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;5. Follow the instructions at &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;boot2docker&#x2F;boot2docker&#x2F;blob&#x2F;master&#x2F;doc&#x2F;BUILD.md&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;boot2docker&#x2F;boot2docker&#x2F;blob&#x2F;master&#x2F;doc&#x2F;BUILD.md&lt;&#x2F;a&gt; to build your custom &lt;code&gt;boot2docker&lt;&#x2F;code&gt; image. This basically boils down to:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;docker build -t boot2docker .  
+&lt;&#x2F;span&gt;&lt;span&gt;docker run --rm boot2docker &amp;gt; boot2docker-can.iso
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;6. Fix some permissions required by the &lt;code&gt;xhyve&lt;&#x2F;code&gt; docker-machine driver.&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;sudo chown root:wheel $(brew --prefix)&#x2F;opt&#x2F;docker-machine-driver-xhyve&#x2F;bin&#x2F;docker-machine-driver-xhyve  
+&lt;&#x2F;span&gt;&lt;span&gt;sudo chmod u+s $(brew --prefix)&#x2F;opt&#x2F;docker-machine-driver-xhyve&#x2F;bin&#x2F;docker-machine-driver-xhyve
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;7. Create your new &lt;code&gt;docker-machine&lt;&#x2F;code&gt; VM with the following command. Change the command appropriately to allocate the desired number of CPUs, amount of RAM and disk space to the VM.&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;docker-machine create default --driver xhyve --xhyve-experimental-nfs-share --xhyve-cpu-count=4 --xhyve-memory-size=4096 --xhyve-disk-size=40000 --xhyve-boot2docker-url boot2docker-can.iso
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;8. Your &lt;code&gt;docker-machine&lt;&#x2F;code&gt; VM is now ready. It should already be running. If you restart your machine, you can start the VM by typing &lt;code&gt;docker-machine start default&lt;&#x2F;code&gt; or stop it with &lt;code&gt;docker-machine stop default&lt;&#x2F;code&gt; .&lt;&#x2F;p&gt;
+&lt;p&gt;9. Set the environment parameters to use docker with your new VM by running &lt;code&gt;eval $(docker-machine env default)&lt;&#x2F;code&gt; . This command has to be run every time you are in a new terminal. You can also add this to your &lt;code&gt;.bashrc&lt;&#x2F;code&gt; to make it automatic.&lt;&#x2F;p&gt;
+&lt;p&gt;10. Check that it all works:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;docker run -it --rm --privileged alpine &#x2F;bin&#x2F;sh
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Inside the docker container, run:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;zcat &#x2F;proc&#x2F;config.gz | grep CAN
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The command should display the CAN flags that you set while compiling the kernel. SocketCAN&#x2F;VirtualCAN is now enabled in any docker container that you start on this VM.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;caveats&quot;&gt;Caveats&lt;&#x2F;h3&gt;
+&lt;p&gt;Running &lt;code&gt;docker&lt;&#x2F;code&gt; using &lt;code&gt;docker-machine&lt;&#x2F;code&gt; means that some things, such as port-forwarding does not work as you expect. A handy script for exposing any ports you want from your VM to &lt;code&gt;localhost&lt;&#x2F;code&gt; can be found here: &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;johanhaleby&#x2F;docker-machine-port-forwarder&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;johanhaleby&#x2F;docker-machine-port-forwarder&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+</feed>
