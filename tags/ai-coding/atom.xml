@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Thomas Antony - ai-coding</title>
+    <subtitle>My personal website and notes</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://www.thomasantony.com/tags/ai-coding/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://www.thomasantony.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-12-05T23:58:36-08:00</updated>
+    <id>https://www.thomasantony.com/tags/ai-coding/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Advent of Code is now fun again?</title>
+        <published>2026-12-05T23:58:36-08:00</published>
+        <updated>2026-12-05T23:58:36-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/advent-of-code-is-now-fun-again/"/>
+        <id>https://www.thomasantony.com/posts/advent-of-code-is-now-fun-again/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/advent-of-code-is-now-fun-again/">&lt;p&gt;It is 12:30 AM on a Saturday. And I find myself on the toilet, going back and forth with Google’s AI Overview about the finer points of the KMP (Knuth-Morris-Pratt) algorithm — which I had never heard of before that day, despite 20+ years of writing software.&lt;&#x2F;p&gt;
+&lt;p&gt;I have dabbled with Advent of Code in the past. Usually using it as a tool to exercise a new programming language that I was learning (Rust in 2017 and 2019, Clojure in 2021 and so on). The furthest I ever got was in 2019 (with the memorable IntCode&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#1&quot;&gt;1&lt;&#x2F;a&gt;&lt;&#x2F;sup&gt; puzzles) where I got till halfway through Day 18 before giving up. There was frequently a lot of brute-forcing involved in my solutions.&lt;&#x2F;p&gt;
+&lt;p&gt;In the last few years, I barely looked at Advent of Code. I was always busy and never really had a reason to do it as I was not looking at learning a new programming language etc. Last year was the same. Coincidentally, that was also the time I had just discovered the joys of using Claude Code with Opus 4.5. Coding by hand was soon to be a thing of the past.&lt;&#x2F;p&gt;
+&lt;p&gt;Since about February, I’ve been using agentic coding almost every day at my new job. And it has definitely helped with my productivity. I was able to go from finding relevant papers to prototyping to flight implementation and HITL testing in a matter of weeks – an iteration cycle that would have previously taken months. Claude (and later Codex) was one-shotting complex bugs in a massive codebase that would have taken days to untangle manually.&lt;&#x2F;p&gt;
+&lt;p&gt;These last couple of months I have been home on parental leave and I found myself with a lot of free time in between changing diapers and bottle-feeding. I decided to take a stab at the puzzles again as December rolled around. Of course, I didn’t see a point in just pointing an agent at it and saying “solve this pls”. What even is the point then?&lt;&#x2F;p&gt;
+&lt;p&gt;I started slow, solving Day 1 with a couple of bash commands and Day 2 with Python. Day 3 seemed like something that could be solved with some kind of a convolution&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#2&quot;&gt;2&lt;&#x2F;a&gt;&lt;&#x2F;sup&gt;-based algorithm. On top of that, to challenge myself, I wanted to do it in C. The prospect of doing the drab text parsing stuff in C seemed like a chore, but then, we now have tools to do exactly that! Once my manually tested implementation was printing out the answer, I could quickly paste the problem text into Claude and ask for a bunch of simple one-liner test cases that would ensure the problem’s examples are solved correctly. Need a Makefile for compiling the code? Not a problem! And I don’t have to care about oddities of a syntax designed in the 80s&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#3&quot;&gt;3&lt;&#x2F;a&gt;&lt;&#x2F;sup&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;As Day 4 rolled around, I was starting to feel the limits of my knowledge again. Again, not having taken an Algorithms &amp;amp; Data Structures course meant that the technique to be used did not immediately click for me. Of course this time, instead of trawling reddit for hints without spoilers, I could simply ask the machines of loving grace. Claude was happy to point me towards “period of a string” and “KMP function” as search terms to look for. Soon I found myself going back and forth with Google’s AI Overview about a specific while loop in the KMP prefix function while on the toilet instead of scrolling &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.x.com&#x2F;&quot;&gt;the ragebait app&lt;&#x2F;a&gt;. It turns out that having an infinitely patient teacher who can answer even the most stupid question is extremely helpful! You now have the tools to automate the boring things – and focus on the fun stuff – the stuff that matters.&lt;&#x2F;p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;1&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;&#x2F;sup&gt;
+&lt;p&gt;https:&#x2F;&#x2F;esolangs.org&#x2F;wiki&#x2F;Intcode&lt;&#x2F;p&gt;
+&lt;&#x2F;div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;2&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;2&lt;&#x2F;sup&gt;
+&lt;p&gt;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Convolution#Discrete_convolution&lt;&#x2F;p&gt;
+&lt;&#x2F;div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;3&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;3&lt;&#x2F;sup&gt;
+&lt;p&gt;https:&#x2F;&#x2F;stackoverflow.com&#x2F;a&#x2F;1765566&lt;&#x2F;p&gt;
+&lt;&#x2F;div&gt;
+</content>
+        
+    </entry>
+</feed>

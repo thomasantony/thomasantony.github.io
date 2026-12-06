@@ -5,8 +5,487 @@
     <link rel="self" type="application/atom+xml" href="https://www.thomasantony.com/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://www.thomasantony.com"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2025-12-29T01:23:21+00:00</updated>
+    <updated>2026-12-05T23:58:36-08:00</updated>
     <id>https://www.thomasantony.com/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Advent of Code is now fun again?</title>
+        <published>2026-12-05T23:58:36-08:00</published>
+        <updated>2026-12-05T23:58:36-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/posts/advent-of-code-is-now-fun-again/"/>
+        <id>https://www.thomasantony.com/posts/advent-of-code-is-now-fun-again/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/posts/advent-of-code-is-now-fun-again/">&lt;p&gt;It is 12:30 AM on a Saturday. And I find myself on the toilet, going back and forth with Google’s AI Overview about the finer points of the KMP (Knuth-Morris-Pratt) algorithm — which I had never heard of before that day, despite 20+ years of writing software.&lt;&#x2F;p&gt;
+&lt;p&gt;I have dabbled with Advent of Code in the past. Usually using it as a tool to exercise a new programming language that I was learning (Rust in 2017 and 2019, Clojure in 2021 and so on). The furthest I ever got was in 2019 (with the memorable IntCode&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#1&quot;&gt;1&lt;&#x2F;a&gt;&lt;&#x2F;sup&gt; puzzles) where I got till halfway through Day 18 before giving up. There was frequently a lot of brute-forcing involved in my solutions.&lt;&#x2F;p&gt;
+&lt;p&gt;In the last few years, I barely looked at Advent of Code. I was always busy and never really had a reason to do it as I was not looking at learning a new programming language etc. Last year was the same. Coincidentally, that was also the time I had just discovered the joys of using Claude Code with Opus 4.5. Coding by hand was soon to be a thing of the past.&lt;&#x2F;p&gt;
+&lt;p&gt;Since about February, I’ve been using agentic coding almost every day at my new job. And it has definitely helped with my productivity. I was able to go from finding relevant papers to prototyping to flight implementation and HITL testing in a matter of weeks – an iteration cycle that would have previously taken months. Claude (and later Codex) was one-shotting complex bugs in a massive codebase that would have taken days to untangle manually.&lt;&#x2F;p&gt;
+&lt;p&gt;These last couple of months I have been home on parental leave and I found myself with a lot of free time in between changing diapers and bottle-feeding. I decided to take a stab at the puzzles again as December rolled around. Of course, I didn’t see a point in just pointing an agent at it and saying “solve this pls”. What even is the point then?&lt;&#x2F;p&gt;
+&lt;p&gt;I started slow, solving Day 1 with a couple of bash commands and Day 2 with Python. Day 3 seemed like something that could be solved with some kind of a convolution&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#2&quot;&gt;2&lt;&#x2F;a&gt;&lt;&#x2F;sup&gt;-based algorithm. On top of that, to challenge myself, I wanted to do it in C. The prospect of doing the drab text parsing stuff in C seemed like a chore, but then, we now have tools to do exactly that! Once my manually tested implementation was printing out the answer, I could quickly paste the problem text into Claude and ask for a bunch of simple one-liner test cases that would ensure the problem’s examples are solved correctly. Need a Makefile for compiling the code? Not a problem! And I don’t have to care about oddities of a syntax designed in the 80s&lt;sup class=&quot;footnote-reference&quot;&gt;&lt;a href=&quot;#3&quot;&gt;3&lt;&#x2F;a&gt;&lt;&#x2F;sup&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;As Day 4 rolled around, I was starting to feel the limits of my knowledge again. Again, not having taken an Algorithms &amp;amp; Data Structures course meant that the technique to be used did not immediately click for me. Of course this time, instead of trawling reddit for hints without spoilers, I could simply ask the machines of loving grace. Claude was happy to point me towards “period of a string” and “KMP function” as search terms to look for. Soon I found myself going back and forth with Google’s AI Overview about a specific while loop in the KMP prefix function while on the toilet instead of scrolling &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;www.x.com&#x2F;&quot;&gt;the ragebait app&lt;&#x2F;a&gt;. It turns out that having an infinitely patient teacher who can answer even the most stupid question is extremely helpful! You now have the tools to automate the boring things – and focus on the fun stuff – the stuff that matters.&lt;&#x2F;p&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;1&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;&#x2F;sup&gt;
+&lt;p&gt;https:&#x2F;&#x2F;esolangs.org&#x2F;wiki&#x2F;Intcode&lt;&#x2F;p&gt;
+&lt;&#x2F;div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;2&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;2&lt;&#x2F;sup&gt;
+&lt;p&gt;https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Convolution#Discrete_convolution&lt;&#x2F;p&gt;
+&lt;&#x2F;div&gt;
+&lt;div class=&quot;footnote-definition&quot; id=&quot;3&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;3&lt;&#x2F;sup&gt;
+&lt;p&gt;https:&#x2F;&#x2F;stackoverflow.com&#x2F;a&#x2F;1765566&lt;&#x2F;p&gt;
+&lt;&#x2F;div&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Advent Of Code 2026 - Day 4</title>
+        <published>2026-12-05T01:00:27-08:00</published>
+        <updated>2026-12-05T01:00:27-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/notes/advent-of-code-2026-day-4/"/>
+        <id>https://www.thomasantony.com/notes/advent-of-code-2026-day-4/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/notes/advent-of-code-2026-day-4/">&lt;h2 id=&quot;part-1&quot;&gt;Part 1&lt;&#x2F;h2&gt;
+&lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
+&lt;p&gt;I had to ask for some hints and Sonnet gave me a few. It asked me to look up “period of a string”, and “Fine and Wilf’s Theorem” (which is apparently not needed here). This led me to discover the KMP failure table and the Z-function. There was an approach desceribed on StackOveflow &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;cs.stackexchange.com&#x2F;questions&#x2F;141491&#x2F;z-function-and-the-minimum-string-period&quot;&gt;1&lt;&#x2F;a&gt;. The algorithm &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;stackoverflow.com&#x2F;questions&#x2F;21169045&#x2F;how-to-find-the-period-of-a-string&quot;&gt;2&lt;&#x2F;a&gt; seems to involve looking repeatedly for the next occurrence of the current “prefix” (substring). The fact that those ‘?’ to represent any character could mean we could somehow use regex here.&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Advent Of Code 2026 - Day 3</title>
+        <published>2026-12-04T16:20:20-08:00</published>
+        <updated>2026-12-04T16:20:20-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/notes/advent-of-code-2026-day-3/"/>
+        <id>https://www.thomasantony.com/notes/advent-of-code-2026-day-3/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/notes/advent-of-code-2026-day-3/">&lt;h2 id=&quot;part-1&quot;&gt;Part 1&lt;&#x2F;h2&gt;
+&lt;p&gt;The program input is a grid of “trees” (denoted by ‘#’) and empty space (‘.’). The goal is to count the number of times that four trees occur exactly at the four corners of a grid-aligned square.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;examples&quot;&gt;Examples&lt;&#x2F;h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Each of these small maps contains one square:&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#...#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#...#
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;.#..#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;.#..#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;These maps each contain two squares:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#..#
+&lt;&#x2F;span&gt;&lt;span&gt;.##.
+&lt;&#x2F;span&gt;&lt;span&gt;.##.
+&lt;&#x2F;span&gt;&lt;span&gt;#..#
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#...#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;..#.#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#.#.#
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;This map contains &lt;code&gt;_5_&lt;&#x2F;code&gt; squares (four small and one large):&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#.#.#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#.#.#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#.#.#
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;This map contains &lt;code&gt;_30_&lt;&#x2F;code&gt; squares:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#####
+&lt;&#x2F;span&gt;&lt;span&gt;#####
+&lt;&#x2F;span&gt;&lt;span&gt;#####
+&lt;&#x2F;span&gt;&lt;span&gt;#####
+&lt;&#x2F;span&gt;&lt;span&gt;#####
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
+&lt;p&gt;Can we use convolution with different sized kernels here? The “kernel” could just be a stencil of delta-steps, for a given “center” cell, we can do, (-n,-n), (-n+,n),(+n,-n), (+n,+n) for sizes from 2 to N. For each one, if the grid is boolean, we can AND the cell values and then add up the ones that are True. If they are ints, we can do a sum and then divide by four.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
+&lt;p&gt;Solved in C by doing a sort of “Boolean 2D convolution” with special “corner square” kernels:&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;#define &lt;&#x2F;span&gt;&lt;span&gt;MAXGRIDSIZE &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;255
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;typedef struct &lt;&#x2F;span&gt;&lt;span&gt;{
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;int&lt;&#x2F;span&gt;&lt;span&gt; data[MAXGRIDSIZE][MAXGRIDSIZE];
+&lt;&#x2F;span&gt;&lt;span&gt;    size_t ncols;
+&lt;&#x2F;span&gt;&lt;span&gt;    size_t nrows;
+&lt;&#x2F;span&gt;&lt;span&gt;} Grid_t;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; For each KxK window of the grid (stride 1, no padding), output[row][col] is
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; the AND of the four corner cells of the window whose top-left is (row, col).
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; Output is (nrows-K+1) x (ncols-K+1).
+&lt;&#x2F;span&gt;&lt;span&gt;Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;bool_corner_square_convolve&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const&lt;&#x2F;span&gt;&lt;span&gt; Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;grid&lt;&#x2F;span&gt;&lt;span&gt;, size_t &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;k&lt;&#x2F;span&gt;&lt;span&gt;, Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;output&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;{
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if&lt;&#x2F;span&gt;&lt;span&gt;(output == &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;fprintf&lt;&#x2F;span&gt;&lt;span&gt;(stderr, &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;output pointer cannot be NULL&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;\n&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;);
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if&lt;&#x2F;span&gt;&lt;span&gt;(k == &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0 &lt;&#x2F;span&gt;&lt;span&gt;|| k &amp;gt; grid-&amp;gt;nrows || k &amp;gt; grid-&amp;gt;ncols)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;fprintf&lt;&#x2F;span&gt;&lt;span&gt;(stderr, &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;invalid kernel size &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; for &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; x &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; grid&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;\n&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, k, grid-&amp;gt;nrows, grid-&amp;gt;ncols);
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const &lt;&#x2F;span&gt;&lt;span&gt;size_t last = k - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; offset from the top-left to the opposite corner
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const &lt;&#x2F;span&gt;&lt;span&gt;size_t out_rows = grid-&amp;gt;nrows - last;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const &lt;&#x2F;span&gt;&lt;span&gt;size_t out_cols = grid-&amp;gt;ncols - last;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t row = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;; row &amp;lt; out_rows; row++)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t col = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;; col &amp;lt; out_cols; col++)
+&lt;&#x2F;span&gt;&lt;span&gt;        {
+&lt;&#x2F;span&gt;&lt;span&gt;            output-&amp;gt;data[row][col] = grid-&amp;gt;data[row][col]
+&lt;&#x2F;span&gt;&lt;span&gt;                                   &amp;amp; grid-&amp;gt;data[row][col + last]
+&lt;&#x2F;span&gt;&lt;span&gt;                                   &amp;amp; grid-&amp;gt;data[row + last][col]
+&lt;&#x2F;span&gt;&lt;span&gt;                                   &amp;amp; grid-&amp;gt;data[row + last][col + last];
+&lt;&#x2F;span&gt;&lt;span&gt;        }
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;    output-&amp;gt;nrows = out_rows;
+&lt;&#x2F;span&gt;&lt;span&gt;    output-&amp;gt;ncols = out_cols;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return&lt;&#x2F;span&gt;&lt;span&gt; output;
+&lt;&#x2F;span&gt;&lt;span&gt;}
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;int &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;get_num_squares&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const&lt;&#x2F;span&gt;&lt;span&gt; Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;grid&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;{
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;int&lt;&#x2F;span&gt;&lt;span&gt; num_squares = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t k = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;; k &amp;lt;= grid-&amp;gt;ncols; k++)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        Grid_t convolved = {&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;};
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;bool_corner_square_convolve&lt;&#x2F;span&gt;&lt;span&gt;(grid, k, &amp;amp;convolved);
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t i=&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;;i&amp;lt;grid-&amp;gt;nrows;i++)
+&lt;&#x2F;span&gt;&lt;span&gt;        {
+&lt;&#x2F;span&gt;&lt;span&gt;            &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t j=&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;;j&amp;lt;grid-&amp;gt;ncols;j++)
+&lt;&#x2F;span&gt;&lt;span&gt;            {
+&lt;&#x2F;span&gt;&lt;span&gt;                num_squares+=convolved.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;data&lt;&#x2F;span&gt;&lt;span&gt;[i][j];
+&lt;&#x2F;span&gt;&lt;span&gt;            }
+&lt;&#x2F;span&gt;&lt;span&gt;        }
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return&lt;&#x2F;span&gt;&lt;span&gt; num_squares;
+&lt;&#x2F;span&gt;&lt;span&gt;}
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
+&lt;p&gt;The job is once again to count squares, but now, you’ll need to include squares at any rotation. For example, these maps each contain one square:&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#...#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#...#
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;.#...
+&lt;&#x2F;span&gt;&lt;span&gt;....#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#....
+&lt;&#x2F;span&gt;&lt;span&gt;...#.
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;..#..
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;#...#
+&lt;&#x2F;span&gt;&lt;span&gt;.....
+&lt;&#x2F;span&gt;&lt;span&gt;..#..
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;These maps each contain &lt;code&gt;_6_&lt;&#x2F;code&gt; squares (four small squares, a medium square, and a large square):&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#..#..#
+&lt;&#x2F;span&gt;&lt;span&gt;.......
+&lt;&#x2F;span&gt;&lt;span&gt;.......
+&lt;&#x2F;span&gt;&lt;span&gt;#..#..#
+&lt;&#x2F;span&gt;&lt;span&gt;.......
+&lt;&#x2F;span&gt;&lt;span&gt;.......
+&lt;&#x2F;span&gt;&lt;span&gt;#..#..#
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;..#....
+&lt;&#x2F;span&gt;&lt;span&gt;....#..
+&lt;&#x2F;span&gt;&lt;span&gt;.#....#
+&lt;&#x2F;span&gt;&lt;span&gt;...#...
+&lt;&#x2F;span&gt;&lt;span&gt;#....#.
+&lt;&#x2F;span&gt;&lt;span&gt;..#....
+&lt;&#x2F;span&gt;&lt;span&gt;....#..
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h3 id=&quot;thoughts-1&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
+&lt;p&gt;At first thought, it seemed as siple as shifting the kernel corners to the right and down (or up) as needed. Of course there is nuance in which corner gets shifted. And we also need to make sure we do not go out of bounds. There’s probably more optimal ways of doing this.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
+&lt;p&gt;Created this new &lt;code&gt;bool_rotated_corner_square_convolve&lt;&#x2F;code&gt; function which can also be called with &lt;code&gt;rotated_by_px = 0&lt;&#x2F;code&gt; for part 1&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; For each KxK window of the grid (stride 1, no padding), output[row][col] is
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; the AND of the four corner cells of the window whose top-left is (row, col).
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; Output is (nrows-K+1) x (ncols-K+1).
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;static&lt;&#x2F;span&gt;&lt;span&gt; Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;bool_rotated_corner_square_convolve&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const&lt;&#x2F;span&gt;&lt;span&gt; Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;grid&lt;&#x2F;span&gt;&lt;span&gt;, size_t &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;k&lt;&#x2F;span&gt;&lt;span&gt;, size_t &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;rotated_by_px&lt;&#x2F;span&gt;&lt;span&gt;, Grid_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;output&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;{
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if&lt;&#x2F;span&gt;&lt;span&gt;(output == &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;fprintf&lt;&#x2F;span&gt;&lt;span&gt;(stderr, &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;output pointer cannot be NULL&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;\n&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;);
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if&lt;&#x2F;span&gt;&lt;span&gt;(k == &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0 &lt;&#x2F;span&gt;&lt;span&gt;|| k &amp;gt; grid-&amp;gt;nrows || k &amp;gt; grid-&amp;gt;ncols)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;fprintf&lt;&#x2F;span&gt;&lt;span&gt;(stderr, &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;invalid kernel size &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; for &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; x &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; grid&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;\n&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, k, grid-&amp;gt;nrows, grid-&amp;gt;ncols);
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const &lt;&#x2F;span&gt;&lt;span&gt;size_t last = k - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; offset from the top-left to the opposite corner
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const &lt;&#x2F;span&gt;&lt;span&gt;size_t out_rows = grid-&amp;gt;nrows - last;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const &lt;&#x2F;span&gt;&lt;span&gt;size_t out_cols = grid-&amp;gt;ncols - last;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if&lt;&#x2F;span&gt;&lt;span&gt;(rotated_by_px &amp;gt; last)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;fprintf&lt;&#x2F;span&gt;&lt;span&gt;(stderr, &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;rotation count cannot exceed &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt; for squares of size &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%zu&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, k-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;2&lt;&#x2F;span&gt;&lt;span&gt;, k);
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;NULL&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t row = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;; row &amp;lt; out_rows; row++)
+&lt;&#x2F;span&gt;&lt;span&gt;    {
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for&lt;&#x2F;span&gt;&lt;span&gt;(size_t col = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;; col &amp;lt; out_cols; col++)
+&lt;&#x2F;span&gt;&lt;span&gt;        {
+&lt;&#x2F;span&gt;&lt;span&gt;            &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if&lt;&#x2F;span&gt;&lt;span&gt;((col+rotated_by_px &amp;gt; grid-&amp;gt;ncols) || (row + rotated_by_px &amp;gt; grid-&amp;gt;nrows))
+&lt;&#x2F;span&gt;&lt;span&gt;            {
+&lt;&#x2F;span&gt;&lt;span&gt;                &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;continue&lt;&#x2F;span&gt;&lt;span&gt;;
+&lt;&#x2F;span&gt;&lt;span&gt;            }
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;            output-&amp;gt;data[row][col] = 
+&lt;&#x2F;span&gt;&lt;span&gt;                    grid-&amp;gt;data[row][col + rotated_by_px]         &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; top-left shifts right
+&lt;&#x2F;span&gt;&lt;span&gt;                   &amp;amp; grid-&amp;gt;data[row + rotated_by_px][col + last] &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; top-right shifts down
+&lt;&#x2F;span&gt;&lt;span&gt;                   &amp;amp; grid-&amp;gt;data[row - rotated_by_px + last][col] &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; bottom-left shifts up
+&lt;&#x2F;span&gt;&lt;span&gt;                   &amp;amp; grid-&amp;gt;data[row + last][col - rotated_by_px + last]; &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; bottom-right shifts left
+&lt;&#x2F;span&gt;&lt;span&gt;        }
+&lt;&#x2F;span&gt;&lt;span&gt;    }
+&lt;&#x2F;span&gt;&lt;span&gt;    output-&amp;gt;nrows = out_rows;
+&lt;&#x2F;span&gt;&lt;span&gt;    output-&amp;gt;ncols = out_cols;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return&lt;&#x2F;span&gt;&lt;span&gt; output;
+&lt;&#x2F;span&gt;&lt;span&gt;}
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;#adventofcode&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Advent Of Code 2026 - Day 1</title>
+        <published>2026-12-02T17:49:54-08:00</published>
+        <updated>2026-12-02T17:49:54-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/notes/advent-of-code-2026-day-1/"/>
+        <id>https://www.thomasantony.com/notes/advent-of-code-2026-day-1/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/notes/advent-of-code-2026-day-1/">&lt;h2 id=&quot;part-1&quot;&gt;Part 1&lt;&#x2F;h2&gt;
+&lt;h3 id=&quot;overview&quot;&gt;Overview&lt;&#x2F;h3&gt;
+&lt;p&gt;The input is a list of integers - one per line. The task is to identify the &lt;em&gt;three most common&lt;&#x2F;em&gt; IDs in the list and then find its product. This could be done in bash (with the final product being done manually)&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
+&lt;p&gt;I figured some unix command combo involving &lt;code&gt;sort&lt;&#x2F;code&gt; and &lt;code&gt;uniq&lt;&#x2F;code&gt; would do it. I had to look up how to find word frequencies and discovered that &lt;code&gt;uniq -c&lt;&#x2F;code&gt; would print out the number of times a certain line repeated. This could be followed up by a &lt;code&gt;head&lt;&#x2F;code&gt; to trim out the first 3 followed by an &lt;code&gt;awk&lt;&#x2F;code&gt; to extract the second column. The end result is:&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cat&lt;&#x2F;span&gt;&lt;span&gt; day1.txt | &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tail -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;{print $2}&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
+&lt;p&gt;The same setup as &lt;a href=&quot;https:&#x2F;&#x2F;www.thomasantony.com&#x2F;notes&#x2F;advent-of-code-2026-day-1&#x2F;#part-1&quot;&gt;Part 1&lt;&#x2F;a&gt; except we now need to find the product of the three &lt;em&gt;least common&lt;&#x2F;em&gt; numbers in the input. This just meant changing the &lt;code&gt;sort&lt;&#x2F;code&gt; to &lt;code&gt;sort -r&lt;&#x2F;code&gt; or the &lt;code&gt;tail&lt;&#x2F;code&gt; to &lt;code&gt;head&lt;&#x2F;code&gt;&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cat&lt;&#x2F;span&gt;&lt;span&gt; day1.txt | &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort -r &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;head -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;{print $2}&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h2 id=&quot;improvements&quot;&gt;Improvements&lt;&#x2F;h2&gt;
+&lt;p&gt;I have learned that I can use &lt;code&gt;awk&lt;&#x2F;code&gt; to directly compute the product of the numbers using:
+&lt;code&gt;awk &#x27;BEGIN { product = 1 } { product *= $2 } END { print product }&#x27;&lt;&#x2F;code&gt; (instead of the &lt;code&gt;{print $2}&lt;&#x2F;code&gt;) . Furthermore, if I drop the &lt;code&gt;cat day1.txt&lt;&#x2F;code&gt; from the pipeline, I can just paste the input into STDIN instead of needing a text file.&lt;&#x2F;p&gt;
+&lt;p&gt;So we get these one-liners:&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Part 1
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tail -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;BEGIN { product = 1 } { product *= $2 } END { print product }&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Part 2
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;head -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;BEGIN { product = 1 } { product *= $2 } END { print product }&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;#adventofcode&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Advent Of Code 2026 - Day 2</title>
+        <published>2026-12-02T17:32:08-08:00</published>
+        <updated>2026-12-02T17:32:08-08:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://www.thomasantony.com/notes/advent-of-code-2026-day-2/"/>
+        <id>https://www.thomasantony.com/notes/advent-of-code-2026-day-2/</id>
+        
+        <content type="html" xml:base="https://www.thomasantony.com/notes/advent-of-code-2026-day-2/">&lt;h2 id=&quot;part-1&quot;&gt;Part 1&lt;&#x2F;h2&gt;
+&lt;p&gt;You get a “program” consisting of letters ‘r’, ‘o’, ‘y’, ‘g’, ‘b’ or ‘v’. Each letter is a command moving a “robot” across a strip of letters roygbvroygbv… (repeating). For a given command string as input, find the total distance traversed. Assume that robot starts at the first position “r”.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;examples&quot;&gt;Examples&lt;&#x2F;h3&gt;
+&lt;ol&gt;
+&lt;li&gt;“obbvb”&lt;&#x2F;li&gt;
+&lt;&#x2F;ol&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+&lt;&#x2F;span&gt;&lt;span&gt;^ initial robot position
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+&lt;&#x2F;span&gt;&lt;span&gt; ^ robot travels distance 1 to next orange waypoint
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+&lt;&#x2F;span&gt;&lt;span&gt;    ^ robot travels distance 3 to next blue waypoint
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+&lt;&#x2F;span&gt;&lt;span&gt;          ^ robot travels distance 6 to next blue waypoint
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+&lt;&#x2F;span&gt;&lt;span&gt;           ^ robot travels distance 1 to next violet waypoint
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
+&lt;&#x2F;span&gt;&lt;span&gt;                ^ robot travels distance 5 to next blue waypoint
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
+&lt;p&gt;It initially seemed like something a prefix scan could fix (after mapping the characters to integers from 0-5). I struggled for a bit to identify the correct “law” to go from input command to “distance”.&lt;&#x2F;p&gt;
+&lt;p&gt;I eventually split it up as:&lt;&#x2F;p&gt;
+&lt;p&gt;distance = distance to end of current “block” + command, unless the current position in the current block is “before” the commanded value.&lt;&#x2F;p&gt;
+&lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;[1 4 4 5 4] &amp;lt;- input from &amp;quot;obbvb&amp;quot;
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;distances (from solution) =&amp;gt; [1 3 6 1 5]
+&lt;&#x2F;span&gt;&lt;span&gt;How to get [1 3 6 1 5] from [1 4 4 5 4]?
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;prefix scan -&amp;gt; [0 1 5 9 14] - not helpful
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;Manually compute distances
+&lt;&#x2F;span&gt;&lt;span&gt;start at pos = 0
+&lt;&#x2F;span&gt;&lt;span&gt;if val = 0, then dist is 6 (going to the next &amp;quot;block&amp;quot;)
+&lt;&#x2F;span&gt;&lt;span&gt;if val = 1, then dist is 1
+&lt;&#x2F;span&gt;&lt;span&gt;if val = 2, then dist is 2
+&lt;&#x2F;span&gt;&lt;span&gt;if val = 3, then dist is 3
+&lt;&#x2F;span&gt;&lt;span&gt;if val = 4, then dist is 4
+&lt;&#x2F;span&gt;&lt;span&gt;if val = 5, then dist is 5
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;After faffing around with some if-else (which did work and replicate the correct distance values for the example):&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt;local_pos = pos%&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if &lt;&#x2F;span&gt;&lt;span&gt;val &amp;lt;= local_pos:  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# val is to *left* of current pos
+&lt;&#x2F;span&gt;&lt;span&gt;	dist_to_end_of_block = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- local_pos
+&lt;&#x2F;span&gt;&lt;span&gt;	dist = dist_to_end_of_block + val 
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;else&lt;&#x2F;span&gt;&lt;span&gt;:
+&lt;&#x2F;span&gt;&lt;span&gt;	dist = val - local_pos
+&lt;&#x2F;span&gt;&lt;span&gt;pos = pos+dist
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Then AI helped me with compress that last bit further(which in hindsight maybe I could have done myself):&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt;local_pos = pos%&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# -1 inside the modulus and then +1 outside converts 0-5 -&amp;gt; 1-6
+&lt;&#x2F;span&gt;&lt;span&gt;dist = (&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- local_pos + val - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;) %&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1
+&lt;&#x2F;span&gt;&lt;span&gt;new_pos = pos + dist
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;The insight about subtracting 1 inside the modulo operator and then adding it outside to map the &lt;code&gt;0-5&lt;&#x2F;code&gt; range to &lt;code&gt;1-6&lt;&#x2F;code&gt; was new to me. This could then be made into a function that can be passed to &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.python.org&#x2F;3.3&#x2F;library&#x2F;functools.html#functools.reduce&quot;&gt;functools.reduce&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;next_pos&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;pos&lt;&#x2F;span&gt;&lt;span&gt;: int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmd&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;	local_pos = pos%&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;span&gt;	&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# -1 inside the modulus and then +1 outside converts 0-5 -&amp;gt; 1-6
+&lt;&#x2F;span&gt;&lt;span&gt;	dist = (&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- local_pos + cmd - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;) %&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1
+&lt;&#x2F;span&gt;&lt;span&gt;	&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;pos+dist
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;part1&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;in_str&lt;&#x2F;span&gt;&lt;span&gt;: str) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;VOCAB &lt;&#x2F;span&gt;&lt;span&gt;= &amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;roygbv&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
+&lt;&#x2F;span&gt;&lt;span&gt;    a = [VOCAB.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;index&lt;&#x2F;span&gt;&lt;span&gt;(c) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;c &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;in &lt;&#x2F;span&gt;&lt;span&gt;in_str]
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    sol = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;reduce&lt;&#x2F;span&gt;&lt;span&gt;(next_pos, a, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;sol
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
+&lt;p&gt;Here they change the rules so that the instructions are no longer parsed in order. Instead the “robot” picks up the next instruction that will make it travel the furthest.&lt;&#x2F;p&gt;
+&lt;h3 id=&quot;example&quot;&gt;Example&lt;&#x2F;h3&gt;
+&lt;p&gt;For example, suppose the robot had an initial program of &lt;code&gt;rybryb&lt;&#x2F;code&gt;:&lt;&#x2F;p&gt;
+&lt;ul&gt;
+&lt;li&gt;The robot starts at a &lt;em&gt;red&lt;&#x2F;em&gt; waypoint (always).&lt;&#x2F;li&gt;
+&lt;li&gt;The first instruction in the rearranged program could be &lt;code&gt;r&lt;&#x2F;code&gt; (distance 6), &lt;code&gt;y&lt;&#x2F;code&gt; (distance 2), or &lt;code&gt;b&lt;&#x2F;code&gt; (distance 4), so the first instruction should be &lt;code&gt;r&lt;&#x2F;code&gt;.&lt;&#x2F;li&gt;
+&lt;li&gt;The next instruction could again be &lt;code&gt;r&lt;&#x2F;code&gt; (distance 6), &lt;code&gt;y&lt;&#x2F;code&gt; (distance 2), or &lt;code&gt;b&lt;&#x2F;code&gt; (distance 4), so the next instruction should be &lt;code&gt;r&lt;&#x2F;code&gt;.&lt;&#x2F;li&gt;
+&lt;li&gt;Next, there are no more &lt;code&gt;r&lt;&#x2F;code&gt; instructions left to use; the options are &lt;code&gt;y&lt;&#x2F;code&gt; (distance 2) or &lt;code&gt;b&lt;&#x2F;code&gt; (distance 4). So, the next instruction should be &lt;code&gt;b&lt;&#x2F;code&gt;.&lt;&#x2F;li&gt;
+&lt;li&gt;Now, the options are &lt;code&gt;b&lt;&#x2F;code&gt; (distance 6) or &lt;code&gt;y&lt;&#x2F;code&gt; (distance 4), so the next instruction should again be &lt;code&gt;b&lt;&#x2F;code&gt;.&lt;&#x2F;li&gt;
+&lt;li&gt;Finally, the only instructions left are all &lt;code&gt;y&lt;&#x2F;code&gt;, so the last two instructions will both be &lt;code&gt;y&lt;&#x2F;code&gt; (distance 4, then distance 6).&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;h3 id=&quot;thoughts-1&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
+&lt;p&gt;So we need some way to figure out the priority for each command for a given position (local position within the block of course.)&lt;&#x2F;p&gt;
+&lt;p&gt;Here are the priorities by local_pos (within a &lt;code&gt;roygbv&lt;&#x2F;code&gt; “block”):&lt;&#x2F;p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Color at current position&lt;&#x2F;th&gt;&lt;th&gt;Value&lt;&#x2F;th&gt;&lt;th&gt;Priority Ordering for &lt;code&gt;roygbv&lt;&#x2F;code&gt; commands (smaller number is higher priority)&lt;&#x2F;th&gt;&lt;&#x2F;tr&gt;&lt;&#x2F;thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;r&lt;&#x2F;td&gt;&lt;td&gt;0&lt;&#x2F;td&gt;&lt;td&gt;[0,5,4,3,2,1]&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;o&lt;&#x2F;td&gt;&lt;td&gt;1&lt;&#x2F;td&gt;&lt;td&gt;[1,0,5,4,3,2]&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;y&lt;&#x2F;td&gt;&lt;td&gt;2&lt;&#x2F;td&gt;&lt;td&gt;[2,1,0,5,4,3]&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;g&lt;&#x2F;td&gt;&lt;td&gt;3&lt;&#x2F;td&gt;&lt;td&gt;[3,2,1,0,5,4]&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;b&lt;&#x2F;td&gt;&lt;td&gt;4&lt;&#x2F;td&gt;&lt;td&gt;[4,3,2,1,0,5]&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;v&lt;&#x2F;td&gt;&lt;td&gt;5&lt;&#x2F;td&gt;&lt;td&gt;[5,4,3,2,1,0]&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;tr&gt;&lt;td&gt;The &lt;em&gt;furthest&lt;&#x2F;em&gt; command for a given command color - is itself, followed by the one to the &lt;em&gt;left&lt;&#x2F;em&gt; of it and so on. Using this code to figure out the logic:&lt;&#x2F;td&gt;&lt;td&gt;&lt;&#x2F;td&gt;&lt;td&gt;&lt;&#x2F;td&gt;&lt;&#x2F;tr&gt;
+&lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;local_pos&lt;&#x2F;span&gt;&lt;span&gt;:int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmd_val&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;	&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Put impl here
+&lt;&#x2F;span&gt;&lt;span&gt;	&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;&amp;lt;&amp;gt;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;print&lt;&#x2F;span&gt;&lt;span&gt;([&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;, c) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;c &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;in &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;range&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6&lt;&#x2F;span&gt;&lt;span&gt;)])
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;This is basically [5,4,3,2,1,0], with a “local_pos+1” rotation to the right. Getting my head wrapped around what is &lt;code&gt;local_pos&lt;&#x2F;code&gt; and &lt;code&gt;cmd_val&lt;&#x2F;code&gt; took some time
+So priority for a value at a position is basically: ``&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;local_pos&lt;&#x2F;span&gt;&lt;span&gt;:int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmd_val&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;    rev = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- cmd_val - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;(rev + local_pos + &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;)%:&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;Building on that, this function returns the next highest priority command from the list, when starting from a given position. It also mutates and removes said command from the list&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;get_next_priority_cmd&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;pos&lt;&#x2F;span&gt;&lt;span&gt;: int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmds&lt;&#x2F;span&gt;&lt;span&gt;: List[int]) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;	&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&amp;quot;&amp;quot;&amp;quot;Mutates `cmds` to remove a single command&amp;quot;&amp;quot;&amp;quot;
+&lt;&#x2F;span&gt;&lt;span&gt;	local_pos = pos % &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;	cmds.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;key&lt;&#x2F;span&gt;&lt;span&gt;=&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;lambda &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;c&lt;&#x2F;span&gt;&lt;span&gt;: &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(local_pos, c))
+&lt;&#x2F;span&gt;&lt;span&gt;	selected_cmd = cmds.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;pop&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;	&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;selected_cmd
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
+&lt;p&gt;Combine &lt;code&gt;get_next_priority_cmd&lt;&#x2F;code&gt; with &lt;code&gt;next_pos&lt;&#x2F;code&gt; from Part 1 to iterate over the input.&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;part2&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;in_str&lt;&#x2F;span&gt;&lt;span&gt;: str) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;VOCAB &lt;&#x2F;span&gt;&lt;span&gt;= &amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;roygbv&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
+&lt;&#x2F;span&gt;&lt;span&gt;    in_cmds = [VOCAB.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;index&lt;&#x2F;span&gt;&lt;span&gt;(c) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;c &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;in &lt;&#x2F;span&gt;&lt;span&gt;in_str]
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;local_pos&lt;&#x2F;span&gt;&lt;span&gt;:int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmd_val&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;        rev = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- cmd_val - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;(rev + local_pos + &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;)%&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;get_next_priority_cmd&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;pos&lt;&#x2F;span&gt;&lt;span&gt;: int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmds&lt;&#x2F;span&gt;&lt;span&gt;: List[int]) -&amp;gt; int:
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&amp;quot;&amp;quot;&amp;quot;Mutates `cmds` to remove a single command&amp;quot;&amp;quot;&amp;quot;
+&lt;&#x2F;span&gt;&lt;span&gt;        local_pos = pos % &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;        cmds.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;key&lt;&#x2F;span&gt;&lt;span&gt;=&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;lambda &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;c&lt;&#x2F;span&gt;&lt;span&gt;: &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(local_pos, c))
+&lt;&#x2F;span&gt;&lt;span&gt;        selected_cmd = cmds.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;pop&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)
+&lt;&#x2F;span&gt;&lt;span&gt;        &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;selected_cmd
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    pos = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;while &lt;&#x2F;span&gt;&lt;span&gt;in_cmds:
+&lt;&#x2F;span&gt;&lt;span&gt;        c = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;get_next_priority_cmd&lt;&#x2F;span&gt;&lt;span&gt;(pos, in_cmds)
+&lt;&#x2F;span&gt;&lt;span&gt;        pos = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;next_pos&lt;&#x2F;span&gt;&lt;span&gt;(pos, c)
+&lt;&#x2F;span&gt;&lt;span&gt;
+&lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;pos
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;#adventofcode&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>GPU-Agnostic Programming using CubeCL</title>
         <published>2025-12-29T01:23:21+00:00</published>
