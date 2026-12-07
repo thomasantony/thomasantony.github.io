@@ -157,7 +157,7 @@
 </span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">true</span><span>;
 </span><span>}
 </span></code></pre>
-<p>After some hints from Claude, I was able to find another solution. The main insight was that if we look at all the “non-?” characters in the string and their positions, we can rule out a bunch of answers for the period. For example, with ‘r???g’, we can rule out period 4 - since r and g would overlap. We can also rule out periods of 1 and 2 (the divisors of 4). We do this sequentially for all the possible non-? characters and the lowest possible remaining valid period is the answer.</p>
+<p>After some hints from Claude, I was able to find another solution. The main insight was that if we look at all the “non-?” characters in the string and their positions, we can rule out a bunch of answers for the period. For example, with ‘r???g’, we can rule out period 4 - since r and g would overlap. We can also rule out periods of 1 and 2 (the divisors of 4). And rather than iterating over the divisors, we can do the check separately at the end. Start from periods 1..n, and for each of them, check if any of its multiples are ruled out (1p, 2p etc.). Once you hit a period for which none of the multiples are ruled out, that is the answer.</p>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">get_string_period</span><span>(</span><span style="color:#b48ead;">const</span><span> Str_t* </span><span style="color:#bf616a;">s</span><span>)
 </span><span>{
 </span><span>    </span><span style="color:#65737e;">// Find indices of all the non-&#39;?&#39; chars
@@ -165,7 +165,6 @@
 </span><span>    </span><span style="color:#b48ead;">bool</span><span> invalid_periods[s-&gt;len+</span><span style="color:#d08770;">1</span><span>];
 </span><span>    </span><span style="color:#96b5b4;">memset</span><span>(invalid_periods, </span><span style="color:#d08770;">0</span><span>, sizeof(invalid_periods));
 </span><span>
-</span><span>	</span><span style="color:#65737e;">// First we find the positions of all the non-? characters
 </span><span>    size_t num_chars = </span><span style="color:#d08770;">0</span><span>;
 </span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; s-&gt;len; i++)
 </span><span>    {
@@ -194,29 +193,32 @@
 </span><span>                </span><span style="color:#b48ead;">continue</span><span>;
 </span><span>            }
 </span><span>            invalid_periods[dist] = </span><span style="color:#d08770;">true</span><span>;
-</span><span>
-</span><span>            </span><span style="color:#65737e;">// Also rules out any divisor of dist including 1
-</span><span>            </span><span style="color:#65737e;">// The upper bound on this loop should actually be sqrt(dist)+1 but eh ...
-</span><span>            </span><span style="color:#b48ead;">for</span><span>(size_t k = </span><span style="color:#d08770;">1</span><span>; k &lt;= dist/</span><span style="color:#d08770;">2</span><span>; k++)
-</span><span>            {
-</span><span>                </span><span style="color:#b48ead;">if</span><span>(invalid_periods[k] == </span><span style="color:#d08770;">true</span><span>) </span><span style="color:#b48ead;">continue</span><span>;
-</span><span>                </span><span style="color:#b48ead;">if</span><span>(dist % k == </span><span style="color:#d08770;">0</span><span>) invalid_periods[k] = </span><span style="color:#d08770;">true</span><span>;
-</span><span>            
-</span><span>            }
 </span><span>        }
 </span><span>    }
 </span><span>
-</span><span>    </span><span style="color:#65737e;">// Now find the lowest valid period - that is the answer
-</span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i = </span><span style="color:#d08770;">1</span><span>; i &lt; s-&gt;len; i++)
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t p=</span><span style="color:#d08770;">1</span><span>; p &lt; s-&gt;len; p++)
 </span><span>    {
-</span><span>        </span><span style="color:#b48ead;">if</span><span>(invalid_periods[i] == </span><span style="color:#d08770;">false</span><span>)
+</span><span>        </span><span style="color:#b48ead;">bool</span><span> is_ok = </span><span style="color:#d08770;">true</span><span>;
+</span><span>        size_t d = p;
+</span><span>        </span><span style="color:#65737e;">// Check all multiples of p
+</span><span>        </span><span style="color:#b48ead;">while </span><span>(d &lt; s-&gt;len)
 </span><span>        {
-</span><span>            </span><span style="color:#b48ead;">return</span><span> i;
+</span><span>            </span><span style="color:#b48ead;">if</span><span>(invalid_periods[d] == </span><span style="color:#d08770;">true</span><span>)
+</span><span>            {
+</span><span>                is_ok = </span><span style="color:#d08770;">false</span><span>;
+</span><span>                </span><span style="color:#b48ead;">break</span><span>;
+</span><span>            }
+</span><span>            d += p;
+</span><span>        }
+</span><span>        </span><span style="color:#b48ead;">if</span><span>(is_ok)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">return</span><span> p;
 </span><span>        }
 </span><span>    }
-</span><span>    </span><span style="color:#65737e;">// This is just a fallback that really shouldn&#39;t be needed
+</span><span>
 </span><span>    </span><span style="color:#b48ead;">return</span><span> s-&gt;len;
 </span><span>}
+</span><span>
 </span></code></pre>
 <p>But this actually turned out to be slower for part 2.</p>
 <h2 id="part-2">Part 2</h2>
