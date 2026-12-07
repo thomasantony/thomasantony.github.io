@@ -131,6 +131,96 @@
   <article><h2 id="part-1">Part 1</h2>
 <h3 id="thoughts">Thoughts</h3>
 <p>I had to ask for some hints and Sonnet gave me a few. It asked me to look up “period of a string”, and “Fine and Wilf’s Theorem” (which is apparently not needed here). This led me to discover the KMP failure table and the Z-function. There was an approach desceribed on StackOveflow <a rel="noopener" target="_blank" href="https://cs.stackexchange.com/questions/141491/z-function-and-the-minimum-string-period">1</a>. The algorithm <a rel="noopener" target="_blank" href="https://stackoverflow.com/questions/21169045/how-to-find-the-period-of-a-string">2</a> seems to involve looking repeatedly for the next occurrence of the current “prefix” (substring). The fact that those ‘?’ to represent any character could mean we could somehow use regex here.</p>
+<p>Well, I went ahead and learned how KMP works, and implemented it in C. But it turned out to be a wild goose chase. The presence of the ‘?’ which can match against anything ended up making the KMP approach non viable. My naive approach would then be to check each period <code>p</code> from 1 to n.</p>
+<p>For the string to have period <code>p</code>, we consider <code>p</code> “slots”. For each slot, <code>j</code>, we check all the characters at positions <code>p*i + j</code> . If there’s more than one non-<code>?</code> character in these position which do not match, then <code>p</code> is a no-go. This worked and gave me the correct answers</p>
+<pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">is_string_periodic</span><span>(</span><span style="color:#b48ead;">const</span><span> Str_t* </span><span style="color:#bf616a;">s</span><span>, size_t </span><span style="color:#bf616a;">p</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i=</span><span style="color:#d08770;">0</span><span>; i &lt; p; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">char</span><span> ch = s-&gt;data[i];
+</span><span>        </span><span style="color:#b48ead;">for</span><span>(size_t idx=i; idx&lt;s-&gt;len;idx+=p)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">bool</span><span> has_known_val = (ch != &#39;</span><span style="color:#a3be8c;">?</span><span>&#39;);
+</span><span>            
+</span><span>            </span><span style="color:#b48ead;">if </span><span>((has_known_val) &amp;&amp; (s-&gt;data[idx] != ch) &amp;&amp; s-&gt;data[idx]!=&#39;</span><span style="color:#a3be8c;">?</span><span>&#39;)
+</span><span>            {
+</span><span>                </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">false</span><span>;
+</span><span>            }
+</span><span>
+</span><span>            </span><span style="color:#b48ead;">if</span><span>(s-&gt;data[idx] !=&#39;</span><span style="color:#a3be8c;">?</span><span>&#39;)
+</span><span>            {
+</span><span>                ch = s-&gt;data[idx];
+</span><span>            }
+</span><span>        }
+</span><span>
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">true</span><span>;
+</span><span>}
+</span></code></pre>
+<p>After some hints from Claude, I was able to find another solution. The main insight was that if we look at all the “non-?” characters in the string and their positions, we can rule out a bunch of answers for the period. For example, with ‘r???g’, we can rule out period 4 - since r and g would overlap. We can also rule out periods of 1 and 2 (the divisors of 4). We do this sequentially for all the possible non-? characters and the lowest possible remaining valid period is the answer.</p>
+<pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">get_string_period</span><span>(</span><span style="color:#b48ead;">const</span><span> Str_t* </span><span style="color:#bf616a;">s</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#65737e;">// Find indices of all the non-&#39;?&#39; chars
+</span><span>    size_t valid_chars[s-&gt;len];
+</span><span>    </span><span style="color:#b48ead;">bool</span><span> invalid_periods[s-&gt;len+</span><span style="color:#d08770;">1</span><span>];
+</span><span>    </span><span style="color:#96b5b4;">memset</span><span>(invalid_periods, </span><span style="color:#d08770;">0</span><span>, sizeof(invalid_periods));
+</span><span>
+</span><span>	</span><span style="color:#65737e;">// First we find the positions of all the non-? characters
+</span><span>    size_t num_chars = </span><span style="color:#d08770;">0</span><span>;
+</span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; s-&gt;len; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">if</span><span>(s-&gt;data[i] != &#39;</span><span style="color:#a3be8c;">?</span><span>&#39;)
+</span><span>        {
+</span><span>            valid_chars[num_chars++] = i;
+</span><span>        }
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#65737e;">// Now for each pair, figure out which periods are ruled out
+</span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; num_chars; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">for</span><span>(size_t j = i; j &lt; num_chars; j++)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">char</span><span> ch1 = s-&gt;data[valid_chars[i]];
+</span><span>            </span><span style="color:#b48ead;">char</span><span> ch2 = s-&gt;data[valid_chars[j]];
+</span><span>            </span><span style="color:#b48ead;">bool</span><span> is_match = (ch1 == ch2);
+</span><span>            </span><span style="color:#65737e;">// if not a conflict, then they do not rule out any periods
+</span><span>            </span><span style="color:#b48ead;">if</span><span>(is_match){
+</span><span>                </span><span style="color:#b48ead;">continue</span><span>;
+</span><span>            }
+</span><span>
+</span><span>            size_t dist = valid_chars[j] - valid_chars[i];
+</span><span>            </span><span style="color:#b48ead;">if </span><span>(invalid_periods[dist])
+</span><span>            {
+</span><span>                </span><span style="color:#b48ead;">continue</span><span>;
+</span><span>            }
+</span><span>            invalid_periods[dist] = </span><span style="color:#d08770;">true</span><span>;
+</span><span>
+</span><span>            </span><span style="color:#65737e;">// Also rules out any divisor of dist including 1
+</span><span>            </span><span style="color:#65737e;">// The upper bound on this loop should actually be sqrt(dist)+1 but eh ...
+</span><span>            </span><span style="color:#b48ead;">for</span><span>(size_t k = </span><span style="color:#d08770;">1</span><span>; k &lt;= dist/</span><span style="color:#d08770;">2</span><span>; k++)
+</span><span>            {
+</span><span>                </span><span style="color:#b48ead;">if</span><span>(invalid_periods[k] == </span><span style="color:#d08770;">true</span><span>) </span><span style="color:#b48ead;">continue</span><span>;
+</span><span>                </span><span style="color:#b48ead;">if</span><span>(dist % k == </span><span style="color:#d08770;">0</span><span>) invalid_periods[k] = </span><span style="color:#d08770;">true</span><span>;
+</span><span>            
+</span><span>            }
+</span><span>        }
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#65737e;">// Now find the lowest valid period - that is the answer
+</span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i = </span><span style="color:#d08770;">1</span><span>; i &lt; s-&gt;len; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">if</span><span>(invalid_periods[i] == </span><span style="color:#d08770;">false</span><span>)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">return</span><span> i;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#65737e;">// This is just a fallback that really shouldn&#39;t be needed
+</span><span>    </span><span style="color:#b48ead;">return</span><span> s-&gt;len;
+</span><span>}
+</span></code></pre>
+<p>But this actually turned out to be slower for part 2.</p>
+<h2 id="part-2">Part 2</h2>
+<p>This was the same question as Part 1 just with all the input lines concatenated together.</p>
 <h2 id="references">References</h2>
 </article>
 </p>
