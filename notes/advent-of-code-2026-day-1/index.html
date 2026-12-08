@@ -132,22 +132,32 @@
 <h3 id="overview">Overview</h3>
 <p>The input is a list of integers - one per line. The task is to identify the <em>three most common</em> IDs in the list and then find its product. This could be done in bash (with the final product being done manually)</p>
 <h3 id="thoughts">Thoughts</h3>
-<p>I figured some unix command combo involving <code>sort</code> and <code>uniq</code> would do it. I had to look up how to find word frequencies and discovered that <code>uniq -c</code> would print out the number of times a certain line repeated. This could be followed up by a <code>head</code> to trim out the first 3 followed by an <code>awk</code> to extract the second column. The end result is:</p>
+<p>I figured some unix command combo involving <code>sort</code> and <code>uniq</code> would do it. I had to look up how to find word frequencies and discovered that <code>uniq -c</code> would print out the number of times a certain line repeated. This could be followed up by a <code>head</code> to trim out the first 3 followed by an <code>awk</code> to extract the second column.</p>
+<h3 id="solution">Solution</h3>
+<details>
+<summary>Spoiler: Part 1 Solution</summary>
 <pre data-lang="bash" style="background-color:#2b303b;color:#c0c5ce;" class="language-bash "><code class="language-bash" data-lang="bash"><span style="color:#bf616a;">cat</span><span> day1.txt | </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">uniq -c </span><span>| </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">tail -n3 </span><span>|  </span><span style="color:#bf616a;">awk </span><span>&#39;</span><span style="color:#a3be8c;">{print $2}</span><span>&#39;
 </span></code></pre>
+</details>
 <h2 id="part-2">Part 2</h2>
-<p>The same setup as <a href="https://www.thomasantony.com/notes/advent-of-code-2026-day-1/#part-1">Part 1</a> except we now need to find the product of the three <em>least common</em> numbers in the input. This just meant changing the <code>sort</code> to <code>sort -r</code> or the <code>tail</code> to <code>head</code></p>
+<p>The same setup as <a href="https://www.thomasantony.com/notes/advent-of-code-2026-day-1/#part-1">Part 1</a> except we now need to find the product of the three <em>least common</em> numbers in the input. This just meant changing the <code>sort</code> to <code>sort -r</code> or the <code>tail</code> to <code>head</code>.</p>
+<h3 id="solution-1">Solution</h3>
+<details>
+<summary>Spoiler: Part 2 Solution</summary>
 <pre data-lang="bash" style="background-color:#2b303b;color:#c0c5ce;" class="language-bash "><code class="language-bash" data-lang="bash"><span style="color:#bf616a;">cat</span><span> day1.txt | </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">uniq -c </span><span>| </span><span style="color:#bf616a;">sort -r </span><span>| </span><span style="color:#bf616a;">head -n3 </span><span>|  </span><span style="color:#bf616a;">awk </span><span>&#39;</span><span style="color:#a3be8c;">{print $2}</span><span>&#39;
 </span></code></pre>
+</details>
 <h2 id="improvements">Improvements</h2>
-<p>I have learned that I can use <code>awk</code> to directly compute the product of the numbers using:
-<code>awk 'BEGIN { product = 1 } { product *= $2 } END { print product }'</code> (instead of the <code>{print $2}</code>) . Furthermore, if I drop the <code>cat day1.txt</code> from the pipeline, I can just paste the input into STDIN instead of needing a text file.</p>
-<p>So we get these one-liners:</p>
+<p>I have learned that I can use <code>awk</code> to directly compute the product of the numbers instead of just printing the second column. Furthermore, if I drop the <code>cat day1.txt</code> from the pipeline, I can just paste the input into STDIN instead of needing a text file.</p>
+<details>
+<summary>Spoiler: Improved One-Liners</summary>
+<p>Using <code>awk 'BEGIN { product = 1 } { product *= $2 } END { print product }'</code> (instead of <code>{print $2}</code>), we get these one-liners:</p>
 <pre data-lang="bash" style="background-color:#2b303b;color:#c0c5ce;" class="language-bash "><code class="language-bash" data-lang="bash"><span style="color:#65737e;"># Part 1
 </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">uniq -c </span><span>| </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">tail -n3 </span><span>|  </span><span style="color:#bf616a;">awk </span><span>&#39;</span><span style="color:#a3be8c;">BEGIN { product = 1 } { product *= $2 } END { print product }</span><span>&#39;
 </span><span style="color:#65737e;"># Part 2
 </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">uniq -c </span><span>| </span><span style="color:#bf616a;">sort </span><span>| </span><span style="color:#bf616a;">head -n3 </span><span>|  </span><span style="color:#bf616a;">awk </span><span>&#39;</span><span style="color:#a3be8c;">BEGIN { product = 1 } { product *= $2 } END { print product }</span><span>&#39;
 </span></code></pre>
+</details>
 </article>
 </p>
 <p>
