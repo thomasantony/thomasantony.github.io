@@ -162,8 +162,8 @@
 <p>I saw a visualization on reddit[1] in which they laid out the nodes on to a grid. My algorithm for part 1 doesn’t require this because of my multi-start BFS!</p>
 <p>This might have been a tad easier with hashmaps in python, but this is still pretty good!</p>
 <h3 id="solution">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 1 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 1 Solution</summary>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">assert.h</span><span>&gt;
 </span><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">stdio.h</span><span>&gt;
 </span><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">string.h</span><span>&gt;
@@ -438,7 +438,7 @@
 </span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">0</span><span>;
 </span><span>}
 </span></code></pre>
-</blockquote>
+</details>
 <h2 id="part-2">Part 2</h2>
 <p>Part 2 requires us to find the actual coordinates of the nodes so that certain nodes can  be fixed at certain coordinates.</p>
 <ul>
@@ -476,8 +476,8 @@ This forms a 2x2 system that can be solved for $\mathbf{u}$ and $\mathbf{v}$.</p
 P_{target} = P_{1} + (x_{target} - x_{1}) \mathbf{u} + (y_{target}-y_{1})\mathbf{v}
 $$</p>
 <h3 id="solution-1">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 2 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 2 Solution</summary>
 <p>First, assign local <code>(x, y)</code> coordinates across the grid:</p>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#65737e;">// Assign (x, y) coordinates (up to rotation/reflection) by walking one border
 </span><span style="color:#65737e;">// edge from a corner to form the top row, then sweeping downward row by row.
@@ -645,7 +645,7 @@ $$</p>
 </span><span>    </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">Part 2: (</span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">,</span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">)</span><span style="color:#96b5b4;">\n</span><span>&quot;, X, Y);
 </span><span>}
 </span></code></pre>
-</blockquote>
+</details>
 <h2 id="references">References</h2>
 <div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
 <p><a rel="noopener" target="_blank" href="https://i.redd.it/wlkkwepcfy5i1.gif">2026 Day 6 - Obscured Airfield</a></p>

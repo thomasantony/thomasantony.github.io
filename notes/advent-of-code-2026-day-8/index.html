@@ -165,8 +165,8 @@
 <p>The naive algorithm is pretty easy to implement. But it blows up pretty fast once “start” becomes bigger.</p>
 <p>The length of the sequence grows as 1+2+3+ … . So $n$ steps gives us a length increase of $\frac{n(n+1)}{2}$. So to get some given starting index $S$, password length $P$ and original seed length $L$, we can solve $n^2 + n - 2(S-L+P) = 0$ to get the minimum number of iterations as $\text{ceil}(n)$.</p>
 <h3 id="solution">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 1 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 1 Solution</summary>
 <p>Part A is fine with the naive algorithm:</p>
 <pre data-lang="python" style="background-color:#2b303b;color:#c0c5ce;" class="language-python "><code class="language-python" data-lang="python"><span style="color:#b48ead;">def </span><span style="color:#8fa1b3;">extend_seed</span><span>(</span><span style="color:#bf616a;">seed</span><span>: str, </span><span style="color:#bf616a;">step</span><span>: int):
 </span><span>    </span><span style="color:#b48ead;">return </span><span>seed[step:step+step+</span><span style="color:#d08770;">1</span><span>][::-</span><span style="color:#d08770;">1</span><span>]
@@ -187,7 +187,7 @@
 </span><span>extended = </span><span style="color:#bf616a;">extend_seed_until</span><span>(seed, start+length)
 </span><span style="color:#96b5b4;">print</span><span>(extended[start-</span><span style="color:#d08770;">1</span><span>:start+length-</span><span style="color:#d08770;">1</span><span>])
 </span></code></pre>
-</blockquote>
+</details>
 <h2 id="part-2">Part 2</h2>
 <p>Now this one asks to increase the <code>start</code> param by <code>100000000000000</code>. This will make it intractable in memory/compute time. So we need to figure out a better way. Maybe there is some kind of periodicity in the function that can be exploited to figure out a smaller equivalent starting index. Just looking for the start of the seed however, did not work.</p>
 <pre data-lang="python" style="background-color:#2b303b;color:#c0c5ce;" class="language-python "><code class="language-python" data-lang="python"><span>i = </span><span style="color:#d08770;">0
@@ -216,8 +216,8 @@ Adding the additional offset: $S-L+P$ =  <code>100000000001235</code></p>
 <p>Index i: Value came from <code>len(seed) + 2*n-n-1-i</code></p>
 <p>We can continue until i is &lt; len(seed) and return seed[i]. $n$ can be computed using the quadratic formula shown before. This could work!</p>
 <h3 id="solution-1">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 2 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 2 Solution</summary>
 <p>A simple recursive solution that finds the character for a given index:</p>
 <pre data-lang="python" style="background-color:#2b303b;color:#c0c5ce;" class="language-python "><code class="language-python" data-lang="python"><span style="color:#b48ead;">def </span><span style="color:#8fa1b3;">get_char_at_index</span><span>(</span><span style="color:#bf616a;">seed</span><span>: str, </span><span style="color:#bf616a;">idx</span><span>: int) -&gt; char:
 </span><span>    </span><span style="color:#65737e;"># idx is zero-based
@@ -234,7 +234,7 @@ Adding the additional offset: $S-L+P$ =  <code>100000000001235</code></p>
 </span><span>    result = &#39;&#39;.</span><span style="color:#bf616a;">join</span><span>(</span><span style="color:#bf616a;">get_char_at_index</span><span>(seed, start+i) </span><span style="color:#b48ead;">for </span><span>i </span><span style="color:#b48ead;">in </span><span style="color:#96b5b4;">range</span><span>(pass_len))
 </span><span>    </span><span style="color:#b48ead;">return </span><span>result
 </span></code></pre>
-</blockquote>
+</details>
 </article>
 </p>
 <p>

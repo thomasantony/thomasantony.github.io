@@ -174,8 +174,8 @@
 </span></code></pre>
 <p>After faffing around with some if-else logic (which did work and replicate the correct distance values for the example), AI helped me compress it into a single modulo expression. The insight about subtracting 1 inside the modulo operator and then adding it outside to map the <code>0-5</code> range to <code>1-6</code> was new to me. This could then be made into a function that can be passed to <a rel="noopener" target="_blank" href="https://docs.python.org/3.3/library/functools.html#functools.reduce">functools.reduce</a>.</p>
 <h3 id="solution">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 1 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 1 Solution</summary>
 <p>Initial if-else version:</p>
 <pre data-lang="python" style="background-color:#2b303b;color:#c0c5ce;" class="language-python "><code class="language-python" data-lang="python"><span>local_pos = pos%</span><span style="color:#d08770;">6
 </span><span style="color:#b48ead;">if </span><span>val &lt;= local_pos:  </span><span style="color:#65737e;"># val is to *left* of current pos
@@ -205,7 +205,7 @@
 </span><span>    sol = </span><span style="color:#96b5b4;">reduce</span><span>(next_pos, a, </span><span style="color:#d08770;">0</span><span>)
 </span><span>    </span><span style="color:#b48ead;">return </span><span>sol
 </span></code></pre>
-</blockquote>
+</details>
 <h2 id="part-2">Part 2</h2>
 <p>Here they change the rules so that the instructions are no longer parsed in order. Instead the “robot” picks up the next instruction that will make it travel the furthest.</p>
 <h3 id="example">Example</h3>
@@ -232,8 +232,8 @@
 </tbody></table>
 <p>Building on that, we can write a helper that returns the next highest priority command from the remaining list starting from a given position, removing that command from the list as we go.</p>
 <h3 id="solution-1">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 2 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 2 Solution</summary>
 <p>Priority calculation:</p>
 <pre data-lang="python" style="background-color:#2b303b;color:#c0c5ce;" class="language-python "><code class="language-python" data-lang="python"><span style="color:#b48ead;">def </span><span style="color:#8fa1b3;">priority</span><span>(</span><span style="color:#bf616a;">local_pos</span><span>:int, </span><span style="color:#bf616a;">cmd_val</span><span>: int) -&gt; int:
 </span><span>    rev = </span><span style="color:#d08770;">6 </span><span>- cmd_val - </span><span style="color:#d08770;">1
@@ -272,7 +272,7 @@
 </span><span>
 </span><span>    </span><span style="color:#b48ead;">return </span><span>pos
 </span></code></pre>
-</blockquote>
+</details>
 </article>
 </p>
 <p>

@@ -56,8 +56,8 @@
 &lt;p&gt;The naive algorithm is pretty easy to implement. But it blows up pretty fast once “start” becomes bigger.&lt;&#x2F;p&gt;
 &lt;p&gt;The length of the sequence grows as 1+2+3+ … . So $n$ steps gives us a length increase of $\frac{n(n+1)}{2}$. So to get some given starting index $S$, password length $P$ and original seed length $L$, we can solve $n^2 + n - 2(S-L+P) = 0$ to get the minimum number of iterations as $\text{ceil}(n)$.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Part A is fine with the naive algorithm:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;extend_seed&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;seed&lt;&#x2F;span&gt;&lt;span&gt;: str, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;step&lt;&#x2F;span&gt;&lt;span&gt;: int):
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;seed[step:step+step+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;][::-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;]
@@ -78,7 +78,7 @@
 &lt;&#x2F;span&gt;&lt;span&gt;extended = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;extend_seed_until&lt;&#x2F;span&gt;&lt;span&gt;(seed, start+length)
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;print&lt;&#x2F;span&gt;&lt;span&gt;(extended[start-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;:start+length-&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1&lt;&#x2F;span&gt;&lt;span&gt;])
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;Now this one asks to increase the &lt;code&gt;start&lt;&#x2F;code&gt; param by &lt;code&gt;100000000000000&lt;&#x2F;code&gt;. This will make it intractable in memory&#x2F;compute time. So we need to figure out a better way. Maybe there is some kind of periodicity in the function that can be exploited to figure out a smaller equivalent starting index. Just looking for the start of the seed however, did not work.&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt;i = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0
@@ -107,8 +107,8 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;p&gt;Index i: Value came from &lt;code&gt;len(seed) + 2*n-n-1-i&lt;&#x2F;code&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;We can continue until i is &amp;lt; len(seed) and return seed[i]. $n$ can be computed using the quadratic formula shown before. This could work!&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;A simple recursive solution that finds the character for a given index:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;get_char_at_index&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;seed&lt;&#x2F;span&gt;&lt;span&gt;: str, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;idx&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; char:
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# idx is zero-based
@@ -125,7 +125,7 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;&#x2F;span&gt;&lt;span&gt;    result = &amp;#39;&amp;#39;.&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;join&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;get_char_at_index&lt;&#x2F;span&gt;&lt;span&gt;(seed, start+i) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;for &lt;&#x2F;span&gt;&lt;span&gt;i &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;in &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;range&lt;&#x2F;span&gt;&lt;span&gt;(pass_len))
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;result
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 </content>
         
     </entry>
@@ -160,8 +160,8 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;This looks like a tree structure? We start with SHOVEL at the root - with a “BETWEEN” operator combining F and C, then each of F and C fan out on their own etc until we reach some absolute coordinate. Then we backtrack applying all the operations to get the answer.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;In my initial solution I parsed the whole file first and built up a list of instructions in memory. Following this I traversed this “tree” using a recursive function:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span&gt;Point &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;get_pos&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;int &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;item&lt;&#x2F;span&gt;&lt;span&gt;)
 &lt;&#x2F;span&gt;&lt;span&gt;{
@@ -197,13 +197,13 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;&lt;code&gt;item&lt;&#x2F;code&gt; is an index into an array of names and an array of the &lt;code&gt;Instruction&lt;&#x2F;code&gt; structs containing the data from the input files. However, I think this could be even simpler. We can just find the line in the data file corresponding to a certain item and parse it on the fly.&lt;&#x2F;p&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;h3 id=&quot;thoughts-1&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;Okay, we need to do the same for an item called “X”. But it looks like there is a loop in the dependency chain? We end up depending on some items like “PHJDF” which do not have their own direct definition. Instead they are dependencies of other items which form a loop. After drawing it out by hand, it seems like we may need to be able to climb “up” the dependency tree as well as there are some items that have duplicate rule defs.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Should we make this is giant linear system and solve for it?&lt;&#x2F;p&gt;
 &lt;p&gt;The columns in “A” will denote all the subject items in the instructions. The columns in &lt;code&gt;b&lt;&#x2F;code&gt; will be the x and y coordinates respectively.&lt;&#x2F;p&gt;
 &lt;ul&gt;
@@ -361,7 +361,7 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;main&lt;&#x2F;span&gt;&lt;span&gt;()
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 </content>
         
     </entry>
@@ -411,8 +411,8 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;p&gt;I saw a visualization on reddit[1] in which they laid out the nodes on to a grid. My algorithm for part 1 doesn’t require this because of my multi-start BFS!&lt;&#x2F;p&gt;
 &lt;p&gt;This might have been a tad easier with hashmaps in python, but this is still pretty good!&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;#include &lt;&#x2F;span&gt;&lt;span&gt;&amp;lt;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;assert.h&lt;&#x2F;span&gt;&lt;span&gt;&amp;gt;
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;#include &lt;&#x2F;span&gt;&lt;span&gt;&amp;lt;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;stdio.h&lt;&#x2F;span&gt;&lt;span&gt;&amp;gt;
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;#include &lt;&#x2F;span&gt;&lt;span&gt;&amp;lt;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;string.h&lt;&#x2F;span&gt;&lt;span&gt;&amp;gt;
@@ -687,7 +687,7 @@ Adding the additional offset: $S-L+P$ =  &lt;code&gt;100000000001235&lt;&#x2F;co
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;;
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;Part 2 requires us to find the actual coordinates of the nodes so that certain nodes can  be fixed at certain coordinates.&lt;&#x2F;p&gt;
 &lt;ul&gt;
@@ -725,8 +725,8 @@ This forms a 2x2 system that can be solved for $\mathbf{u}$ and $\mathbf{v}$.&lt
 P_{target} = P_{1} + (x_{target} - x_{1}) \mathbf{u} + (y_{target}-y_{1})\mathbf{v}
 $$&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;First, assign local &lt;code&gt;(x, y)&lt;&#x2F;code&gt; coordinates across the grid:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; Assign (x, y) coordinates (up to rotation&#x2F;reflection) by walking one border
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; edge from a corner to form the top row, then sweeping downward row by row.
@@ -894,7 +894,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;printf&lt;&#x2F;span&gt;&lt;span&gt;(&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;Part 2: (&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%d&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;,&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;%d&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;)&lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;\n&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;, X, Y);
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
 &lt;div class=&quot;footnote-definition&quot; id=&quot;1&quot;&gt;&lt;sup class=&quot;footnote-definition-label&quot;&gt;1&lt;&#x2F;sup&gt;
 &lt;p&gt;&lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;i.redd.it&#x2F;wlkkwepcfy5i1.gif&quot;&gt;2026 Day 6 - Obscured Airfield&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
@@ -931,8 +931,8 @@ $$&lt;&#x2F;p&gt;
 &lt;p&gt;Part 2 is just expanding out part 1 to allow any number of button presses but with the limitation that only 4 digit numbers are allowed at the most. So obviously this would have failed with a brute-force solution.&lt;&#x2F;p&gt;
 &lt;p&gt;All I had to do was add a validity checker to &lt;code&gt;Node&lt;&#x2F;code&gt; that would reject any node &lt;code&gt;&amp;gt;9999&lt;&#x2F;code&gt; and add a part 2 solver with some absurdly high number of button presses.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 &amp;amp; Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 &amp;amp; Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;from &lt;&#x2F;span&gt;&lt;span&gt;typing &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;import &lt;&#x2F;span&gt;&lt;span&gt;List, Optional
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;from &lt;&#x2F;span&gt;&lt;span&gt;dataclasses &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;import &lt;&#x2F;span&gt;&lt;span&gt;dataclass
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;from &lt;&#x2F;span&gt;&lt;span&gt;enum &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;import &lt;&#x2F;span&gt;&lt;span&gt;Enum
@@ -1070,7 +1070,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if &lt;&#x2F;span&gt;&lt;span&gt;__name__ == &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;__main__&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;:
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;main&lt;&#x2F;span&gt;&lt;span&gt;()
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 </content>
         
     </entry>
@@ -1097,8 +1097,8 @@ $$&lt;&#x2F;p&gt;
 &lt;p&gt;For the string to have period &lt;code&gt;p&lt;&#x2F;code&gt;, we consider &lt;code&gt;p&lt;&#x2F;code&gt; “slots”. For each slot, &lt;code&gt;j&lt;&#x2F;code&gt;, we check all the characters at positions &lt;code&gt;p*i + j&lt;&#x2F;code&gt; . If there’s more than one non-&lt;code&gt;?&lt;&#x2F;code&gt; character in these position which do not match, then &lt;code&gt;p&lt;&#x2F;code&gt; is a no-go. This worked and gave me the correct answers.&lt;&#x2F;p&gt;
 &lt;p&gt;After some hints from Claude, I was able to find another solution. The main insight was that if we look at all the “non-?” characters in the string and their positions, we can rule out a bunch of answers for the period. For example, with ‘r???g’, we can rule out period 4 - since r and g would overlap. We can also rule out periods of 1 and 2 (the divisors of 4). And rather than iterating over the divisors, we can do the check separately at the end. Start from periods 1..n, and for each of them, check if any of its multiples are ruled out (1p, 2p etc.). Once you hit a period for which none of the multiples are ruled out, that is the answer. This second approach actually turned out to be slower for part 2.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Naive slot-checking approach:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;bool &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;is_string_periodic&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const&lt;&#x2F;span&gt;&lt;span&gt; Str_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;s&lt;&#x2F;span&gt;&lt;span&gt;, size_t &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;p&lt;&#x2F;span&gt;&lt;span&gt;)
 &lt;&#x2F;span&gt;&lt;span&gt;{
@@ -1187,7 +1187,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;This was the same question as Part 1 just with all the input lines concatenated together.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
@@ -1257,8 +1257,8 @@ $$&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;Can we use convolution with different sized kernels here? The “kernel” could just be a stencil of delta-steps, for a given “center” cell, we can do, (-n,-n), (-n+,n),(+n,-n), (+n,+n) for sizes from 2 to N. For each one, if the grid is boolean, we can AND the cell values and then add up the ones that are True. If they are ints, we can do a sum and then divide by four.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Solved in C by doing a sort of “Boolean 2D convolution” with special “corner square” kernels:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;#define &lt;&#x2F;span&gt;&lt;span&gt;MAXGRIDSIZE &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;255
 &lt;&#x2F;span&gt;&lt;span&gt;
@@ -1322,7 +1322,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;The job is once again to count squares, but now, you’ll need to include squares at any rotation. For example, these maps each contain one square:&lt;&#x2F;p&gt;
 &lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#...#
@@ -1363,8 +1363,8 @@ $$&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;thoughts-1&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;At first thought, it seemed as siple as shifting the kernel corners to the right and down (or up) as needed. Of course there is nuance in which corner gets shifted. And we also need to make sure we do not go out of bounds. There’s probably more optimal ways of doing this.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Created this new &lt;code&gt;bool_rotated_corner_square_convolve&lt;&#x2F;code&gt; function which can also be called with &lt;code&gt;rotated_by_px = 0&lt;&#x2F;code&gt; for part 1:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; For each KxK window of the grid (stride 1, no padding), output[row][col] is
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; the AND of the four corner cells of the window whose top-left is (row, col).
@@ -1413,7 +1413,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return&lt;&#x2F;span&gt;&lt;span&gt; output;
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 </content>
         
     </entry>
@@ -1479,8 +1479,8 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;After faffing around with some if-else logic (which did work and replicate the correct distance values for the example), AI helped me compress it into a single modulo expression. The insight about subtracting 1 inside the modulo operator and then adding it outside to map the &lt;code&gt;0-5&lt;&#x2F;code&gt; range to &lt;code&gt;1-6&lt;&#x2F;code&gt; was new to me. This could then be made into a function that can be passed to &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.python.org&#x2F;3.3&#x2F;library&#x2F;functools.html#functools.reduce&quot;&gt;functools.reduce&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Initial if-else version:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt;local_pos = pos%&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if &lt;&#x2F;span&gt;&lt;span&gt;val &amp;lt;= local_pos:  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# val is to *left* of current pos
@@ -1510,7 +1510,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;    sol = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;reduce&lt;&#x2F;span&gt;&lt;span&gt;(next_pos, a, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;sol
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;Here they change the rules so that the instructions are no longer parsed in order. Instead the “robot” picks up the next instruction that will make it travel the furthest.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;example&quot;&gt;Example&lt;&#x2F;h3&gt;
@@ -1537,8 +1537,8 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
 &lt;p&gt;Building on that, we can write a helper that returns the next highest priority command from the remaining list starting from a given position, removing that command from the list as we go.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;p&gt;Priority calculation:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;local_pos&lt;&#x2F;span&gt;&lt;span&gt;:int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmd_val&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; int:
 &lt;&#x2F;span&gt;&lt;span&gt;    rev = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- cmd_val - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1
@@ -1577,7 +1577,7 @@ $$&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;pos
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 </content>
         
     </entry>
@@ -1603,30 +1603,30 @@ $$&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;I figured some unix command combo involving &lt;code&gt;sort&lt;&#x2F;code&gt; and &lt;code&gt;uniq&lt;&#x2F;code&gt; would do it. I had to look up how to find word frequencies and discovered that &lt;code&gt;uniq -c&lt;&#x2F;code&gt; would print out the number of times a certain line repeated. This could be followed up by a &lt;code&gt;head&lt;&#x2F;code&gt; to trim out the first 3 followed by an &lt;code&gt;awk&lt;&#x2F;code&gt; to extract the second column.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cat&lt;&#x2F;span&gt;&lt;span&gt; day1.txt | &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tail -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;{print $2}&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;The same setup as &lt;a href=&quot;https:&#x2F;&#x2F;www.thomasantony.com&#x2F;notes&#x2F;advent-of-code-2026-day-1&#x2F;#part-1&quot;&gt;Part 1&lt;&#x2F;a&gt; except we now need to find the product of the three &lt;em&gt;least common&lt;&#x2F;em&gt; numbers in the input. This just meant changing the &lt;code&gt;sort&lt;&#x2F;code&gt; to &lt;code&gt;sort -r&lt;&#x2F;code&gt; or the &lt;code&gt;tail&lt;&#x2F;code&gt; to &lt;code&gt;head&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cat&lt;&#x2F;span&gt;&lt;span&gt; day1.txt | &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort -r &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;head -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;{print $2}&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 &lt;h2 id=&quot;improvements&quot;&gt;Improvements&lt;&#x2F;h2&gt;
 &lt;p&gt;I have learned that I can use &lt;code&gt;awk&lt;&#x2F;code&gt; to directly compute the product of the numbers instead of just printing the second column. Furthermore, if I drop the &lt;code&gt;cat day1.txt&lt;&#x2F;code&gt; from the pipeline, I can just paste the input into STDIN instead of needing a text file.&lt;&#x2F;p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;[!tip]- Spoiler: Improved One-Liners&lt;&#x2F;p&gt;
+&lt;details class=&quot;callout callout-tip&quot;&gt;
+&lt;summary&gt;Spoiler: Improved One-Liners&lt;&#x2F;summary&gt;
 &lt;p&gt;Using &lt;code&gt;awk &#x27;BEGIN { product = 1 } { product *= $2 } END { print product }&#x27;&lt;&#x2F;code&gt; (instead of &lt;code&gt;{print $2}&lt;&#x2F;code&gt;), we get these one-liners:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Part 1
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tail -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;BEGIN { product = 1 } { product *= $2 } END { print product }&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Part 2
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;head -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;BEGIN { product = 1 } { product *= $2 } END { print product }&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;blockquote&gt;
+&lt;&#x2F;details&gt;
 </content>
         
     </entry>

@@ -143,8 +143,8 @@
 <h3 id="thoughts">Thoughts</h3>
 <p>This looks like a tree structure? We start with SHOVEL at the root - with a “BETWEEN” operator combining F and C, then each of F and C fan out on their own etc until we reach some absolute coordinate. Then we backtrack applying all the operations to get the answer.</p>
 <h3 id="solution">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 1 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 1 Solution</summary>
 <p>In my initial solution I parsed the whole file first and built up a list of instructions in memory. Following this I traversed this “tree” using a recursive function:</p>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span>Point </span><span style="color:#8fa1b3;">get_pos</span><span>(</span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">item</span><span>)
 </span><span>{
@@ -180,13 +180,13 @@
 </span><span>}
 </span></code></pre>
 <p><code>item</code> is an index into an array of names and an array of the <code>Instruction</code> structs containing the data from the input files. However, I think this could be even simpler. We can just find the line in the data file corresponding to a certain item and parse it on the fly.</p>
-</blockquote>
+</details>
 <h2 id="part-2">Part 2</h2>
 <h3 id="thoughts-1">Thoughts</h3>
 <p>Okay, we need to do the same for an item called “X”. But it looks like there is a loop in the dependency chain? We end up depending on some items like “PHJDF” which do not have their own direct definition. Instead they are dependencies of other items which form a loop. After drawing it out by hand, it seems like we may need to be able to climb “up” the dependency tree as well as there are some items that have duplicate rule defs.</p>
 <h3 id="solution-1">Solution</h3>
-<blockquote>
-<p>[!tip]- Spoiler: Part 2 Solution</p>
+<details class="callout callout-tip">
+<summary>Spoiler: Part 2 Solution</summary>
 <p>Should we make this is giant linear system and solve for it?</p>
 <p>The columns in “A” will denote all the subject items in the instructions. The columns in <code>b</code> will be the x and y coordinates respectively.</p>
 <ul>
@@ -344,7 +344,7 @@
 </span><span>    </span><span style="color:#bf616a;">main</span><span>()
 </span><span>
 </span></code></pre>
-</blockquote>
+</details>
 </article>
 </p>
 <p>
