@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+        <meta content="text/html; charset=UTF-8" http-equiv="content-type"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+        
+        
+        
+
+        
+
+        
+        
+        
+
+        
+
+        
+        
+        
+
+        <title>Advent Of Code 2026 - Day 6</title>
+        
+        <meta name="title" content="Advent Of Code 2026 - Day 6">
+        
+        <meta name="description" content="My personal website and notes">
+        <meta name="generator" content="Zola v0.16.1">
+
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://www.thomasantony.com/notes/advent-of-code-2026-day-6/">
+        <meta property="og:site_name" content="Thomas Antony">
+        <meta property="og:title" content="Advent Of Code 2026 - Day 6">
+        <meta property="og:description" content="My personal website and notes">
+        
+
+        
+        
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="https://www.thomasantony.com/notes/advent-of-code-2026-day-6/">
+        <meta property="twitter:title" content="Advent Of Code 2026 - Day 6">
+        <meta property="twitter:description" content="My personal website and notes">
+        
+        
+
+        <link rel="canonical" href="https://www.thomasantony.com/notes/advent-of-code-2026-day-6/">
+        
+        <script type="application/ld+json">
+            {
+                "description":"My personal website and notes",
+                "url":"https://www.thomasantony.com/notes/advent-of-code-2026-day-6/",
+                "@type":"WebSite",
+                "headline":"Advent Of Code 2026 - Day 6",
+                "name":"Advent Of Code 2026 - Day 6",
+                
+                "@context":"https://schema.org"
+            }
+        </script>
+        
+        
+        
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="https://www.thomasantony.com/atom.xml">
+        
+        
+        
+        <link rel="stylesheet" href="https://www.thomasantony.com/style.css"/>
+        
+
+        
+            <!-- MathJax configuration -->
+            <script src="https://www.thomasantony.com/js/math.js" type="text/javascript"></script>
+            <script async defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML,Safe"> </script>
+        
+    </head>
+    <body>
+        <div class="w">
+            <header>
+                <nav>
+                    <div class="nav-left">
+                    
+                      
+                      <a href="https://www.thomasantony.com">home</a>
+                      <a href="https://www.thomasantony.com/posts">posts</a>
+                      <a href="https://www.thomasantony.com/projects">projects</a>
+                      <a href="https://www.thomasantony.com/notes">notes</a>
+                    
+                    </div>
+                    <div class="nav-right">
+                    
+                      
+                        
+                        
+                        <a href="https:&#x2F;&#x2F;github.com&#x2F;thomasantony" aria-label="github" target="_blank" rel="noreferrer noopener">
+                          
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M5.88401 18.6531C5.58404 18.4523 5.32587 18.1972 5.0239 17.8366C4.91473 17.7062 4.47283 17.1521 4.55811 17.258C4.09533 16.6831 3.80296 16.4168 3.50156 16.3087C2.9817 16.1223 2.7114 15.5497 2.89784 15.0298C3.08428 14.51 3.65685 14.2397 4.17672 14.4261C4.92936 14.696 5.43847 15.1609 6.12425 16.0141C6.03025 15.8972 6.46364 16.4408 6.55731 16.5526C6.74784 16.7802 6.88732 16.918 6.99629 16.9909C7.20118 17.128 7.58451 17.1871 8.14709 17.1308C8.17065 16.7487 8.24136 16.378 8.34919 16.0355C5.38097 15.3101 3.70116 13.3949 3.70116 9.63947C3.70116 8.4006 4.0704 7.28368 4.75917 6.34756C4.5415 5.45368 4.57433 4.37259 5.06092 3.15611C5.1725 2.87715 5.40361 2.66314 5.69031 2.57328C5.77242 2.54949 5.81791 2.5389 5.89878 2.52648C6.70167 2.40319 7.83573 2.69681 9.31449 3.62311C10.181 3.41855 11.0885 3.31476 12.0012 3.31476C12.9129 3.31476 13.8196 3.41835 14.6854 3.62253C16.1619 2.68976 17.2986 2.39625 18.1072 2.52627C18.1919 2.53988 18.2645 2.55758 18.3249 2.57741C18.6059 2.66967 18.8316 2.88155 18.9414 3.15611C19.4279 4.37232 19.4608 5.45319 19.2433 6.34695C19.9342 7.28313 20.3012 8.39184 20.3012 9.63947C20.3012 13.3966 18.627 15.3046 15.6588 16.0318C15.7837 16.4467 15.8496 16.9103 15.8496 17.4118C15.8496 18.0763 15.8471 18.7108 15.8424 19.4223C15.8412 19.6124 15.8397 19.8156 15.8375 20.1279C16.2129 20.2107 16.5229 20.5074 16.6031 20.9086C16.7114 21.4502 16.3602 21.977 15.8186 22.0853C14.6794 22.3132 13.8353 21.5535 13.8353 20.5608C13.8353 20.4705 13.836 20.3414 13.8375 20.1142C13.8398 19.8012 13.8412 19.5987 13.8425 19.4092C13.8471 18.7017 13.8496 18.0714 13.8496 17.4118C13.8496 16.7145 13.6664 16.26 13.4237 16.0508C12.7627 15.481 13.0977 14.3971 13.965 14.2996C16.9314 13.9663 18.3012 12.8174 18.3012 9.63947C18.3012 8.68484 17.9893 7.89547 17.3881 7.23534C17.1301 6.95209 17.0567 6.54634 17.199 6.19062C17.3647 5.77639 17.4354 5.2336 17.2941 4.57678L17.2847 4.57944C16.7928 4.71861 16.1744 5.01956 15.4261 5.52826C15.182 5.69413 14.8772 5.74377 14.5932 5.66388C13.7729 5.43319 12.8913 5.31476 12.0012 5.31476C11.111 5.31476 10.2294 5.43319 9.40916 5.66388C9.12662 5.74335 8.82344 5.69468 8.57997 5.53077C7.8274 5.02414 7.2056 4.72355 6.71079 4.58352C6.56735 5.23672 6.63814 5.77758 6.80336 6.19062C6.94565 6.54634 6.87219 6.95209 6.61423 7.23534C6.01715 7.89096 5.70116 8.69352 5.70116 9.63947C5.70116 12.8114 7.07225 13.9681 10.023 14.2996C10.8883 14.3969 11.2246 15.4767 10.5675 16.048C10.3751 16.2153 10.1384 16.7799 10.1384 17.4118V20.5608C10.1384 21.5472 9.30356 22.2866 8.17878 22.0898C7.63476 21.9946 7.27093 21.4764 7.36613 20.9324C7.43827 20.5201 7.75331 20.2114 8.13841 20.1274V19.1379C7.22829 19.1991 6.47656 19.0496 5.88401 18.6531Z" fill="currentColor"></path></svg>
+
+                        </a>
+                      
+                        
+                        
+                        <a href="https:&#x2F;&#x2F;gitlab.com&#x2F;thomasantony" aria-label="gitlab" target="_blank" rel="noreferrer noopener">
+                          
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M22.65 14.39L12 22.13L1.35 14.39C0.9 14.03 0.66 13.5 0.66 12.94C0.66 12.38 0.9 11.85 1.35 11.49L3.5 9.78L1.5 3.17C1.44 2.95 1.5 2.72 1.66 2.56C1.82 2.4 2.05 2.34 2.28 2.4L5 3.24L7.5 9.78L12 13.15L16.5 9.78L19 3.24L21.72 2.4C21.95 2.34 22.18 2.4 22.34 2.56C22.5 2.72 22.56 2.95 22.5 3.17L20.5 9.78L22.65 11.49C23.1 11.85 23.34 12.38 23.34 12.94C23.34 13.5 23.1 14.03 22.65 14.39ZM12 20.3L21.2 13.58C21.37 13.45 21.46 13.24 21.46 13.01C21.46 12.78 21.37 12.57 21.2 12.44L19.55 11.15L17.85 5.59L16.5 5.96L14.3 11.67L12 13.5L9.7 11.67L7.5 5.96L6.15 5.59L4.45 11.15L2.8 12.44C2.63 12.57 2.54 12.78 2.54 13.01C2.54 13.24 2.63 13.45 2.8 13.58L12 20.3Z" fill="currentColor"></path></svg>
+
+                        </a>
+                      
+                        
+                        
+                        <a href="https:&#x2F;&#x2F;www.youtube.com&#x2F;channel&#x2F;UCFM4WG1EeEA7nwkx7G-TroQ" aria-label="youtube" target="_blank" rel="noreferrer noopener">
+                          
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M12 4C12 4 3.5 4 3.5 4C3.5 4 2 4.5 2 7V17C2 19.5 3.5 20 3.5 20H20.5C20.5 20 22 19.5 22 17V7C22 4.5 20.5 4 20.5 4H12ZM10 8.5L16 12L10 15.5V8.5Z" fill="currentColor"></path></svg>
+
+                        </a>
+                      
+                    
+                    
+                    
+                    <button id="theme-toggle" aria-label="theme switch">
+                      <span class="moon-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M10 7C10 10.866 13.134 14 17 14C18.9584 14 20.729 13.1957 21.9995 11.8995C22 11.933 22 11.9665 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C12.0335 2 12.067 2 12.1005 2.00049C10.8043 3.27098 10 5.04157 10 7ZM4 12C4 16.4183 7.58172 20 12 20C15.0583 20 17.7158 18.2839 19.062 15.7621C18.3945 15.9187 17.7035 16 17 16C12.0294 16 8 11.9706 8 7C8 6.29648 8.08133 5.60547 8.2379 4.938C5.71611 6.28423 4 8.9417 4 12Z" fill="currentColor"></path></svg>
+</span>
+                      <span class="sun-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"><path d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z" fill="currentColor"></path></svg>
+</span>
+                    </button>
+                    </div>
+                </nav>
+
+            </header>
+            <main class="page-content" aria-label="Content">
+                
+<section>
+<p id="post">
+  <h1>Advent Of Code 2026 - Day 6</h1>
+  <article><h2 id="part-1">Part 1</h2>
+<p>This puzzle has a list of nodes and edges - each under the assumption that they are all connected “orthogonal” to one another. The goal is to find the “center” of the grid pattern it forms.</p>
+<h3 id="examples">Examples</h3>
+<p>For example, suppose you had the following instruction manual:</p>
+<pre style="background-color:#2b303b;color:#c0c5ce;"><code><span>7-8
+</span><span>6-9,8
+</span><span>1-4,6
+</span><span>5-7,6,2
+</span><span>9-2,4
+</span><span>3-1
+</span><span>8-3
+</span></code></pre>
+<p>Each line of text contains the ID of a light, a dash, and then a comma-separated list of other light IDs that the first light is connected to. So, the line <code>7-8</code> means “light <code>7</code> is connected to light <code>8</code>”, while the line <code>5-7,6,2</code> means “light <code>5</code> is connected to light <code>7</code>, light <code>6</code>, and light <code>2</code>” (but says nothing about whether lights <code>7</code>, <code>6</code>, or <code>2</code> are connected with each other). Connections aren’t directional; <code>1-2</code> means the same thing as <code>2-1</code>.</p>
+<p>Visually, the above example unfolds into the following shape:</p>
+<pre style="background-color:#2b303b;color:#c0c5ce;"><code><span>4--9--2
+</span><span>|  |  |
+</span><span>1--6--5
+</span><span>|  |  |
+</span><span>3--8--7
+</span></code></pre>
+<p>In the above example, the ID of the light in the middle of the grid is <code>_6_</code>.</p>
+<h3 id="thoughts">Thoughts</h3>
+<p>We don’t really need to know the actual (x, y) coordinates of the nodes. We could just assign a position 0 to the first one and then add 1 to the ones connected to it etc. The mean value of the positions at the end should give us the center node. It doesn’t matter if some nod is vertically or horizontally connected to another one.</p>
+<p>After building the graph, we need something like a BFS to set the position value for every node in a “wave” that propagates out from the first node.</p>
+<p>Update: Actually that doesn’t work. If we start anywhere but one of the edges - unless we have some directionality to the position, there is no way to know what the “middle” is. What we need is a distance from every node to any other node that is not “fully connected” (i.e. at the edge of the grid). This can also be done with a BFS style update assuming we start at <em>all</em> the edge nodes first and then step inwards from there.</p>
+<p>It was also a bit tricky getting bi-directional connections marked without which the BFS would not find all the connections.</p>
+<p>Also, Neon suggested that because of how we do BFS, the last node we expanded is guaranteed to be the middle node! It removes an extra step at the end looking for the max distance node.</p>
+<p>I saw a visualization on reddit[1] in which they laid out the nodes on to a grid. My algorithm for part 1 doesn’t require this because of my multi-start BFS!</p>
+<p>This might have been a tad easier with hashmaps in python, but this is still pretty good!</p>
+<h3 id="solution">Solution</h3>
+<blockquote>
+<p>[!tip]- Spoiler: Part 1 Solution</p>
+<pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">assert.h</span><span>&gt;
+</span><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">stdio.h</span><span>&gt;
+</span><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">string.h</span><span>&gt;
+</span><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">stdlib.h</span><span>&gt;
+</span><span style="color:#b48ead;">#include </span><span>&lt;</span><span style="color:#a3be8c;">stdbool.h</span><span>&gt;
+</span><span>
+</span><span style="color:#65737e;">// Support up to four connections per node
+</span><span style="color:#b48ead;">#define </span><span>MAX_CONN </span><span style="color:#d08770;">4
+</span><span style="color:#b48ead;">#define </span><span>MAX_NODES </span><span style="color:#d08770;">10000
+</span><span>
+</span><span style="color:#b48ead;">typedef struct 
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">int</span><span> val;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> conn[MAX_CONN];
+</span><span>    size_t num_conn;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dist_from_corner;
+</span><span>} Node;
+</span><span>
+</span><span style="color:#b48ead;">typedef struct
+</span><span>{
+</span><span>    Node nodes[MAX_NODES];
+</span><span>    size_t valid_indices[MAX_NODES];
+</span><span>    size_t num_nodes;
+</span><span>} Grid;
+</span><span>
+</span><span>
+</span><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">parse_line</span><span>(</span><span style="color:#b48ead;">const char</span><span>* </span><span style="color:#bf616a;">line</span><span>, Node* </span><span style="color:#bf616a;">node</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">char</span><span> conn_s[</span><span style="color:#d08770;">256</span><span>];
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(</span><span style="color:#96b5b4;">sscanf</span><span>(line, &quot;</span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">-</span><span style="color:#d08770;">%255[,0123456789]</span><span>&quot;, &amp;node-&gt;val, conn_s) != </span><span style="color:#d08770;">2</span><span>) {
+</span><span>        </span><span style="color:#96b5b4;">fprintf</span><span>(stderr, &quot;</span><span style="color:#a3be8c;">Unexpected input in file: </span><span style="color:#d08770;">%s</span><span style="color:#96b5b4;">\n</span><span>&quot;, line);
+</span><span>        </span><span style="color:#b48ead;">return </span><span>-</span><span style="color:#d08770;">1</span><span>;
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">char </span><span>*ptr = conn_s;
+</span><span>    </span><span style="color:#b48ead;">char </span><span>*end_ptr = </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>    </span><span style="color:#b48ead;">while </span><span>(node-&gt;num_conn &lt; MAX_CONN)
+</span><span>    {
+</span><span>        </span><span style="color:#65737e;">// Extract one integer
+</span><span>        </span><span style="color:#b48ead;">const int</span><span> val = </span><span style="color:#96b5b4;">strtol</span><span>(ptr, &amp;end_ptr, </span><span style="color:#d08770;">10</span><span>);
+</span><span>        </span><span style="color:#b48ead;">if</span><span>(ptr == end_ptr)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">break</span><span>;
+</span><span>        }
+</span><span>        node-&gt;conn[node-&gt;num_conn++] = val;
+</span><span>
+</span><span>        </span><span style="color:#65737e;">// Now move on to the next integer
+</span><span>        ptr = end_ptr;
+</span><span>
+</span><span>        </span><span style="color:#65737e;">// Skip over the comma
+</span><span>        </span><span style="color:#b48ead;">if</span><span>(*ptr == &#39;</span><span style="color:#a3be8c;">,</span><span>&#39;)
+</span><span>        {
+</span><span>            ptr++;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">0</span><span>;
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">is_val_valid</span><span>(</span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">val</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">return </span><span>(val &gt; </span><span style="color:#d08770;">0 </span><span>&amp;&amp; val &lt; MAX_NODES);
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">is_node_valid</span><span>(</span><span style="color:#b48ead;">const</span><span> Node* </span><span style="color:#bf616a;">node</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#bf616a;">is_val_valid</span><span>(node-&gt;val);
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">void </span><span style="color:#8fa1b3;">print_node</span><span>(</span><span style="color:#b48ead;">const</span><span> Node* </span><span style="color:#bf616a;">node</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">Node { val: </span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">, dist: </span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">, num_conn: </span><span style="color:#d08770;">%zu</span><span style="color:#a3be8c;">, to: [</span><span>&quot;, node-&gt;val, node-&gt;dist_from_corner, node-&gt;num_conn);
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; node-&gt;num_conn &amp;&amp; i &lt; MAX_CONN; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(i &gt; </span><span style="color:#d08770;">0</span><span>)
+</span><span>        {
+</span><span>            </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">, </span><span>&quot;);
+</span><span>        }
+</span><span>        </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#d08770;">%d</span><span>&quot;, node-&gt;conn[i]);
+</span><span>    }
+</span><span>    </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">] }</span><span style="color:#96b5b4;">\n</span><span>&quot;);
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">void </span><span style="color:#8fa1b3;">print_grid</span><span>(</span><span style="color:#b48ead;">const</span><span> Grid* </span><span style="color:#bf616a;">grid</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">Grid (</span><span style="color:#d08770;">%zu</span><span style="color:#a3be8c;"> nodes):</span><span style="color:#96b5b4;">\n</span><span>&quot;, grid-&gt;num_nodes);
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; grid-&gt;num_nodes; i++)
+</span><span>    {
+</span><span>        size_t idx = grid-&gt;valid_indices[i];
+</span><span>        </span><span style="color:#bf616a;">print_node</span><span>(&amp;grid-&gt;nodes[idx]);
+</span><span>    }
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">is_node_connected_to</span><span>(</span><span style="color:#b48ead;">const</span><span> Node* </span><span style="color:#bf616a;">node</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">conn</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">for</span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; node-&gt;num_conn; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">if</span><span>(node-&gt;conn[i] == conn)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">true</span><span>;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">false</span><span>;
+</span><span>}
+</span><span>
+</span><span>Node* </span><span style="color:#8fa1b3;">get_or_create_node</span><span>(Grid* </span><span style="color:#bf616a;">grid</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">val</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(!</span><span style="color:#bf616a;">is_val_valid</span><span>(val))
+</span><span>    {
+</span><span>        </span><span style="color:#96b5b4;">fprintf</span><span>(stderr, &quot;</span><span style="color:#a3be8c;">Node val out of range: </span><span style="color:#d08770;">%d</span><span style="color:#96b5b4;">\n</span><span>&quot;, val);
+</span><span>        </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>    }
+</span><span>
+</span><span>    Node* slot = &amp;grid-&gt;nodes[val];
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(!</span><span style="color:#bf616a;">is_node_valid</span><span>(slot))
+</span><span>    {
+</span><span>        *slot = (Node){
+</span><span>            .</span><span style="color:#bf616a;">val </span><span>= val,
+</span><span>            .</span><span style="color:#bf616a;">num_conn </span><span>= </span><span style="color:#d08770;">0</span><span>,
+</span><span>            .</span><span style="color:#bf616a;">dist_from_corner </span><span>= -</span><span style="color:#d08770;">1</span><span>,
+</span><span>        };
+</span><span>        grid-&gt;valid_indices[grid-&gt;num_nodes++] = (size_t)val;
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return</span><span> slot;
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">add_connection</span><span>(Node* </span><span style="color:#bf616a;">node</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">target</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(</span><span style="color:#bf616a;">is_node_connected_to</span><span>(node, target))
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">true</span><span>;
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(node-&gt;num_conn &gt;= MAX_CONN)
+</span><span>    {
+</span><span>        </span><span style="color:#96b5b4;">fprintf</span><span>(stderr, &quot;</span><span style="color:#a3be8c;">Node </span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;"> exceeded MAX_CONN (</span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">)</span><span style="color:#96b5b4;">\n</span><span>&quot;, node-&gt;val, MAX_CONN);
+</span><span>        </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">false</span><span>;
+</span><span>    }
+</span><span>    node-&gt;conn[node-&gt;num_conn++] = target;
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">true</span><span>;
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">add_edge</span><span>(Grid* </span><span style="color:#bf616a;">grid</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">a_val</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">b_val</span><span>)
+</span><span>{
+</span><span>    Node* a = </span><span style="color:#bf616a;">get_or_create_node</span><span>(grid, a_val);
+</span><span>    Node* b = </span><span style="color:#bf616a;">get_or_create_node</span><span>(grid, b_val);
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(a == </span><span style="color:#d08770;">NULL </span><span>|| b == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">false</span><span>;
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#bf616a;">add_connection</span><span>(a, b_val) &amp;&amp; </span><span style="color:#bf616a;">add_connection</span><span>(b, a_val);
+</span><span>}
+</span><span>
+</span><span>Node* </span><span style="color:#8fa1b3;">add_node</span><span>(Grid* </span><span style="color:#bf616a;">grid</span><span>, </span><span style="color:#b48ead;">const</span><span> Node* </span><span style="color:#bf616a;">node</span><span>)
+</span><span>{
+</span><span>    Node* dst = </span><span style="color:#bf616a;">get_or_create_node</span><span>(grid, node-&gt;val);
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(dst == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; node-&gt;num_conn; i++)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(!</span><span style="color:#bf616a;">add_edge</span><span>(grid, node-&gt;val, node-&gt;conn[i]))
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return</span><span> dst;
+</span><span>}
+</span><span>
+</span><span>
+</span><span style="color:#65737e;">// Multi-source BFS from all corner nodes (degree &lt; 3).
+</span><span style="color:#65737e;">// On an odd N x N grid, the unique farthest node (last enqueued) is the center.
+</span><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">bfs_get_middle_node</span><span>(Grid* </span><span style="color:#bf616a;">grid</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">static</span><span> Node* queue[MAX_NODES];
+</span><span>    size_t head = </span><span style="color:#d08770;">0</span><span>, tail = </span><span style="color:#d08770;">0</span><span>;
+</span><span>
+</span><span>    </span><span style="color:#65737e;">// Reset distances and seed the frontier with all corner nodes
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; grid-&gt;num_nodes; i++)
+</span><span>    {
+</span><span>        Node* current_node = &amp;grid-&gt;nodes[grid-&gt;valid_indices[i]];
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(current_node-&gt;num_conn &lt; </span><span style="color:#d08770;">3</span><span>)
+</span><span>        {
+</span><span>            current_node-&gt;dist_from_corner = </span><span style="color:#d08770;">0</span><span>;
+</span><span>            queue[tail++] = current_node;
+</span><span>        }
+</span><span>        </span><span style="color:#b48ead;">else
+</span><span>        {
+</span><span>            current_node-&gt;dist_from_corner = -</span><span style="color:#d08770;">1</span><span>;
+</span><span>        }
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(tail == </span><span style="color:#d08770;">0</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">return </span><span>-</span><span style="color:#d08770;">1</span><span>;
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#65737e;">// Expand until there are no more nodes in the frontier
+</span><span>    </span><span style="color:#b48ead;">while </span><span>(head &lt; tail)
+</span><span>    {
+</span><span>        Node* current = queue[head++];
+</span><span>        </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; current-&gt;num_conn; i++)
+</span><span>        {
+</span><span>            Node* next_node = &amp;grid-&gt;nodes[current-&gt;conn[i]];
+</span><span>            </span><span style="color:#b48ead;">if </span><span>(!</span><span style="color:#bf616a;">is_node_valid</span><span>(next_node) || next_node-&gt;dist_from_corner != -</span><span style="color:#d08770;">1</span><span>)
+</span><span>            {
+</span><span>                </span><span style="color:#b48ead;">continue</span><span>;
+</span><span>            }
+</span><span>            next_node-&gt;dist_from_corner = current-&gt;dist_from_corner + </span><span style="color:#d08770;">1</span><span>;
+</span><span>            queue[tail++] = next_node;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">return</span><span> queue[tail - </span><span style="color:#d08770;">1</span><span>]-&gt;val;
+</span><span>}
+</span><span>
+</span><span>
+</span><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">main</span><span>(</span><span style="color:#b48ead;">void</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">static</span><span> Grid grid;
+</span><span>    </span><span style="color:#b48ead;">char</span><span> line[</span><span style="color:#d08770;">256</span><span>];
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">const char</span><span>* example_lines[] = {
+</span><span>        &quot;</span><span style="color:#a3be8c;">7-8</span><span>&quot;,
+</span><span>        &quot;</span><span style="color:#a3be8c;">6-9,8</span><span>&quot;,
+</span><span>        &quot;</span><span style="color:#a3be8c;">1-4,6</span><span>&quot;,
+</span><span>        &quot;</span><span style="color:#a3be8c;">5-7,6,2</span><span>&quot;,
+</span><span>        &quot;</span><span style="color:#a3be8c;">9-2,4</span><span>&quot;,
+</span><span>        &quot;</span><span style="color:#a3be8c;">3-1</span><span>&quot;,
+</span><span>        &quot;</span><span style="color:#a3be8c;">8-3</span><span>&quot;,
+</span><span>    };
+</span><span>    </span><span style="color:#b48ead;">const </span><span>size_t num_example_lines = sizeof(example_lines) / sizeof(example_lines[</span><span style="color:#d08770;">0</span><span>]);
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; num_example_lines; i++)
+</span><span>    {
+</span><span>        Node node = {</span><span style="color:#d08770;">0</span><span>};
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(</span><span style="color:#bf616a;">parse_line</span><span>(example_lines[i], &amp;node) != </span><span style="color:#d08770;">0</span><span>)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">1</span><span>;
+</span><span>        }
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(</span><span style="color:#bf616a;">add_node</span><span>(&amp;grid, &amp;node) == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">1</span><span>;
+</span><span>        }
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">int</span><span> middle = </span><span style="color:#bf616a;">bfs_get_middle_node</span><span>(&amp;grid);
+</span><span>    </span><span style="color:#96b5b4;">assert</span><span>(middle == </span><span style="color:#d08770;">6</span><span>);
+</span><span>
+</span><span>    </span><span style="color:#96b5b4;">memset</span><span>(&amp;grid, </span><span style="color:#d08770;">0</span><span>, sizeof(grid));
+</span><span>
+</span><span>    FILE* fp = </span><span style="color:#96b5b4;">fopen</span><span>(&quot;</span><span style="color:#a3be8c;">day6.txt</span><span>&quot;, &quot;</span><span style="color:#a3be8c;">r</span><span>&quot;);
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(fp == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#96b5b4;">perror</span><span>(&quot;</span><span style="color:#a3be8c;">Failed to open day6.txt</span><span>&quot;);
+</span><span>        </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">1</span><span>;
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">while </span><span>(</span><span style="color:#96b5b4;">fgets</span><span>(line, sizeof(line), fp) != </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(line[</span><span style="color:#d08770;">0</span><span>] == &#39;</span><span style="color:#96b5b4;">\n</span><span>&#39; || line[</span><span style="color:#d08770;">0</span><span>] == &#39;</span><span style="color:#96b5b4;">\0</span><span>&#39;)
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">continue</span><span>;
+</span><span>        }
+</span><span>        Node node = {</span><span style="color:#d08770;">0</span><span>};
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(</span><span style="color:#bf616a;">parse_line</span><span>(line, &amp;node) != </span><span style="color:#d08770;">0 </span><span>|| </span><span style="color:#bf616a;">add_node</span><span>(&amp;grid, &amp;node) == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>        {
+</span><span>            </span><span style="color:#96b5b4;">fclose</span><span>(fp);
+</span><span>            </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">1</span><span>;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">int</span><span> part1_sol = </span><span style="color:#bf616a;">bfs_get_middle_node</span><span>(&amp;grid);
+</span><span>    </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">Part 1: </span><span style="color:#d08770;">%d</span><span style="color:#96b5b4;">\n</span><span>&quot;, part1_sol);
+</span><span>
+</span><span>    </span><span style="color:#96b5b4;">fclose</span><span>(fp);
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">0</span><span>;
+</span><span>}
+</span></code></pre>
+</blockquote>
+<h2 id="part-2">Part 2</h2>
+<p>Part 2 requires us to find the actual coordinates of the nodes so that certain nodes can  be fixed at certain coordinates.</p>
+<ul>
+<li>The light with ID <code>1</code> goes at coordinates <code>47,30</code>.</li>
+<li>The light with ID <code>2</code> goes at coordinates <code>29,59</code>.</li>
+<li>The light with ID <code>3</code> goes at coordinates <code>56,35</code>.</li>
+</ul>
+<p>Then they ask us the coordinates for node <code>2026</code>.</p>
+<h3 id="example">Example</h3>
+<p>Set up the grid in exactly the correct orientation by putting the lights with IDs <code>1</code>, <code>2</code>, and <code>3</code> at specific coordinates. In the above example, if you were to instead place the light with ID <code>1</code> at <code>11,20</code>, place the light with ID <code>2</code> at <code>10,22</code>, and place the light with ID <code>3</code> at <code>12,20</code>, then the light with ID <code>7</code> would end up at coordinates <code>_12,22_</code>.</p>
+<h3 id="thoughts-1">Thoughts</h3>
+<p>We could do something similar to the Reddit reference <sup class="footnote-reference"><a href="#1">1</a></sup>. We could use the distance from corner to manually assign positions to the nodes in a systematic manner.</p>
+<p>I wrote a version (<code>fill_coords</code> in the solution below) that starts with one corner and finds an adjacent corner using DFS. Following this, it fills in the “rows” below one by one. The key insight is that for each node in the top-edge, only one connected unseen node exists, and that will be placed directly below it.</p>
+<p>Neon also suggested an alternative method. For any arbitrary point, if we know two adjacent corners (from the first step of my coordinate filler above), and I can do BFS to find distances to the unknown point I can then solve for the position directly.</p>
+<p>If the first corner $C_1$ is (0, 0), and second corner $C_2$ is (0, L), then</p>
+<p>$$
+d_{1} = x + y \
+d_{2} = L-x + y
+$$
+Adding and subtracting these two equations, we can solve for $x$ and $y$ as:</p>
+<p>$$
+d_{1} - d_{2} = 2x -L \implies x = \frac{d_{1} - d_{2} + L}{2} \
+d_{1} + d_{2} = L + 2y \implies y = \frac{d_{1} + d_{2} - L}{2}
+$$
+In any case, once we have the coordinates for the points, we solve for the scale, orientation and flip as follows. Let $\mathbf{u}$ and $\mathbf{v}$ be the actual $(dX, dY)$ for moving +1 in $x$ and +1 in $y$ respectively. We know the coordinates of three points.</p>
+<p>$$
+\begin{align}</p>
+<p>P_{2} - P_{1} &amp;= (x_{2} - x_{1})\mathbf{u} + (y_{2} - y_{1})\mathbf{v} \
+P_{3} - P_{1} &amp;= (x_{3} - x_{1})\mathbf{u} + (y_{3} - y_{1})\mathbf{v} \
+\end{align}</p>
+<p>$$
+This forms a 2x2 system that can be solved for $\mathbf{u}$ and $\mathbf{v}$.</p>
+<p>Once we have  $\mathbf{u}$ and $\mathbf{v}$, the coordinates of the target point is simply:</p>
+<p>$$
+P_{target} = P_{1} + (x_{target} - x_{1}) \mathbf{u} + (y_{target}-y_{1})\mathbf{v}
+$$</p>
+<h3 id="solution-1">Solution</h3>
+<blockquote>
+<p>[!tip]- Spoiler: Part 2 Solution</p>
+<p>First, assign local <code>(x, y)</code> coordinates across the grid:</p>
+<pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#65737e;">// Assign (x, y) coordinates (up to rotation/reflection) by walking one border
+</span><span style="color:#65737e;">// edge from a corner to form the top row, then sweeping downward row by row.
+</span><span style="color:#b48ead;">void </span><span style="color:#8fa1b3;">fill_coords</span><span>(Grid* </span><span style="color:#bf616a;">grid</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#b48ead;">static bool</span><span> seen[MAX_NODES];
+</span><span>    </span><span style="color:#b48ead;">static</span><span> Node* row_buf[MAX_NODES];
+</span><span>    </span><span style="color:#96b5b4;">memset</span><span>(seen, </span><span style="color:#d08770;">0</span><span>, sizeof(seen));
+</span><span>
+</span><span>    Node* corner = </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>    </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; grid-&gt;num_nodes; i++)
+</span><span>    {
+</span><span>        Node* current_node = &amp;grid-&gt;nodes[grid-&gt;valid_indices[i]];
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(current_node-&gt;num_conn &lt; </span><span style="color:#d08770;">3</span><span>)
+</span><span>        {
+</span><span>            corner = current_node;
+</span><span>            </span><span style="color:#b48ead;">break</span><span>;
+</span><span>        }
+</span><span>    }
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(corner == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#96b5b4;">fprintf</span><span>(stderr, &quot;</span><span style="color:#a3be8c;">No corner node found!</span><span style="color:#96b5b4;">\n</span><span>&quot;);
+</span><span>        </span><span style="color:#96b5b4;">abort</span><span>();
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#65737e;">// Walk one border edge from corner to the next corner -&gt; top row (y = 0)
+</span><span>    size_t row_len = </span><span style="color:#d08770;">0</span><span>;
+</span><span>    Node* cur = corner;
+</span><span>    </span><span style="color:#b48ead;">while </span><span>(</span><span style="color:#d08770;">true</span><span>)
+</span><span>    {
+</span><span>        cur-&gt;x = (</span><span style="color:#b48ead;">int</span><span>)row_len;
+</span><span>        cur-&gt;y = </span><span style="color:#d08770;">0</span><span>;
+</span><span>        seen[cur-&gt;val] = </span><span style="color:#d08770;">true</span><span>;
+</span><span>        row_buf[row_len++] = cur;
+</span><span>
+</span><span>        </span><span style="color:#b48ead;">if </span><span>(cur-&gt;num_conn == </span><span style="color:#d08770;">0 </span><span>|| (row_len &gt; </span><span style="color:#d08770;">1 </span><span>&amp;&amp; cur-&gt;num_conn == </span><span style="color:#d08770;">2</span><span>))
+</span><span>        {
+</span><span>            </span><span style="color:#b48ead;">break</span><span>;
+</span><span>        }
+</span><span>
+</span><span>        Node* next = </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>        </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; cur-&gt;num_conn; i++)
+</span><span>        {
+</span><span>            Node* cand = &amp;grid-&gt;nodes[cur-&gt;conn[i]];
+</span><span>            </span><span style="color:#b48ead;">if </span><span>(!seen[cand-&gt;val] &amp;&amp; cand-&gt;num_conn &lt;= </span><span style="color:#d08770;">3</span><span>)
+</span><span>            {
+</span><span>                next = cand;
+</span><span>                </span><span style="color:#b48ead;">break</span><span>;
+</span><span>            }
+</span><span>        }
+</span><span>        </span><span style="color:#96b5b4;">assert</span><span>(next != </span><span style="color:#d08770;">NULL</span><span>);
+</span><span>        cur = next;
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#65737e;">// Sweep downward row by row: each node&#39;s only unseen neighbor is (x, y + 1)
+</span><span>    </span><span style="color:#b48ead;">while </span><span>(row_len &gt; </span><span style="color:#d08770;">0</span><span>)
+</span><span>    {
+</span><span>        size_t next_len = </span><span style="color:#d08770;">0</span><span>;
+</span><span>        </span><span style="color:#b48ead;">for </span><span>(size_t i = </span><span style="color:#d08770;">0</span><span>; i &lt; row_len; i++)
+</span><span>        {
+</span><span>            Node* node = row_buf[i];
+</span><span>            Node* below = </span><span style="color:#d08770;">NULL</span><span>;
+</span><span>            </span><span style="color:#b48ead;">for </span><span>(size_t j = </span><span style="color:#d08770;">0</span><span>; j &lt; node-&gt;num_conn; j++)
+</span><span>            {
+</span><span>                Node* cand = &amp;grid-&gt;nodes[node-&gt;conn[j]];
+</span><span>                </span><span style="color:#b48ead;">if </span><span>(!seen[cand-&gt;val])
+</span><span>                {
+</span><span>                    below = cand;
+</span><span>                    </span><span style="color:#b48ead;">break</span><span>;
+</span><span>                }
+</span><span>            }
+</span><span>            </span><span style="color:#b48ead;">if </span><span>(below == </span><span style="color:#d08770;">NULL</span><span>)
+</span><span>            {
+</span><span>                </span><span style="color:#b48ead;">break</span><span>;
+</span><span>            }
+</span><span>            below-&gt;x = node-&gt;x;
+</span><span>            below-&gt;y = node-&gt;y + </span><span style="color:#d08770;">1</span><span>;
+</span><span>            seen[below-&gt;val] = </span><span style="color:#d08770;">true</span><span>;
+</span><span>            row_buf[next_len++] = below;
+</span><span>        }
+</span><span>        row_len = next_len;
+</span><span>    }
+</span><span>}
+</span></code></pre>
+<p>Then add a couple more functions that solve for the $\mathbf{u}$ and $\mathbf{v}$ vectors and call them:</p>
+<pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#65737e;">// Solves system of form a1 x  + b1 y = c1, a2x + b2y = c2 for x and y
+</span><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">solve_2x2_cramer</span><span>(</span><span style="color:#b48ead;">float </span><span style="color:#bf616a;">a1</span><span>, </span><span style="color:#b48ead;">float </span><span style="color:#bf616a;">b1</span><span>, </span><span style="color:#b48ead;">float </span><span style="color:#bf616a;">c1</span><span>, </span><span style="color:#b48ead;">float </span><span style="color:#bf616a;">a2</span><span>, </span><span style="color:#b48ead;">float </span><span style="color:#bf616a;">b2</span><span>, </span><span style="color:#b48ead;">float </span><span style="color:#bf616a;">c2</span><span>, </span><span style="color:#b48ead;">float</span><span>* </span><span style="color:#bf616a;">x</span><span>, </span><span style="color:#b48ead;">float</span><span>* </span><span style="color:#bf616a;">y</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#65737e;">// Apply Cramer&#39;s Rule
+</span><span>    </span><span style="color:#b48ead;">float</span><span> det = a1*b2 - a2 * b1;
+</span><span>    </span><span style="color:#b48ead;">if </span><span>(</span><span style="color:#96b5b4;">fabs</span><span>(det) &lt;= </span><span style="color:#d08770;">1e-4</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#b48ead;">return </span><span>-</span><span style="color:#d08770;">1</span><span>;
+</span><span>    }
+</span><span>    *x = (c1 * b2 - c2 * b1) / det;
+</span><span>    *y = (a1 * c2 - a2 * c1) / det;
+</span><span>    </span><span style="color:#b48ead;">return </span><span style="color:#d08770;">0</span><span>;
+</span><span>}
+</span><span>
+</span><span style="color:#65737e;">// Given 
+</span><span style="color:#65737e;">//
+</span><span style="color:#65737e;">// (X1, Y1), (X2, Y2), (X3, Y3) - the *real* coordinates and 
+</span><span style="color:#65737e;">// (x1, y1), (x2, y2), and (x3, y3) - the assumed coordiantes
+</span><span style="color:#65737e;">// find the real position of point `pt` - xp, yp
+</span><span style="color:#65737e;">// This requires solving for the orientation, scale and flip
+</span><span style="color:#b48ead;">void </span><span style="color:#8fa1b3;">solve_for_point</span><span>(</span><span style="color:#b48ead;">const</span><span> Grid* </span><span style="color:#bf616a;">grid</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">p1</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">X1</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">Y1</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">p2</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">X2</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">Y2</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">p3</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">X3</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">Y3</span><span>, </span><span style="color:#b48ead;">int </span><span style="color:#bf616a;">p_target</span><span>, </span><span style="color:#b48ead;">int</span><span>* </span><span style="color:#bf616a;">X_target</span><span>, </span><span style="color:#b48ead;">int</span><span>* </span><span style="color:#bf616a;">Y_target</span><span>)
+</span><span>{
+</span><span>    </span><span style="color:#65737e;">// P2 - P1 = (x2 - x1) u + (y2 - y1) * v
+</span><span>    </span><span style="color:#65737e;">// dX2 i + dY2 j =  dx2 * (ux i + uy j) + dy2 * (vx i + vy j)
+</span><span>    </span><span style="color:#65737e;">//
+</span><span>    </span><span style="color:#65737e;">//=&gt; dX2 = dx2 ux + dy2 vx
+</span><span>    </span><span style="color:#65737e;">//   dY2 = dx2 uy + dy2 vy 
+</span><span>    </span><span style="color:#65737e;">//
+</span><span>    </span><span style="color:#65737e;">// dX3 i + dY3 j =  dx3 * (ux i + uy j) + dy3 * (vx i + vy j)
+</span><span>    </span><span style="color:#65737e;">//=&gt; dX3 = dx3 ux + dy3 vx
+</span><span>    </span><span style="color:#65737e;">//   dY3 = dx3 uy + dy3 vy 
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">int</span><span> x1 = grid-&gt;nodes[p1].</span><span style="color:#bf616a;">x</span><span>;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> x2 = grid-&gt;nodes[p2].</span><span style="color:#bf616a;">x</span><span>;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> x3 = grid-&gt;nodes[p3].</span><span style="color:#bf616a;">x</span><span>;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> x_target = grid-&gt;nodes[p_target].</span><span style="color:#bf616a;">x</span><span>;
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">int</span><span> y1 = grid-&gt;nodes[p1].</span><span style="color:#bf616a;">y</span><span>;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> y2 = grid-&gt;nodes[p2].</span><span style="color:#bf616a;">y</span><span>;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> y3 = grid-&gt;nodes[p3].</span><span style="color:#bf616a;">y</span><span>;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> y_target = grid-&gt;nodes[p_target].</span><span style="color:#bf616a;">y</span><span>;
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dx2 = (x2 - x1);
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dy2 = (y2 - y1);
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dx3 = (x3 - x1);
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dy3 = (y3 - y1);
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dX2 = X2 - X1;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dY2 = Y2 - Y1;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dX3 = X3 - X1;
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dY3 = Y3 - Y1;
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">float</span><span> ux, uy, vx, vy;
+</span><span>    </span><span style="color:#65737e;">// Solve for ux, vx
+</span><span>    </span><span style="color:#b48ead;">if</span><span>(</span><span style="color:#bf616a;">solve_2x2_cramer</span><span>(dx2, dy2, dX2, dx3, dy3, dX3, &amp;ux, &amp;vx) != </span><span style="color:#d08770;">0</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#96b5b4;">fprintf</span><span>(stderr, &quot;</span><span style="color:#a3be8c;">failed to solve for ux, vx</span><span style="color:#96b5b4;">\n</span><span>&quot;);
+</span><span>        </span><span style="color:#96b5b4;">abort</span><span>();
+</span><span>    }
+</span><span>    </span><span style="color:#65737e;">// Solve for uy, vy
+</span><span>    </span><span style="color:#b48ead;">if</span><span>(</span><span style="color:#bf616a;">solve_2x2_cramer</span><span>(dx2, dy2, dY2, dx3, dy3, dY3, &amp;uy, &amp;vy) != </span><span style="color:#d08770;">0</span><span>)
+</span><span>    {
+</span><span>        </span><span style="color:#96b5b4;">fprintf</span><span>(stderr, &quot;</span><span style="color:#a3be8c;">failed to solve for uy, vy</span><span style="color:#96b5b4;">\n</span><span>&quot;);
+</span><span>        </span><span style="color:#96b5b4;">abort</span><span>();
+</span><span>    }
+</span><span>
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dx_target = (x_target - x1);
+</span><span>    </span><span style="color:#b48ead;">int</span><span> dy_target = (y_target - y1);
+</span><span>    *X_target = </span><span style="color:#96b5b4;">lround</span><span>(X1 + dx_target*ux + dy_target * vx);
+</span><span>    *Y_target = </span><span style="color:#96b5b4;">lround</span><span>(Y1 + dx_target*uy + dy_target * vy);
+</span><span>}
+</span><span>
+</span><span style="color:#b48ead;">int </span><span style="color:#8fa1b3;">main</span><span>() {
+</span><span>....
+</span><span>    </span><span style="color:#bf616a;">fill_coords</span><span>(&amp;grid);
+</span><span>    </span><span style="color:#bf616a;">solve_for_point</span><span>(&amp;grid, </span><span style="color:#d08770;">1</span><span>, </span><span style="color:#d08770;">47</span><span>, </span><span style="color:#d08770;">30</span><span>,
+</span><span>                           </span><span style="color:#d08770;">2</span><span>, </span><span style="color:#d08770;">29</span><span>, </span><span style="color:#d08770;">59</span><span>,
+</span><span>                           </span><span style="color:#d08770;">3</span><span>, </span><span style="color:#d08770;">56</span><span>, </span><span style="color:#d08770;">35</span><span>,
+</span><span>                           </span><span style="color:#d08770;">2026</span><span>, &amp;X, &amp;Y);
+</span><span>    </span><span style="color:#96b5b4;">printf</span><span>(&quot;</span><span style="color:#a3be8c;">Part 2: (</span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">,</span><span style="color:#d08770;">%d</span><span style="color:#a3be8c;">)</span><span style="color:#96b5b4;">\n</span><span>&quot;, X, Y);
+</span><span>}
+</span></code></pre>
+</blockquote>
+<h2 id="references">References</h2>
+<div class="footnote-definition" id="1"><sup class="footnote-definition-label">1</sup>
+<p><a rel="noopener" target="_blank" href="https://i.redd.it/wlkkwepcfy5i1.gif">2026 Day 6 - Obscured Airfield</a></p>
+</div>
+</article>
+</p>
+<p>
+  <h2>Backlinks</h2>
+  
+  
+  
+  
+  <li><a href="https:&#x2F;&#x2F;www.thomasantony.com&#x2F;notes&#x2F;advent-of-code&#x2F;">Advent of Code</a></li>
+  
+  
+</p>
+</section>
+
+
+
+            </main>
+            <footer>
+                
+                
+            </footer>
+        </div>
+        <script src="https://www.thomasantony.com/js/theme.js"></script>
+    </body>
+</html>
