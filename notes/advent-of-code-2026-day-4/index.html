@@ -135,8 +135,8 @@
 <p>For the string to have period <code>p</code>, we consider <code>p</code> “slots”. For each slot, <code>j</code>, we check all the characters at positions <code>p*i + j</code> . If there’s more than one non-<code>?</code> character in these position which do not match, then <code>p</code> is a no-go. This worked and gave me the correct answers.</p>
 <p>After some hints from Claude, I was able to find another solution. The main insight was that if we look at all the “non-?” characters in the string and their positions, we can rule out a bunch of answers for the period. For example, with ‘r???g’, we can rule out period 4 - since r and g would overlap. We can also rule out periods of 1 and 2 (the divisors of 4). And rather than iterating over the divisors, we can do the check separately at the end. Start from periods 1..n, and for each of them, check if any of its multiples are ruled out (1p, 2p etc.). Once you hit a period for which none of the multiples are ruled out, that is the answer. This second approach actually turned out to be slower for part 2.</p>
 <h3 id="solution">Solution</h3>
-<details>
-<summary>Spoiler: Part 1 Solution</summary>
+<blockquote>
+<p>[!tip]- Spoiler: Part 1 Solution</p>
 <p>Naive slot-checking approach:</p>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">bool </span><span style="color:#8fa1b3;">is_string_periodic</span><span>(</span><span style="color:#b48ead;">const</span><span> Str_t* </span><span style="color:#bf616a;">s</span><span>, size_t </span><span style="color:#bf616a;">p</span><span>)
 </span><span>{
@@ -225,7 +225,7 @@
 </span><span>}
 </span><span>
 </span></code></pre>
-</details>
+</blockquote>
 <h2 id="part-2">Part 2</h2>
 <p>This was the same question as Part 1 just with all the input lines concatenated together.</p>
 <h2 id="references">References</h2>

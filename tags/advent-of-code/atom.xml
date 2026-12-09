@@ -66,8 +66,8 @@
 &lt;p&gt;For the string to have period &lt;code&gt;p&lt;&#x2F;code&gt;, we consider &lt;code&gt;p&lt;&#x2F;code&gt; “slots”. For each slot, &lt;code&gt;j&lt;&#x2F;code&gt;, we check all the characters at positions &lt;code&gt;p*i + j&lt;&#x2F;code&gt; . If there’s more than one non-&lt;code&gt;?&lt;&#x2F;code&gt; character in these position which do not match, then &lt;code&gt;p&lt;&#x2F;code&gt; is a no-go. This worked and gave me the correct answers.&lt;&#x2F;p&gt;
 &lt;p&gt;After some hints from Claude, I was able to find another solution. The main insight was that if we look at all the “non-?” characters in the string and their positions, we can rule out a bunch of answers for the period. For example, with ‘r???g’, we can rule out period 4 - since r and g would overlap. We can also rule out periods of 1 and 2 (the divisors of 4). And rather than iterating over the divisors, we can do the check separately at the end. Start from periods 1..n, and for each of them, check if any of its multiples are ruled out (1p, 2p etc.). Once you hit a period for which none of the multiples are ruled out, that is the answer. This second approach actually turned out to be slower for part 2.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
 &lt;p&gt;Naive slot-checking approach:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;bool &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;is_string_periodic&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;const&lt;&#x2F;span&gt;&lt;span&gt; Str_t* &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;s&lt;&#x2F;span&gt;&lt;span&gt;, size_t &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;p&lt;&#x2F;span&gt;&lt;span&gt;)
 &lt;&#x2F;span&gt;&lt;span&gt;{
@@ -156,7 +156,7 @@
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;This was the same question as Part 1 just with all the input lines concatenated together.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;references&quot;&gt;References&lt;&#x2F;h2&gt;
@@ -226,8 +226,8 @@
 &lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;Can we use convolution with different sized kernels here? The “kernel” could just be a stencil of delta-steps, for a given “center” cell, we can do, (-n,-n), (-n+,n),(+n,-n), (+n,+n) for sizes from 2 to N. For each one, if the grid is boolean, we can AND the cell values and then add up the ones that are True. If they are ints, we can do a sum and then divide by four.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
 &lt;p&gt;Solved in C by doing a sort of “Boolean 2D convolution” with special “corner square” kernels:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;#define &lt;&#x2F;span&gt;&lt;span&gt;MAXGRIDSIZE &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;255
 &lt;&#x2F;span&gt;&lt;span&gt;
@@ -291,7 +291,7 @@
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;The job is once again to count squares, but now, you’ll need to include squares at any rotation. For example, these maps each contain one square:&lt;&#x2F;p&gt;
 &lt;pre style=&quot;background-color:#2b303b;color:#c0c5ce;&quot;&gt;&lt;code&gt;&lt;span&gt;#...#
@@ -332,8 +332,8 @@
 &lt;h3 id=&quot;thoughts-1&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;At first thought, it seemed as siple as shifting the kernel corners to the right and down (or up) as needed. Of course there is nuance in which corner gets shifted. And we also need to make sure we do not go out of bounds. There’s probably more optimal ways of doing this.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
 &lt;p&gt;Created this new &lt;code&gt;bool_rotated_corner_square_convolve&lt;&#x2F;code&gt; function which can also be called with &lt;code&gt;rotated_by_px = 0&lt;&#x2F;code&gt; for part 1:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;c&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-c &quot;&gt;&lt;code class=&quot;language-c&quot; data-lang=&quot;c&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; For each KxK window of the grid (stride 1, no padding), output[row][col] is
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;&#x2F;&#x2F; the AND of the four corner cells of the window whose top-left is (row, col).
@@ -382,7 +382,7 @@
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return&lt;&#x2F;span&gt;&lt;span&gt; output;
 &lt;&#x2F;span&gt;&lt;span&gt;}
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 </content>
         
     </entry>
@@ -448,8 +448,8 @@
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;After faffing around with some if-else logic (which did work and replicate the correct distance values for the example), AI helped me compress it into a single modulo expression. The insight about subtracting 1 inside the modulo operator and then adding it outside to map the &lt;code&gt;0-5&lt;&#x2F;code&gt; range to &lt;code&gt;1-6&lt;&#x2F;code&gt; was new to me. This could then be made into a function that can be passed to &lt;a rel=&quot;noopener&quot; target=&quot;_blank&quot; href=&quot;https:&#x2F;&#x2F;docs.python.org&#x2F;3.3&#x2F;library&#x2F;functools.html#functools.reduce&quot;&gt;functools.reduce&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
 &lt;p&gt;Initial if-else version:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span&gt;local_pos = pos%&lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;if &lt;&#x2F;span&gt;&lt;span&gt;val &amp;lt;= local_pos:  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# val is to *left* of current pos
@@ -479,7 +479,7 @@
 &lt;&#x2F;span&gt;&lt;span&gt;    sol = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#96b5b4;&quot;&gt;reduce&lt;&#x2F;span&gt;&lt;span&gt;(next_pos, a, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;0&lt;&#x2F;span&gt;&lt;span&gt;)
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;sol
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;Here they change the rules so that the instructions are no longer parsed in order. Instead the “robot” picks up the next instruction that will make it travel the furthest.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;example&quot;&gt;Example&lt;&#x2F;h3&gt;
@@ -506,8 +506,8 @@
 &lt;&#x2F;tbody&gt;&lt;&#x2F;table&gt;
 &lt;p&gt;Building on that, we can write a helper that returns the next highest priority command from the remaining list starting from a given position, removing that command from the list as we go.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
 &lt;p&gt;Priority calculation:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;python&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-python &quot;&gt;&lt;code class=&quot;language-python&quot; data-lang=&quot;python&quot;&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;def &lt;&#x2F;span&gt;&lt;span style=&quot;color:#8fa1b3;&quot;&gt;priority&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;local_pos&lt;&#x2F;span&gt;&lt;span&gt;:int, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cmd_val&lt;&#x2F;span&gt;&lt;span&gt;: int) -&amp;gt; int:
 &lt;&#x2F;span&gt;&lt;span&gt;    rev = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;6 &lt;&#x2F;span&gt;&lt;span&gt;- cmd_val - &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;1
@@ -546,7 +546,7 @@
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;    &lt;&#x2F;span&gt;&lt;span style=&quot;color:#b48ead;&quot;&gt;return &lt;&#x2F;span&gt;&lt;span&gt;pos
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 </content>
         
     </entry>
@@ -572,30 +572,30 @@
 &lt;h3 id=&quot;thoughts&quot;&gt;Thoughts&lt;&#x2F;h3&gt;
 &lt;p&gt;I figured some unix command combo involving &lt;code&gt;sort&lt;&#x2F;code&gt; and &lt;code&gt;uniq&lt;&#x2F;code&gt; would do it. I had to look up how to find word frequencies and discovered that &lt;code&gt;uniq -c&lt;&#x2F;code&gt; would print out the number of times a certain line repeated. This could be followed up by a &lt;code&gt;head&lt;&#x2F;code&gt; to trim out the first 3 followed by an &lt;code&gt;awk&lt;&#x2F;code&gt; to extract the second column.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 1 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 1 Solution&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cat&lt;&#x2F;span&gt;&lt;span&gt; day1.txt | &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tail -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;{print $2}&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;part-2&quot;&gt;Part 2&lt;&#x2F;h2&gt;
 &lt;p&gt;The same setup as &lt;a href=&quot;https:&#x2F;&#x2F;www.thomasantony.com&#x2F;notes&#x2F;advent-of-code-2026-day-1&#x2F;#part-1&quot;&gt;Part 1&lt;&#x2F;a&gt; except we now need to find the product of the three &lt;em&gt;least common&lt;&#x2F;em&gt; numbers in the input. This just meant changing the &lt;code&gt;sort&lt;&#x2F;code&gt; to &lt;code&gt;sort -r&lt;&#x2F;code&gt; or the &lt;code&gt;tail&lt;&#x2F;code&gt; to &lt;code&gt;head&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;solution-1&quot;&gt;Solution&lt;&#x2F;h3&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Part 2 Solution&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Part 2 Solution&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;cat&lt;&#x2F;span&gt;&lt;span&gt; day1.txt | &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort -r &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;head -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;{print $2}&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;improvements&quot;&gt;Improvements&lt;&#x2F;h2&gt;
 &lt;p&gt;I have learned that I can use &lt;code&gt;awk&lt;&#x2F;code&gt; to directly compute the product of the numbers instead of just printing the second column. Furthermore, if I drop the &lt;code&gt;cat day1.txt&lt;&#x2F;code&gt; from the pipeline, I can just paste the input into STDIN instead of needing a text file.&lt;&#x2F;p&gt;
-&lt;details&gt;
-&lt;summary&gt;Spoiler: Improved One-Liners&lt;&#x2F;summary&gt;
+&lt;blockquote&gt;
+&lt;p&gt;[!tip]- Spoiler: Improved One-Liners&lt;&#x2F;p&gt;
 &lt;p&gt;Using &lt;code&gt;awk &#x27;BEGIN { product = 1 } { product *= $2 } END { print product }&#x27;&lt;&#x2F;code&gt; (instead of &lt;code&gt;{print $2}&lt;&#x2F;code&gt;), we get these one-liners:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Part 1
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;tail -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;BEGIN { product = 1 } { product *= $2 } END { print product }&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Part 2
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;uniq -c &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;sort &lt;&#x2F;span&gt;&lt;span&gt;| &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;head -n3 &lt;&#x2F;span&gt;&lt;span&gt;|  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;awk &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;BEGIN { product = 1 } { product *= $2 } END { print product }&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;&#x2F;details&gt;
+&lt;&#x2F;blockquote&gt;
 </content>
         
     </entry>

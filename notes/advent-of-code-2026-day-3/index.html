@@ -175,8 +175,8 @@
 <h3 id="thoughts">Thoughts</h3>
 <p>Can we use convolution with different sized kernels here? The “kernel” could just be a stencil of delta-steps, for a given “center” cell, we can do, (-n,-n), (-n+,n),(+n,-n), (+n,+n) for sizes from 2 to N. For each one, if the grid is boolean, we can AND the cell values and then add up the ones that are True. If they are ints, we can do a sum and then divide by four.</p>
 <h3 id="solution">Solution</h3>
-<details>
-<summary>Spoiler: Part 1 Solution</summary>
+<blockquote>
+<p>[!tip]- Spoiler: Part 1 Solution</p>
 <p>Solved in C by doing a sort of “Boolean 2D convolution” with special “corner square” kernels:</p>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#b48ead;">#define </span><span>MAXGRIDSIZE </span><span style="color:#d08770;">255
 </span><span>
@@ -240,7 +240,7 @@
 </span><span>}
 </span><span>
 </span></code></pre>
-</details>
+</blockquote>
 <h2 id="part-2">Part 2</h2>
 <p>The job is once again to count squares, but now, you’ll need to include squares at any rotation. For example, these maps each contain one square:</p>
 <pre style="background-color:#2b303b;color:#c0c5ce;"><code><span>#...#
@@ -281,8 +281,8 @@
 <h3 id="thoughts-1">Thoughts</h3>
 <p>At first thought, it seemed as siple as shifting the kernel corners to the right and down (or up) as needed. Of course there is nuance in which corner gets shifted. And we also need to make sure we do not go out of bounds. There’s probably more optimal ways of doing this.</p>
 <h3 id="solution-1">Solution</h3>
-<details>
-<summary>Spoiler: Part 2 Solution</summary>
+<blockquote>
+<p>[!tip]- Spoiler: Part 2 Solution</p>
 <p>Created this new <code>bool_rotated_corner_square_convolve</code> function which can also be called with <code>rotated_by_px = 0</code> for part 1:</p>
 <pre data-lang="c" style="background-color:#2b303b;color:#c0c5ce;" class="language-c "><code class="language-c" data-lang="c"><span style="color:#65737e;">// For each KxK window of the grid (stride 1, no padding), output[row][col] is
 </span><span style="color:#65737e;">// the AND of the four corner cells of the window whose top-left is (row, col).
@@ -331,7 +331,7 @@
 </span><span>    </span><span style="color:#b48ead;">return</span><span> output;
 </span><span>}
 </span></code></pre>
-</details>
+</blockquote>
 </article>
 </p>
 <p>
